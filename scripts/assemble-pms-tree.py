@@ -18,10 +18,10 @@ This mirrors scripts/assemble-dave-tree.py. It was written November 30,
 script existed: the PMS publish path was undocumented and the live PMS
 host served the raw repo root, including the Dave-branded robots.txt and
 the two-domain sitemap index. This script is the PMS assembly definition;
-wire it to the actual host the same way the Dave script is wired to its
-publish Action. Until the host runs it, the live PMS host serves the raw
-repo root — see PUBLISHING.md for what is known and what is still unknown
-about the deploy mechanism.
+it is wired to the same publish path as Dave — merge to main in
+sdotbill/fire-apps, GitHub Pages serves main (see PUBLISHING.md). Until
+a host consumes the assembled tree, the live PMS host serves the raw
+repo root.
 
 Idempotent: the outdir is wiped and rebuilt each run.
 """

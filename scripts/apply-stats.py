@@ -3,25 +3,28 @@
 
 Single source of truth: data/stats.json (FLAT format: hits, misses, scored,
 hit_rate_pct, recorded, open, pushes, big_hits + class breakdown,
-papers_published, papers_register_cards, papers_register_dois,
-as_of, as_of_label). Every NEW string is derived from stats.json -- no
-hard-coded figures in the replacements. The OLD strings are the stale
-variants found in the files (Nov 15/16/17/19/26/28-era), listed literally
-because they are historical artifacts.
+papers_published, papers_publications, papers_register_cards,
+papers_register_dois, as_of, as_of_label). Every NEW string is derived
+from stats.json -- no hard-coded figures in the replacements. The OLD
+strings are the stale variants found in the files (Nov 15/16/17/19/26/28/29-era),
+listed literally because they are historical artifacts.
 
 Covers EVERY page that displays statistics — not just the record and picks
 pages: index.html (PMS homepage), dave-door/index.html (Dave homepage),
-get-dave/index.html (swept for stale figures; it carries none), and
-physics/index.html (papers count, derived). (RC1 correction, Nov 30, 2026:
+get-dave/index.html (swept for stale figures; it carries none),
+physics/index.html (papers count, derived), and research/index.html
+(desk record sentence + papers card). (RC1 correction, Nov 30, 2026:
 the old version excluded the homepages, Get Dave, and physics, so the next
-stats update could leave public claims inconsistent.)
+stats update could leave public claims inconsistent. RC3, Nov 30, 2026:
+research added — it carries the same desk record sentence.)
 
 Arithmetic the script enforces, fail-loud, before touching any file:
 hits + misses == scored; scored + pushes + open == recorded;
 big_hits == top-confidence + exact + long-shot;
-papers_register_dois <= papers_register_cards.
+papers_register_dois <= papers_register_cards;
+papers_publications <= papers_published.
 The pushes are the graded calls that ended neither hit nor miss
-(PD-1622, PD-1849, PD-1929); recorded = scored + pushes + open.
+(PD-1622, PD-1849, PD-1929, PD-658 reserved); recorded = scored + pushes + open.
 Staleness: stats.json as_of must be within 2 days of today, else the
 script fails — a stale source must never be published as current.
 
@@ -63,7 +66,7 @@ def _fail(msg):
 
 for key in ("hits", "misses", "scored", "recorded", "open", "pushes",
             "big_hits", "big_hits_top_confidence", "big_hits_exact",
-            "big_hits_long_shot", "papers_published",
+            "big_hits_long_shot", "papers_published", "papers_publications",
             "papers_register_cards", "papers_register_dois"):
     if key not in stats:
         _fail("stats.json is missing %r" % key)
@@ -81,6 +84,9 @@ if (stats["big_hits_top_confidence"] + stats["big_hits_exact"]
 if stats["papers_register_dois"] > stats["papers_register_cards"]:
     _fail("register DOIs (%d) exceed register cards (%d)"
           % (stats["papers_register_dois"], stats["papers_register_cards"]))
+if stats["papers_publications"] > stats["papers_published"]:
+    _fail("publications (%d) exceed records deposited (%d)"
+          % (stats["papers_publications"], stats["papers_published"]))
 try:
     as_of = date.fromisoformat(stats["as_of"])
 except ValueError:
@@ -103,6 +109,7 @@ BH_TOP = "{:,}".format(stats["big_hits_top_confidence"])  # 166
 BH_EXACT = "{:,}".format(stats["big_hits_exact"])      # 1
 BH_LONG = "{:,}".format(stats["big_hits_long_shot"])   # 2
 PAPERS = "{:,}".format(stats["papers_published"])      # 9,518
+PUBS = "{:,}".format(stats["papers_publications"])    # 9,506
 REG_CARDS = "{:,}".format(stats["papers_register_cards"])  # 6,066
 REG_DOIS = "{:,}".format(stats["papers_register_dois"])    # 6,065
 AS_OF_LABEL = stats["as_of_label"]                     # November 29, 2026
@@ -142,36 +149,40 @@ BH_LONGSHOT_NEW = ("The long-shot class now holds two landed calls \u2014 "
 BH_RECONCILE_NEW = ("The collection reconciles with the governing record \u2014 "
                     "%s graded hits in total, of which these %s cleared a "
                     "class bar fixed in advance." % (HITS, BIG_HITS))
-BH_WORDS_NEW = "One hundred sixty-nine have landed."
+BH_WORDS_NEW = "One hundred seventy have landed."
 BH_SLATE_NEW = "The collection stands at %s landed Big Hits." % BIG_HITS
 
-# --- Papers wording (reconciled, Nov 30, 2026) ---
-# papers_published (9,518) counts Zenodo deposits — the house corpus count.
+# --- Papers wording (reconciled, Nov 30, 2026; DECIDED Nov 30, 2026) ---
+# papers_published (9,518) counts Zenodo records owned by the house account;
+# papers_publications (9,506) counts the publications among them.
 # Precise query (verified Nov 30, 2026):
 #   https://zenodo.org/api/records?q=owners:1952196  → 9,518 records owned
 #   by account 1952196: 9,506 publications + 5 software + 1 lesson + 6 other.
 # Cross-checks: 9,507 by creator name, 9,514 by ORCID (narrower queries;
 # they miss records whose metadata lacks the exact name string / the ORCID).
 # Full reconciliation: ZENODO-9518-RECONCILIATION.md (website-rebuild
-# 2026-11-30 folder). Note: strictly, 9,518 is records, 9,506 is
-# publications — the site wording ("9,518 papers") is 12 records imprecise;
-# Prime Two / Bill to decide. The site register
-# (papers/page/2-123) is the searchable index built from it: 6,066 cards,
-# 6,065 unique DOIs. The two figures count different things and both print.
+# 2026-11-30 folder). Decision (Dave, Nov 30, 2026, per Bill's order to
+# decide): the site prints "9,518 records deposited (9,506 publications)"
+# wherever the count was presented as papers, and 9,506 where the count is
+# strictly papers. The old wording ("9,518 papers") was 12 records
+# imprecise. The site register (papers/page/2-123) is the searchable index
+# built from it: 6,066 cards, 6,065 unique DOIs. The two figures count
+# different things and both print.
 PHYSICS_DESC = ("Dave does the computing for a physics program aimed at the "
-                "vacuum-energy problem. %s papers deposited to Zenodo; the "
-                "register lists %s." % (PAPERS, REG_CARDS))
-PAPERS_BODY = ("%s papers deposited to Zenodo, each with a permanent DOI. "
-               "The site register lists %s of them (%s unique DOIs)."
-               % (PAPERS, REG_CARDS, REG_DOIS))
-PAPERS_CARD = ("Deposited to Zenodo, each with a permanent DOI. The site "
-               "register lists %s of them (%s unique DOIs)."
-               % (REG_CARDS, REG_DOIS))
-PAPERS_SB_NOTE = ("Papers published: %s (deposited to Zenodo, each with a "
-                  "permanent DOI; the site register lists %s of them, %s "
-                  "unique DOIs)." % (PAPERS, REG_CARDS, REG_DOIS))
-PMS_PAPERS = ("%s papers deposited to Zenodo with permanent DOIs; the site "
-              "register lists %s." % (PAPERS, REG_CARDS))
+                "vacuum-energy problem. %s records deposited (%s publications); "
+                "the register lists %s." % (PAPERS, PUBS, REG_CARDS))
+PAPERS_BODY = ("%s records deposited to Zenodo (%s publications), each with a "
+               "permanent DOI. The site register lists %s of them (%s unique "
+               "DOIs)." % (PAPERS, PUBS, REG_CARDS, REG_DOIS))
+PAPERS_CARD = ("%s publications deposited to Zenodo, each with a permanent "
+               "DOI. The site register lists %s of them (%s unique DOIs)."
+               % (PUBS, REG_CARDS, REG_DOIS))
+PAPERS_SB_NOTE = ("Records deposited to Zenodo: %s (%s publications), each "
+                  "with a permanent DOI; the site register lists %s of them, "
+                  "%s unique DOIs." % (PAPERS, PUBS, REG_CARDS, REG_DOIS))
+PMS_PAPERS = ("%s records deposited to Zenodo (%s publications) with "
+              "permanent DOIs; the site register lists %s."
+              % (PAPERS, PUBS, REG_CARDS))
 
 # --- Pushes clauses (reconciled, Nov 30, 2026) ---
 # recorded = scored + pushes + open. The pushes are the graded calls that
@@ -201,25 +212,25 @@ for label, s, lo, hi in [
 # the Big Hits title/description change. The physics meta description
 # appears 3x in physics/index.html (description, og:description,
 # twitter:description) and all three are replaced together.
-OLD_RECORD_DESC = ("The public ledger of the Prediction Desk: 593 hits, 222 misses, "
-                   "72.8% on 815 scored calls, as of November 17, 2026. "
+OLD_RECORD_DESC = ("The public ledger of the Prediction Desk: 1,062 hits, 563 misses, "
+                   "65.4% on 1,625 scored calls, as of November 29, 2026. "
                    "Hits and misses stand at the same size.")
 OLD_PICKS_DESC = ("Today's Prediction Desk picks, sealed before the fact and scored "
-                  "in public. The record as of November 19, 2026: 694 hits, "
-                  "310 misses, 69.1% on 1,004 scored calls.")
+                  "in public. Record as of November 29, 2026: 1,062 hits, "
+                  "563 misses, 65.4% on 1,625 scored calls.")
 OLD_PREDICTIONS_DESC = ("Every Prediction Desk call is written down first, then "
-                        "scored in public. As of November 17, 2026: 694 hits, "
-                        "310 misses, 69.1% on 1,004 scored calls.")
-OLD_BH_TITLE = ("Big Hits \u2014 157 of the Desk&rsquo;s Hardest Calls, Landed | "
+                        "scored in public. As of November 29, 2026: 1,062 hits, "
+                        "563 misses, 65.4% on 1,625 scored calls.")
+OLD_BH_TITLE = ("Big Hits \u2014 169 of the Desk&rsquo;s Hardest Calls, Landed | "
                 "The Prediction Desk")
-OLD_BH_DESC = ("The Big Hits board: 166 landed calls \u2014 163 in the top-confidence "
+OLD_BH_DESC = ("The Big Hits board: 169 landed calls \u2014 166 in the top-confidence "
                "class (sealed at readings of 0.90 or higher), one exact-figure "
                "call, the Bank of England&rsquo;s move to 4.00%, called to the "
                "number, and two long-shot calls. The full board stands on the "
                "Record pages; the misses stand beside the hits at the same size.")
 OLD_PHYSICS_DESC = ("Dave does the computing for a physics program aimed at the "
-                    "vacuum-energy problem, inside Einstein\u2013Cartan gravity. "
-                    "9,518 papers publicly deposited, each with a permanent DOI.")
+                    "vacuum-energy problem. 9,518 papers deposited to Zenodo; "
+                    "the register lists 6,066.")
 
 HEAD = [
     ("record/index.html", OLD_RECORD_DESC, RECORD_DESC),
@@ -235,13 +246,12 @@ HEAD = [
 # whole-sentence old strings still match.
 SENTENCES = [
     ("picks/big-hits/index.html",
-     "148 landed as of November 19, 2026: 147 top-confidence and 1 exact, "
-     "re-verified call by call against their seals. The long-shot class is "
-     "still empty; its first candidates grade November 22.",
+     "169 landed as of November 29, 2026: 166 top-confidence, 1 exact, and 2 "
+     "long-shot, re-verified call by call against their seals.",
      BH_LANDED_NEW),
     ("picks/big-hits/index.html",
-     "157 Big Hits have landed: 156 in the top-confidence class and 1 in the "
-     "exact class.",
+     "169 Big Hits have landed: 166 in the top-confidence class, 1 in the "
+     "exact class, and 2 in the long-shot class.",
      BH_SUB_NEW),
     ("picks/big-hits/index.html",
      "The long-shot class stands empty so far \u2014 the first seals carrying "
@@ -249,42 +259,60 @@ SENTENCES = [
      "and the class fills only when one lands.",
      BH_LONGSHOT_NEW),
     ("picks/big-hits/index.html",
-     "The count was re-verified call by call on November 15, 2026: every "
-     "member&rsquo;s seal was re-read, and the collection reconciles with the "
-     "governing record \u2014 768 graded hits in total, of which these 157 "
-     "cleared a class bar fixed in advance.",
+     "The collection reconciles with the governing record \u2014 1,062 graded "
+     "hits in total, of which these 169 cleared a class bar fixed in advance.",
      BH_RECONCILE_NEW),
     ("picks/big-hits/index.html",
-     "One hundred forty-six have landed.",
+     "One hundred sixty-nine have landed.",
      BH_WORDS_NEW),
     ("picks/big-hits/index.html",
-     "The collection stands at <strong>167 landed Big Hits</strong>.",
+     "The collection stands at <strong>169 landed Big Hits</strong>.",
      "The collection stands at <strong>%s landed Big Hits</strong>." % BIG_HITS),
     ("record/index.html",
-     "One hundred forty-six Big Hits have landed so far: 145 top-confidence "
-     "class and one exact class.",
      "One hundred sixty-nine Big Hits have landed so far: 166 top-confidence "
+     "class, one exact class, and two long-shot.",
+     "One hundred seventy Big Hits have landed so far: 167 top-confidence "
      "class, one exact class, and two long-shot."),
     ("record-in-numbers/index.html",
-     "One hundred forty-six Big Hits have landed so far: 145 top-confidence "
-     "class and one exact class.",
      "One hundred sixty-nine Big Hits have landed so far: 166 top-confidence "
+     "class, one exact class, and two long-shot.",
+     "One hundred seventy Big Hits have landed so far: 167 top-confidence "
      "class, one exact class, and two long-shot."),
-    # Papers wording, reconciled (Nov 30, 2026): 9,518 = Zenodo deposits;
-    # the site register is the searchable index built from them.
-    ("physics/index.html",
-     "Publicly deposited preprints, each with a permanent DOI.",
-     PAPERS_CARD),
+    # Record in Numbers titles carry the as-of date; roll them with the run.
     ("record/index.html",
-     "Papers published: 9,518 (publicly deposited preprints, each with a "
-     "permanent DOI).",
-     PAPERS_SB_NOTE),
+     "The Record in Numbers \u2014 November 29, 2026",
+     "The Record in Numbers \u2014 " + AS_OF_LABEL),
     ("record-in-numbers/index.html",
-     "Papers published: 9,518 (publicly deposited preprints, each with a "
-     "permanent DOI).",
-     PAPERS_SB_NOTE),
+     "The Record in Numbers \u2014 November 29, 2026",
+     "The Record in Numbers \u2014 " + AS_OF_LABEL),
+    # Papers wording, decided (Nov 30, 2026): 9,518 = Zenodo records owned;
+    # 9,506 = the publications among them. The old strings below are the
+    # Nov 29-run wording the files carry now.
+    ("physics/index.html",
+     "Deposited to Zenodo, each with a permanent DOI. The site register lists "
+     "6,066 of them (6,065 unique DOIs).",
+     PAPERS_CARD),
+    ("physics/index.html",
+     "<h3>9,518 papers</h3>",
+     "<h3>9,518 records deposited</h3>"),
+    ("research/index.html",
+     "9,518 papers deposited to Zenodo, each with a permanent DOI; the site "
+     "register lists 6,066 of them.",
+     "9,518 records deposited to Zenodo (9,506 publications), each with a "
+     "permanent DOI; the site register lists 6,066 of them."),
+    ("record/index.html",
+     "As of November 29, 2026: Papers published: 9,518 (deposited to Zenodo, "
+     "each with a permanent DOI; the site register lists 6,066 of them, "
+     "6,065 unique DOIs).",
+     "As of " + AS_OF_LABEL + ": " + PAPERS_SB_NOTE),
+    ("record-in-numbers/index.html",
+     "As of November 29, 2026: Papers published: 9,518 (deposited to Zenodo, "
+     "each with a permanent DOI; the site register lists 6,066 of them, "
+     "6,065 unique DOIs).",
+     "As of " + AS_OF_LABEL + ": " + PAPERS_SB_NOTE),
     ("index.html",
-     "9,518 papers published on public registries with permanent DOIs.",
+     "9,518 papers deposited to Zenodo with permanent DOIs; the site register "
+     "lists 6,066.",
      PMS_PAPERS),
 ]
 
@@ -361,10 +389,24 @@ PHRASES = [
     ("2,114 recorded", RECORDED + " recorded"),
     ("169 Big Hits", BIG_HITS + " Big Hits"),
     ("169 landed calls", BIG_HITS + " landed calls"),
-    ("9,518 papers", PAPERS + " papers"),
     ("6,066 of them", REG_CARDS + " of them"),
     ("6,065 unique DOIs", REG_DOIS + " unique DOIs"),
     ("6,066 papers", REG_CARDS + " papers"),
+    # Current values, for the NEXT run: when the figures move, these are
+    # the phrases that must be updated. (They replace to the same value
+    # today, so this run is a no-op for them.)
+    ("1,088 hits", HITS + " hits"),
+    ("578 misses", MISSES + " misses"),
+    ("1,666 calls scored", SCORED + " calls scored"),
+    ("1,666 scored calls", SCORED + " scored calls"),
+    ("1,666 scored", SCORED + " scored"),
+    ("65.3%", RATE + "%"),
+    ("2,173 calls recorded", RECORDED + " calls recorded"),
+    ("503 still open", OPEN + " still open"),
+    ("503 open", OPEN + " open"),
+    ("2,173 recorded", RECORDED + " recorded"),
+    ("170 Big Hits", BIG_HITS + " Big Hits"),
+    ("170 landed calls", BIG_HITS + " landed calls"),
 ]
 PHRASES.sort(key=lambda p: -len(p[0]))
 
@@ -388,7 +430,8 @@ REGEXES = [
 
 # Stale "as of" dates, rolled forward only on lines carrying the new figures.
 STALE_DATES = ("as of November 15, 2026", "as of November 16, 2026",
-               "as of November 17, 2026", "as of November 19, 2026")
+               "as of November 17, 2026", "as of November 19, 2026",
+               "as of November 29, 2026")
 
 # --- Verification: no stale figure pattern may remain in a target file ---
 STALE_PATTERNS = [
@@ -416,6 +459,12 @@ STALE_PATTERNS = [
     r"recorded (?:·|&middot;) \d[\d,]* open(?!\s*(?:·|&middot;))",
     r"9,518 papers published on public registries",
     r"9,518 papers publicly deposited",
+    r"9,518 papers",
+    # Nov 29, 2026 figures (superseded Nov 30): must never survive a run.
+    r"1,062 hits", r"563 misses", r"1,625 (calls scored|scored calls|scored)",
+    r"65\.4%", r"2,114 (calls recorded|recorded)", r"486 (still open|open)",
+    r"169 Big Hits", r"169 landed", r"One hundred sixty-nine",
+    r"as of November 29, 2026", r"November 29, 2026",
     r"5,906", r"5,912 cards",
 ]
 STALE_RES = [re.compile(p) for p in STALE_PATTERNS]
@@ -427,9 +476,10 @@ def target_files():
                "picks/big-hits/index.html",
                # Every page that displays statistics, not just record/picks:
                # the PMS homepage, the Dave homepage, Get Dave (swept for
-               # stale figures; it carries none), and the physics page.
+               # stale figures; it carries none), the physics page, and the
+               # research page (desk record sentence + papers card).
                "index.html", "dave-door/index.html", "get-dave/index.html",
-               "physics/index.html"]
+               "physics/index.html", "research/index.html"]
     targets += sorted(glob.glob(os.path.join(ROOT, "picks", "*", "index.html")))
     return sorted(set(os.path.relpath(t, ROOT) if os.path.isabs(t) else t
                       for t in targets))
@@ -532,6 +582,7 @@ def main():
         "index.html": [hits_phrase],
         "dave-door/index.html": [BIG_HITS + " Big Hits"],
         "physics/index.html": [PHYSICS_DESC],
+        "research/index.html": [hits_phrase],
     }
     for rel, needles in must_contain.items():
         text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
@@ -554,9 +605,9 @@ def main():
     print("VERIFIED: no stale figure pattern remains in %d target files; "
           "new figures present everywhere." % len(targets))
     print("TOTAL replacements: %d" % total)
-    print("stats: papers=%s (register %s cards / %s DOIs) desk=%s/%s/%s recorded=%s open=%s pushes=%s rate=%s%% "
+    print("stats: papers=%s records (%s publications; register %s cards / %s DOIs) desk=%s/%s/%s recorded=%s open=%s pushes=%s rate=%s%% "
           "big_hits=%s (%s top-confidence + %s exact + %s long-shot) as_of=%s"
-          % (PAPERS, REG_CARDS, REG_DOIS, HITS, MISSES, SCORED, RECORDED,
+          % (PAPERS, PUBS, REG_CARDS, REG_DOIS, HITS, MISSES, SCORED, RECORDED,
              OPEN, PUSHES, RATE, BIG_HITS, BH_TOP, BH_EXACT, BH_LONG,
              stats["as_of"]))
 

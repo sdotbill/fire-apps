@@ -5,8 +5,12 @@ Usage:  python3 scripts/assemble-dave-tree.py [outdir]
 Default outdir: /tmp/dave-tree (a staging dir, never inside the repo).
 
 The tree is the monorepo MINUS the PMS-only paths, with the Dave homepage
-at the root and the dist-dave/ generated files overlaid. This is what the
-publish Action pushes to the sdotbill/daveexolex repo. The tree's CNAME is
+at the root and the dist-dave/ generated files overlaid. This is what
+daveexolex.com should serve. The publish path is merge-to-main in
+sdotbill/fire-apps: GitHub Pages serves the main branch, and the Dave
+host reaches it through Cloudflare (see PUBLISHING.md — the old
+reference to a publish Action targeting the sdotbill/daveexolex repo,
+which does not exist, was removed in RC3, Nov 30, 2026). The tree's CNAME is
 written explicitly as daveexolex.com — the repo root CNAME names the PMS
 host and is never copied into the Dave tree (Prime Two RC1 review).
 

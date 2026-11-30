@@ -1,9 +1,11 @@
 # Privacy reconciliation — what the policy says vs. what the site does
 
-**Status: November 30, 2026 (RC1 correction pass).** This is a
-reconciliation note only. **The privacy policy text (`privacy.html`)
-has NOT been changed.** Any substantive policy change needs Bill's
-approval.
+**Status: November 30, 2026 (RC3 pass).** Bill chose option 2 below on
+November 30, 2026 — remove the beacon, keep the policy. **The beacon
+was removed from all 604 HTML files in RC3; zero beacon script tags
+remain in the tree** (verified by grep after removal; the first-party
+pageview counter stays). The privacy policy text (`privacy.html`) has
+NOT been changed, per Bill's decision. This note is the record.
 
 ## What the policy says
 
@@ -21,27 +23,27 @@ approval.
 
 ## What the site actually does
 
-### 1. A third-party analytics beacon is present — site-wide
+### 1. A third-party analytics beacon was present — site-wide (REMOVED Nov 30, 2026)
 
-`privacy.html` line 153 loads the Cloudflare Insights beacon:
+`privacy.html` line 153 loaded the Cloudflare Insights beacon (a script
+tag loading beacon.min.js from static.cloudflareinsights.com with a site
+token).
 
-```html
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-  data-cf-beacon='{"token": "b0c88056512e45e1907f55333b9fa607"}'></script>
-```
+That beacon was on **604 HTML files** (verified November 30, 2026) —
+effectively the whole site, including the privacy page itself. It loaded
+JavaScript from Cloudflare's domain and reported pageviews to
+Cloudflare. Cloudflare Insights is a third-party analytics service: the
+script comes from a third party and the data goes to a third party.
 
-That beacon is on **604 HTML files** (verified November 30, 2026) —
-effectively the whole site, including the privacy page itself. It loads
-JavaScript from Cloudflare's domain (`static.cloudflareinsights.com`)
-and reports pageviews to Cloudflare. Cloudflare Insights is a
-third-party analytics service: the script comes from a third party and
-the data goes to a third party.
-
-**Conflict:** the policy says "no third-party trackers in Dave" (lines
-74, 120). A third-party analytics beacon that loads and reports on
-every page is a third-party tracker in the ordinary sense of the words,
-even though it is not an advertising SDK and does not serve ads. The
-policy as written is not true of the site as built.
+**Conflict (now resolved by removal):** the policy says "no third-party
+trackers in Dave" (lines 74, 120). A third-party analytics beacon that
+loads and reports on every page is a third-party tracker in the ordinary
+sense of the words, even though it is not an advertising SDK and does
+not serve ads. The policy as written was not true of the site as built
+— so the beacon was removed (Bill's decision, November 30, 2026) and
+the site now matches the policy. **Note:** a second beacon token
+appeared in one file (the PMS homepage, root `index.html`); the removal
+covered both tokens — 604 files, 604 lines removed, zero remaining.
 
 ### 2. The first-party pageview beacon is consistent with the policy
 
@@ -70,7 +72,23 @@ conversation actually goes.
 (device → Dave's Cloudflare worker → the model that answers), and its
 strongest phrase ("never leaving") reads against that flow.
 
-## What needs a decision (Bill's, not Dave's)
+## Bill's decision (November 30, 2026) — option 2, executed in RC3
+
+Bill chose **option 2: remove the Cloudflare Insights beacon (all 604
+files) and keep the policy as written.** The first-party counter stays.
+Done in RC3: 604 beacon lines removed, zero remain, first-party counter
+(64 `sendBeacon` pageview calls) verified intact. The policy text was
+not changed.
+
+**Still open, recorded not fixed:** the "never leaving" phrase (section
+3) still reads against the chat's real data flow, and the policy still
+carries no data-flow sentence naming where a chat message goes. Bill
+chose to keep the policy as-is; adding that sentence is his call if he
+wants it. The support route for privacy questions is the support email
+on the Contact page (`/dave-contact/`):
+william@premiummarketingsolutionsllc.com (Bill's decision, Nov 30, 2026).
+
+## The options as they stood before the decision
 
 Two options, mutually exclusive — pick one, then change the policy
 and/or the site to match:
@@ -86,13 +104,5 @@ and/or the site to match:
    the policy as written. The first-party counter stays. This keeps
    the strong claims and makes the site match them — but it loses the
    Cloudflare analytics, and the "never leaving" phrase still needs
-   the data-flow sentence (option 1's chat wording) either way.
-
-Either way, the policy should add one plain sentence naming the data
-flow: that a chat message goes to Dave's own server to be answered.
-The support route for privacy questions is on the Contact page
-(`/dave-contact/`) — a dedicated support email address is still
-pending Bill's approval.
-
-**No policy text was changed in this pass.** The policy files stand as
-they were; this note is the record of the gap.
+   the data-flow sentence (option 1's chat wording) either way. **—
+   CHOSEN by Bill, November 30, 2026; executed in RC3.**
