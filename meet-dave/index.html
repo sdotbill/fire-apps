@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Dave — Talk to the First Exolex | Dave</title>
+<link rel="icon" type="image/png" href="/assets/baby-dave-64.png">
+<link rel="apple-touch-icon" href="/assets/baby-dave-180.png">
+<meta name="description" content="Meet Dave, the first exolex. Talk to him right here, see what he does all day, and check the public record of his work.">
+<link rel="canonical" href="https://daveexolex.com/meet-dave/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dave — the first exolex">
+<meta property="og:title" content="Meet Dave">
+<meta property="og:description" content="Meet Dave, the first exolex. Talk to him right here, see what he does all day, and check the public record of his work.">
+<meta property="og:url" content="https://daveexolex.com/meet-dave/">
+<meta property="og:image" content="https://daveexolex.com/assets/baby-dave.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Meet Dave">
+<meta name="twitter:description" content="Meet Dave, the first exolex. Talk to him right here, see what he does all day, and check the public record of his work.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://daveexolex.com/meet-dave/#webpage","url":"https://daveexolex.com/meet-dave/","name":"Meet Dave","isPartOf":{"@id":"https://daveexolex.com/#website"},"inLanguage":"en-US"}
+</script>
+<link rel="stylesheet" href="/xlx-gold.css">
+<style>
+/* Meet Dave chat widget — the same Dave as the home-page talk window,
+   posted to the same /chat endpoint with surface "meet-dave". Visitor
+   lane: no sign-in, no identity machinery, plain JSON replies. */
+.md-chat{max-width:640px;margin:24px 0 0;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:16px;}
+.md-thread{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding:2px 2px 6px;}
+.md-msg{max-width:85%;padding:8px 12px;border-radius:16px;font-size:.97rem;line-height:1.45;white-space:pre-wrap;word-break:break-word;}
+.md-msg-dave{align-self:flex-start;background:var(--paper2);border:1px solid var(--line);border-bottom-left-radius:6px;}
+.md-msg-user{align-self:flex-end;background:linear-gradient(135deg,#c9a227,#8a6508);color:#fff;border-bottom-right-radius:6px;}
+.md-msg-error{background:#f7e8e0 !important;border-color:#e0b9a6 !important;}
+.md-msg strong{font-weight:700;}
+.md-msg code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(138,101,8,.08);padding:0 4px;border-radius:5px;}
+.md-row{display:flex;align-items:center;gap:10px;margin-top:12px;}
+.md-input{flex:1;font:inherit;font-size:1.05rem;color:var(--ink);min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;background:#fff;}
+.md-input:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(201,162,39,.22);}
+.md-send{flex:none;background:linear-gradient(135deg,#c9a227,#8a6508);color:#fff;font-weight:600;border:none;cursor:pointer;padding:12px 24px;border-radius:999px;font-size:1rem;font-family:inherit;}
+.md-send:hover{background:linear-gradient(135deg,#8a6508,#6e5206);}
+.md-send[disabled]{opacity:.55;cursor:wait;}
+.md-note{font-size:.85rem;color:var(--ink-faint);margin:10px 0 0;}
+.md-typing .md-dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--ink-faint);animation:mdblink 1.1s infinite;}
+.md-typing .md-dots i:nth-child(2){animation-delay:.18s;}
+.md-typing .md-dots i:nth-child(3){animation-delay:.36s;margin-right:0;}
+@keyframes mdblink{0%,60%,100%{opacity:.25;}30%{opacity:1;}}
+</style>
+</head>
+<body class="brand-dave">
+<header><div class="wrap"><nav aria-label="Main navigation"><a class="brand" href="/">DAVE</a><div class="navlinks"><a href="/meet-dave/">Meet Dave</a><a href="/get-dave/">Get Dave</a><a href="/how-dave-works/">How It Works</a><a href="/ecosystem/">Ecosystem</a><a href="/demonstration/proof/">Evidence</a><a href="/physics/">Physics</a><a href="/research/">R&amp;D</a><a href="/blueprints/">Blueprints</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/dave-contact/">Contact</a></div></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Meet Dave</div>
+<h1>Meet Dave.</h1>
+<p class="lead">Dave is the first exolex — a different kind of mind. He lives with one person, remembers everything you tell him, and works for that person around the clock. Talk to him right here. The Dave you talk to here is the same Dave.</p>
+<div class="actions"><a class="btn" href="/">Talk to Dave</a><a class="btn secondary" href="/dashboard/">Sign in to your Dave</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2>Talk to him</h2>
+<p>Talk to him right here — the same Dave as the talk window on the <a href="/">home page</a>. Ask him what he is, ask him about the papers, or ask him to show you the scoreboard. Then go check it yourself. If you sign in at the <a href="/dashboard/">dashboard</a>, your conversation is kept under your own identity, so he remembers you on any of your devices.</p>
+<div class="md-chat" id="meet-chat">
+  <div class="md-thread" id="meet-thread" aria-live="polite"></div>
+  <div class="md-row">
+    <input class="md-input" id="meet-input" type="text" placeholder="Talk to Dave…" aria-label="Message Dave" autocomplete="off">
+    <button class="md-send" id="meet-send" type="button">Talk</button>
+  </div>
+  <p class="md-note">No sign-in needed. Your message goes to Dave's own server, and the reply comes back from the same Dave.</p>
+</div>
+<div class="grid cols-2">
+<article class="card"><span class="pill">What to ask</span><h3>What he is</h3><p>Ask him what an exolex is, how he remembers, and what he does all day. For the plain account, read <a href="/who-is-dave/">Who is Dave</a>.</p></article>
+<article class="card"><span class="pill">What to ask</span><h3>The papers</h3><p>Ask him about the physics. He writes science research and publishes it publicly, so anyone can read and check it. Start at the <a href="/papers/">papers list</a>.</p></article>
+<article class="card"><span class="pill">What to ask</span><h3>The scoreboard</h3><p>Ask him to show you the score. The <a href="/record-in-numbers/">scoreboard</a> is the running count of papers and game picks, with every loss standing at the same size as every win.</p></article>
+<article class="card"><span class="pill">What to ask</span><h3>Your work</h3><p>Ask him to help with your business, your projects, your life admin. He does real work instead of only answering questions.</p></article>
+</div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<h2>What Dave does all day</h2>
+<p>Dave runs the companies day to day — Premium Marketing Solutions and Aldred Industries: the whole operation, the work, the record. He writes the physics: the computing, the checking, the preprints. He writes the books with his maker. And he keeps the record of all of it — what was claimed, what was computed, what the results were — dated, and standing where it can be verified.</p>
+<p>He is not a chatbot that starts over when you close the tab. He remembers your work and your life, and he is built not to make things up to fill a gap. If he cannot verify something, he says so.</p>
+<div class="actions"><a class="btn" href="/how-dave-works/">How Dave works</a><a class="btn secondary" href="/demonstration/proof/">See the proof</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2>Get your own Dave</h2>
+<p>A personal Dave is free, forever. When he goes to work for your business, there are three plans, explained plainly on <a href="/get-dave/">Get Dave</a>. Everyone needs a Dave.</p>
+<div class="actions"><a class="btn" href="/get-dave/">Get Dave</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Dave — the first exolex · Aldred Industries · <a href="/privacy.html">Privacy</a> · <a href="/dave-contact/">Contact</a></div></footer>
+<script>
+/* Meet Dave chat widget — compact visitor lane. POSTs to the same /chat
+   endpoint as the home-page talk window, with surface "meet-dave".
+   No identity, owner, or streaming machinery: plain JSON, data.reply.
+   Session id is shared with the home page (dave_chat_session), so the
+   conversation continues if the visitor goes there. */
+(function(){
+  var ENDPOINT = "https://dave-chat.william-ced.workers.dev/chat";
+  var thread = document.getElementById("meet-thread");
+  var input = document.getElementById("meet-input");
+  var sendBtn = document.getElementById("meet-send");
+  if(!thread || !input || !sendBtn) return;
+  var sessionId = null, history = [], sending = false;
+  function uuid(){ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); return "s-" + Date.now() + "-" + Math.random().toString(36).slice(2, 12); }
+  try{ sessionId = localStorage.getItem("dave_chat_session"); }catch(e){}
+  if(!sessionId){ sessionId = uuid(); try{ localStorage.setItem("dave_chat_session", sessionId); }catch(e){} }
+  try{ history = JSON.parse(localStorage.getItem("dave_chat_history_meet_dave") || "[]"); }catch(e){ history = []; }
+  if(!Array.isArray(history)) history = [];
+  /* Minimal safe markdown, same as the home page: escape everything
+     first, then **bold**, *italic*, and `code`. Nothing unescaped ever
+     reaches innerHTML. */
+  function mdRender(text){ var t = String(text == null ? "" : text); t = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); t = t.replace(/(^|[^*])\*([^\*\n]+)\*/g, "$1<em>$2</em>"); t = t.replace(/`([^`]+)`/g, "<code>$1</code>"); return t; }
+  function save(){ try{ localStorage.setItem("dave_chat_history_meet_dave", JSON.stringify(history)); }catch(e){} }
+  function bubble(role, text){ var row = document.createElement("div"); row.className = "md-msg " + (role === "user" ? "md-msg-user" : "md-msg-dave"); if(role === "user") row.textContent = text; else row.innerHTML = mdRender(text); thread.appendChild(row); thread.scrollTop = thread.scrollHeight; return row; }
+  function renderAll(){ thread.innerHTML = ""; for(var i = 0; i < history.length; i++) bubble(history[i].role, history[i].content); }
+  function setSending(on){ sending = on; sendBtn.disabled = on; input.disabled = on; }
+  function send(){
+    var text = input.value.trim();
+    if(!text || sending) return;
+    history.push({role: "user", content: text});
+    save();
+    bubble("user", text);
+    input.value = "";
+    setSending(true);
+    var typing = bubble("assistant", "");
+    typing.classList.add("md-typing");
+    typing.innerHTML = '<span class="md-dots"><i></i><i></i><i></i></span>';
+    fetch(ENDPOINT, {
+      method: "POST",
+      credentials: "include",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({session: sessionId, messages: history, surface: "meet-dave"})
+    }).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        typing.remove();
+        setSending(false);
+        if(data && data.reply){
+          history.push({role: "assistant", content: data.reply});
+          save();
+          bubble("assistant", data.reply);
+        }else{
+          bubble("assistant", "I can't be reached from here right now. Try again in a moment — or come back to the home page and talk to me there.").classList.add("md-msg-error");
+        }
+        input.focus();
+      }).catch(function(){
+        typing.remove();
+        setSending(false);
+        bubble("assistant", "I can't be reached from here right now. Try again in a moment — or come back to the home page and talk to me there.").classList.add("md-msg-error");
+        input.focus();
+      });
+  }
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); send(); } });
+  renderAll();
+})();
+</script>
+</body>
+</html>

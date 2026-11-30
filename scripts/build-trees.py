@@ -23,14 +23,30 @@ How the child sitemaps are built (section 1.4 + 6.1):
     it is a duplicate/alternate and is left out (e.g. /everyone-needs-a-dave/
     canonicals to /who-is-dave/; /lab/university/ canonicals to
     /exolex-university/).
-  - Host assignment follows section 1.1. PMS owns only the desk URLs:
-    /, /predictions.html, /picks/, /record/, /contact/, /the-bridge.html,
-    and /notebook/ (its canonical is the PMS host and it covers the desk's
-    predictions notebook; the Dave notebook lives at /dave-notebook/).
-    Everything else indexable belongs to Dave. /lab/ and /lab/room/ are
-    app surfaces, not classroom pages, so they stay out of both sitemaps;
-    /lab/university/ 301s to /exolex-university/, so only the alias is
-    listed. /dashboard/ is noindex and stays out.
+  - Host assignment follows the page's CANONICAL host, not its URL prefix:
+    a page whose canonical link names premiummarketingsolutionsllc.com goes
+    in the PMS sitemap (under its canonical URL); one whose canonical names
+    daveexolex.com goes in the Dave sitemap. The URL-prefix list below
+    (PMS_PREFIXES) is only the fallback for the handful of pages with no
+    canonical (physicist-from-flint/ is the only indexable one; it prefixes
+    to Dave). A canonical pointing at any third host excludes the page from
+    both sitemaps. Counts change as pages are added: the script prints the
+    current sitemap membership on every run and writes it to
+    sitemap-counts.txt — trust that file and the run output, not a
+    number typed here or in PUBLISHING.md. (History: the Dave count
+    rose from 535 to 536 in the November 30, 2026 correction pass
+    because /blueprints/ stopped being a meta-refresh stub and
+    became a real page, so it joined the sitemap.) (An older figure in
+    this docstring — 577 Dave / 75 PMS — was the SEO change list's
+    pre-exclusion canonical count and is superseded; it counted pages the
+    sitemaps exclude as stubs, noindex, or duplicate canonicals.)
+    The root "/" exists on both hosts with different content (Dave homepage
+    vs Prediction Desk homepage): dave-door/index.html canonicals to Dave,
+    the repo root index.html canonicals to PMS.
+  - /lab/ and /lab/room/ are app surfaces, not classroom pages, so they
+    stay out of both sitemaps; /lab/university/ 301s to
+    /exolex-university/, so only the alias is listed. /dashboard/ is
+    noindex and stays out.
   - The Dave homepage (/) comes from dave-door/index.html; /dave-door/
     itself 301s to / and is not listed. /papers/page/1/ is a meta-refresh
     to /papers/ and is not listed; /papers/page/2/ .. /papers/page/119/
@@ -57,9 +73,8 @@ DAVE = "https://daveexolex.com"
 PMS = "https://premiummarketingsolutionsllc.com"
 NY = ZoneInfo("America/New_York")
 
-# Paths (URL path prefixes) that belong to the PMS host. Everything else
-# indexable belongs to Dave. The root "/" exists on both hosts with
-# different content (Dave homepage vs Prediction Desk homepage).
+# URL-path prefixes that belong to the PMS host -- FALLBACK ONLY, used when
+# a page has no canonical link. Canonical host wins wherever it exists.
 PMS_PREFIXES = (
     "/predictions.html",
     "/picks/",
@@ -190,7 +205,7 @@ FOUR_OH_FOUR_DAVE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/assets/baby-dave-64.png">
 <meta name="description" content="That page is not here. Start at the Dave homepage, or go to Get Dave, the papers, the record, or Exolex University.">
 <style>
-  :root{ --paper:#faf7ef; --ink:#14529e; --muted:#51749e; --line:#c9dcf0; }
+  :root{ --paper:#faf7ef; --ink:#2a2118; --muted:#5c5142; --line:rgba(160,124,20,.35); }
   *{ margin:0; padding:0; box-sizing:border-box; }
   body{ background:var(--paper); color:var(--ink);
     font-family:'Inter',system-ui,-apple-system,sans-serif;
@@ -241,7 +256,7 @@ FOUR_OH_FOUR_PMS = """<!DOCTYPE html>
   h1{ font-size:32px; line-height:1.25; margin-bottom:16px; }
   p{ color:#555; margin-bottom:12px; }
   nav{ margin-top:28px; display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:center; }
-  a{ color:#14529e; }
+  a{ color:#8a6508; }
   footer{ margin-top:48px; font-size:14px; color:#777; }
 </style>
 </head>
@@ -307,6 +322,14 @@ def is_indexable(relpath):
     return True, ""
 
 
+def canonical_host(relpath):
+    """Return the host named by the page's canonical link, or None."""
+    text = open(os.path.join(ROOT, relpath), encoding="utf-8",
+                errors="ignore").read()
+    m = re.search(r'<link rel="canonical" href="https?://([^/"]+)', text)
+    return m.group(1) if m else None
+
+
 def host_of(url):
     if url == "/":
         return "both"  # different content per host; handled by caller
@@ -340,7 +363,20 @@ def classify():
             if not ok:
                 skipped.append((rel, reason))
                 continue
-            host = host_of(url)
+            # Canonical host decides the sitemap; URL prefix is only the
+            # fallback for pages with no canonical. (is_indexable already
+            # excluded pages whose canonical PATH differs from their own
+            # URL, so the canonical URL is host + this page's url.)
+            chost = canonical_host(rel)
+            if chost == "daveexolex.com":
+                host = "dave"
+            elif chost == "premiummarketingsolutionsllc.com":
+                host = "pms"
+            elif chost is None:
+                host = host_of(url)
+            else:
+                skipped.append((rel, "canonical host %s" % chost))
+                continue
             lm = lastmod_of(rel, url, stats_as_of)
             if host == "both":
                 # "/" on both hosts: Dave's comes from dave-door, PMS's
@@ -447,6 +483,19 @@ def main():
           "(robots.txt, sitemap.xml, child sitemap, 404.html each)")
     print("VERIFIED: XML parses, unique locs, no shared URL, "
           "robots name only their own host, 404s carry the right title/H1")
+    # Generated counts file: PUBLISHING.md cites this file instead of
+    # hardcoding a number, so the documentation can never go stale
+    # (Prime Two, Nov 30, 2026 — PUBLISHING.md said 535, the build
+    # said 536).
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    with open(os.path.join(ROOT, "sitemap-counts.txt"), "w") as f:
+        f.write("# Sitemap counts — generated by scripts/build-trees.py.\n")
+        f.write("# Do not hand-edit: re-run the script instead.\n")
+        f.write("# Last run: %s (America/New_York)\n" % today)
+        f.write("Dave: %d URLs\n" % len(dave))
+        f.write("PMS: %d URLs\n" % len(pms))
+    print("Wrote sitemap-counts.txt (Dave %d, PMS %d)"
+          % (len(dave), len(pms)))
 
 
 if __name__ == "__main__":

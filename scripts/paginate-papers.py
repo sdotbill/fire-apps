@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 """Paginate /papers/ (SEO change list section 2.1).
 
+STATUS (November 30, 2026) — DO NOT RUN. The source model below no
+longer matches papers/index.html: the register has grown past the
+pagination-time counts and now lives in papers/page/2-123 (6,066 cards,
+6,065 unique DOIs, counted November 30, 2026 — 50 per page through
+page 122, 16 on page 123), while the landing page holds the featured 50
+papers and a JS log div in main1. The script's main() fails at the
+guard below before writing anything. Re-point the source at the
+register (papers/page/2-123 or papers/catalogue.json) before any
+re-run; the 5,912 / 5,906 / 119 figures in the body below are the
+pagination-time counts, kept as the record of what the script did.
+
 Source: papers/index.html (6,514,402 bytes, 41,593 lines).
 
 What the source actually is (found by parsing, not by the change list's
@@ -205,7 +216,16 @@ def main():
     m1_start = text.rfind('<main>', 0, h1_pos)
     m1_end = text.find('</main>', h1_pos)
     main1 = text[m1_start:m1_end]
-    assert main1.count('<div class="card">') == 5912, main1.count('<div class="card">')
+    # Guard (Nov 30, 2026): the register source moved to papers/page/2-123
+    # (6,066 cards, 6,065 unique DOIs). The landing page no longer holds
+    # the register in main1 — fail here, before writing anything.
+    n_cards = main1.count('<div class="card">')
+    if n_cards != 6066:
+        raise SystemExit(
+            "paginate-papers: main1 holds %d cards, not the 6,066-card "
+            "register (counted Nov 30, 2026). The register source moved "
+            "to papers/page/2-123; do not run until the script is "
+            "re-pointed at the register." % n_cards)
     # The header keeps the site chrome as-is (it contains a small
     # <main><div id="log"></div></main> widget container inside the header
     # form — part of the header, left alone).

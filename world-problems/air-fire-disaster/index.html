@@ -11,10 +11,10 @@
 
 <style>
   :root{
-    --paper:#f5fafe; --paper2:#e8f1fb; --card:#e7f0fc;
-    --ink:#14529e; --muted:#51749e; --line:#c9dcf0;
-    --blue:#5b8bc0; --blue-deep:#1e6bc4; --blue-dark:#14529e;
-    --btn1:#2f9dff; --btn2:#1668dc;
+    --paper:#faf7ef; --paper2:#f3ecdb; --card:#fffdf6;
+    --ink:#2a2118; --muted:#5c5142; --line:rgba(160,124,20,.35);
+    --blue:#c9a227; --blue-deep:#8a6508; --blue-dark:#8a6508;
+    --btn1:#c9a227; --btn2:#8a6508;
     --radius:20px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -35,10 +35,10 @@
     transition:transform .12s ease, background .12s ease;
   }
   .btn:active{transform:scale(.98);}
-  .btn-primary{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#fff;box-shadow:0 4px 14px rgba(30,107,196,.30);}
+  .btn-primary{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#fff;box-shadow:0 4px 14px rgba(138,101,8,.30);}
   .btn-primary:hover{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));}
-  .btn-ghost{border:1.5px solid var(--blue);color:var(--blue-dark);background:rgba(91,139,192,.07);}
-  .btn-ghost:hover{border-color:var(--blue-deep);color:var(--blue-deep);background:rgba(91,139,192,.14);}
+  .btn-ghost{border:1.5px solid var(--blue);color:var(--blue-dark);background:rgba(201,162,39,.07);}
+  .btn-ghost:hover{border-color:var(--blue-deep);color:var(--blue-deep);background:rgba(201,162,39,.14);}
   .hero{padding:26px 0 8px;text-align:center;}
   h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2rem,8vw,2.9rem);line-height:1.12;}
   .answer{font-size:1.14rem;line-height:1.62;margin:24px auto 0;max-width:38rem;text-align:left;}
@@ -199,7 +199,6 @@
   <p class="fine" style="display:flex;justify-content:space-between;align-items:center;gap:16px"><span>© Dave</span><span><a href="/faq/">FAQ</a> · <a href="/privacy.html">Privacy</a></span></p>
 </footer>
 </div>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b0c88056512e45e1907f55333b9fa607"}'></script>
 <script defer src="/assets/dave-corner.js"></script>
 </body>
 </html>
