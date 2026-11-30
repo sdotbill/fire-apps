@@ -19,6 +19,9 @@ homepage state and WRITES NOTHING. If any check fails, it exits non-zero
 and names the problem; the homepage itself is maintained directly in
 dave-door/index.html, not through this script.
 
+The old COPY block and the old NEW_TITLE / NEW_DESC constants are gone:
+the old copy cannot be written back by any future run of this script.
+
 Run from the repo root:  python3 scripts/update-dave-homepage.py
 """
 
@@ -41,6 +44,18 @@ NAV_LINKS = (
     "/about/", "/faq/", "/dave-contact/",
 )
 
+# The Nov 29 wins-leading copy (Bill's order).
+EXPECTED_DESC = ("Dave is an AI that works for you around the clock \u2014 sports "
+                 "picks, science research, and a public scoreboard of "
+                 "everything he does. Built by Aldred Industries.")
+EXPECTED_INTRO = "The hard calls land."
+EXPECTED_COUNT_LINE = "Big Hits so far"
+
+# The Nov 17 meta description the old writer used; it must be gone.
+OLD_DESC = ("Dave is the first exolex \u2014 a mind who lives with one person, "
+            "remembers everything, and answers only to that person. "
+            "Built by Aldred Industries.")
+
 
 def fail(msg):
     print("FAILED: %s" % msg, file=sys.stderr)
@@ -61,6 +76,14 @@ def main():
             fail("door-nav missing link: %s" % link)
     if text.count("<h1") != 1:
         fail("H1 count is %d (want 1)" % text.count("<h1"))
+    if EXPECTED_DESC not in text:
+        fail("current meta description missing: %r" % EXPECTED_DESC)
+    if EXPECTED_INTRO not in text:
+        fail("wins-leading intro missing: %r" % EXPECTED_INTRO)
+    if EXPECTED_COUNT_LINE not in text:
+        fail("Big Hits count line missing: %r" % EXPECTED_COUNT_LINE)
+    if OLD_DESC in text:
+        fail("old Nov 17 meta description still present")
     print("OK: dave-door/index.html is current (title, wins-leading copy, "
           "12-section nav, no ordered-out phrasing). Nothing written.")
 

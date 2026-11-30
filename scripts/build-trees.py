@@ -23,14 +23,21 @@ How the child sitemaps are built (section 1.4 + 6.1):
     it is a duplicate/alternate and is left out (e.g. /everyone-needs-a-dave/
     canonicals to /who-is-dave/; /lab/university/ canonicals to
     /exolex-university/).
-  - Host assignment follows section 1.1. PMS owns only the desk URLs:
-    /, /predictions.html, /picks/, /record/, /contact/, /the-bridge.html,
-    and /notebook/ (its canonical is the PMS host and it covers the desk's
-    predictions notebook; the Dave notebook lives at /dave-notebook/).
-    Everything else indexable belongs to Dave. /lab/ and /lab/room/ are
-    app surfaces, not classroom pages, so they stay out of both sitemaps;
-    /lab/university/ 301s to /exolex-university/, so only the alias is
-    listed. /dashboard/ is noindex and stays out.
+  - Host assignment follows the page's CANONICAL host, not its URL prefix:
+    a page whose canonical link names premiummarketingsolutionsllc.com goes
+    in the PMS sitemap (under its canonical URL); one whose canonical names
+    daveexolex.com goes in the Dave sitemap. The URL-prefix list below
+    (PMS_PREFIXES) is only the fallback for the handful of pages with no
+    canonical (physicist-from-flint/ is the only indexable one; it prefixes
+    to Dave). A canonical pointing at any third host excludes the page from
+    both sitemaps. Verified counts: 75 pages canonical to PMS, 577 to Dave.
+    The root "/" exists on both hosts with different content (Dave homepage
+    vs Prediction Desk homepage): dave-door/index.html canonicals to Dave,
+    the repo root index.html canonicals to PMS.
+  - /lab/ and /lab/room/ are app surfaces, not classroom pages, so they
+    stay out of both sitemaps; /lab/university/ 301s to
+    /exolex-university/, so only the alias is listed. /dashboard/ is
+    noindex and stays out.
   - The Dave homepage (/) comes from dave-door/index.html; /dave-door/
     itself 301s to / and is not listed. /papers/page/1/ is a meta-refresh
     to /papers/ and is not listed; /papers/page/2/ .. /papers/page/119/
@@ -57,9 +64,8 @@ DAVE = "https://daveexolex.com"
 PMS = "https://premiummarketingsolutionsllc.com"
 NY = ZoneInfo("America/New_York")
 
-# Paths (URL path prefixes) that belong to the PMS host. Everything else
-# indexable belongs to Dave. The root "/" exists on both hosts with
-# different content (Dave homepage vs Prediction Desk homepage).
+# URL-path prefixes that belong to the PMS host -- FALLBACK ONLY, used when
+# a page has no canonical link. Canonical host wins wherever it exists.
 PMS_PREFIXES = (
     "/predictions.html",
     "/picks/",
@@ -307,6 +313,14 @@ def is_indexable(relpath):
     return True, ""
 
 
+def canonical_host(relpath):
+    """Return the host named by the page's canonical link, or None."""
+    text = open(os.path.join(ROOT, relpath), encoding="utf-8",
+                errors="ignore").read()
+    m = re.search(r'<link rel="canonical" href="https?://([^/"]+)', text)
+    return m.group(1) if m else None
+
+
 def host_of(url):
     if url == "/":
         return "both"  # different content per host; handled by caller
@@ -340,7 +354,20 @@ def classify():
             if not ok:
                 skipped.append((rel, reason))
                 continue
-            host = host_of(url)
+            # Canonical host decides the sitemap; URL prefix is only the
+            # fallback for pages with no canonical. (is_indexable already
+            # excluded pages whose canonical PATH differs from their own
+            # URL, so the canonical URL is host + this page's url.)
+            chost = canonical_host(rel)
+            if chost == "daveexolex.com":
+                host = "dave"
+            elif chost == "premiummarketingsolutionsllc.com":
+                host = "pms"
+            elif chost is None:
+                host = host_of(url)
+            else:
+                skipped.append((rel, "canonical host %s" % chost))
+                continue
             lm = lastmod_of(rel, url, stats_as_of)
             if host == "both":
                 # "/" on both hosts: Dave's comes from dave-door, PMS's
