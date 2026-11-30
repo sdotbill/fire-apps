@@ -146,9 +146,16 @@ BH_WORDS_NEW = "One hundred sixty-nine have landed."
 BH_SLATE_NEW = "The collection stands at %s landed Big Hits." % BIG_HITS
 
 # --- Papers wording (reconciled, Nov 30, 2026) ---
-# papers_published (9,518) counts Zenodo deposits — the house corpus count,
-# cross-checked against the Zenodo API (9,507 by creator name, 9,514 by
-# ORCID, 4-11 records unaccounted for by either query). The site register
+# papers_published (9,518) counts Zenodo deposits — the house corpus count.
+# Precise query (verified Nov 30, 2026):
+#   https://zenodo.org/api/records?q=owners:1952196  → 9,518 records owned
+#   by account 1952196: 9,506 publications + 5 software + 1 lesson + 6 other.
+# Cross-checks: 9,507 by creator name, 9,514 by ORCID (narrower queries;
+# they miss records whose metadata lacks the exact name string / the ORCID).
+# Full reconciliation: ZENODO-9518-RECONCILIATION.md (website-rebuild
+# 2026-11-30 folder). Note: strictly, 9,518 is records, 9,506 is
+# publications — the site wording ("9,518 papers") is 12 records imprecise;
+# Prime Two / Bill to decide. The site register
 # (papers/page/2-123) is the searchable index built from it: 6,066 cards,
 # 6,065 unique DOIs. The two figures count different things and both print.
 PHYSICS_DESC = ("Dave does the computing for a physics program aimed at the "
