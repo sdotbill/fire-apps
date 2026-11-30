@@ -6,7 +6,9 @@ Default outdir: /tmp/dave-tree (a staging dir, never inside the repo).
 
 The tree is the monorepo MINUS the PMS-only paths, with the Dave homepage
 at the root and the dist-dave/ generated files overlaid. This is what the
-publish Action pushes to the sdotbill/daveexolex repo.
+publish Action pushes to the sdotbill/daveexolex repo. The tree's CNAME is
+written explicitly as daveexolex.com — the repo root CNAME names the PMS
+host and is never copied into the Dave tree (Prime Two RC1 review).
 
 PMS-only paths (section 1.1; the desk URLs) are excluded: the picks/,
 record/, contact/, notebook/ and what-we-do/ directories, and the root
@@ -41,6 +43,12 @@ EXCLUDE_DIRS = {".git", ".github", "scripts", "dist-dave", "dist-pms",
 # Root files replaced by the dist-dave/ generated versions.
 REPLACED_ROOT_FILES = {"robots.txt", "sitemap.xml", "sitemap-dave.xml",
                        "sitemap-pms.xml"}
+# The repo root CNAME names the PMS host (premiummarketingsolutionsllc.com).
+# It must NEVER reach the Dave tree: the Dave tree gets its own CNAME
+# (daveexolex.com), written explicitly below. (Prime Two RC1 review,
+# Nov 30, 2026 — the old script copied the PMS CNAME into the Dave tree.)
+DAVE_CNAME = "daveexolex.com"
+PMS_CNAME = "premiummarketingsolutionsllc.com"
 
 
 def is_pms_path(relpath):
@@ -70,6 +78,10 @@ def assemble(outdir):
             if rel == "index.html":
                 excluded.append((rel, "PMS homepage (replaced)"))
                 continue
+            if rel == "CNAME":
+                # Never copied: the Dave tree gets its own CNAME below.
+                excluded.append((rel, "PMS CNAME (replaced)"))
+                continue
             if rel in REPLACED_ROOT_FILES:
                 excluded.append((rel, "replaced by dist-dave/"))
                 continue
@@ -89,6 +101,10 @@ def assemble(outdir):
     shutil.copy2(os.path.join(ROOT, "dave-door", "index.html"),
                  os.path.join(outdir, "index.html"))
     copied.append("index.html (from dave-door/index.html)")
+    # The Dave tree's own CNAME — never the repo root's PMS CNAME.
+    with open(os.path.join(outdir, "CNAME"), "w", encoding="utf-8") as f:
+        f.write(DAVE_CNAME + "\n")
+    copied.append("CNAME (daveexolex.com, written explicitly)")
     # Overlay the generated per-host files.
     dist_dave = os.path.join(ROOT, "dist-dave")
     for name in ("robots.txt", "sitemap.xml", "sitemap-dave.xml",
@@ -125,6 +141,16 @@ def main():
     for bad in ("predictions.html", "the-bridge.html", "picks",
                 "record", "contact", "notebook", "what-we-do"):
         assert not os.path.exists(os.path.join(outdir, bad)), bad
+    # CNAME assertion (Prime Two RC1 review): exactly one CNAME in the
+    # tree, at the root, naming the Dave host — never the PMS host.
+    cname_paths = []
+    for dirpath, _, filenames in os.walk(outdir):
+        if "CNAME" in filenames:
+            cname_paths.append(os.path.join(dirpath, "CNAME"))
+    assert cname_paths == [os.path.join(outdir, "CNAME")], cname_paths
+    cname = open(os.path.join(outdir, "CNAME"), encoding="utf-8").read().strip()
+    assert cname == DAVE_CNAME, "tree CNAME is %r, want %r" % (cname, DAVE_CNAME)
+    assert PMS_CNAME not in cname, "PMS domain in Dave CNAME"
     # The Dave homepage must be the Dave one (not the PMS one).
     home = open(os.path.join(outdir, "index.html"), encoding="utf-8").read()
     assert "Talk to Dave, the First Exolex" in home
@@ -133,7 +159,8 @@ def main():
     print("Dave tree: %d files in %s (%d copied, %d excluded)"
           % (n_files, outdir, len(copied), len(excluded)))
     print("VERIFIED: Dave homepage at /, no PMS-only path, "
-          "dist-dave/ files overlaid byte-identical")
+          "dist-dave/ files overlaid byte-identical, "
+          "CNAME = %s" % DAVE_CNAME)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,16 @@ How the child sitemaps are built (section 1.4 + 6.1):
     (PMS_PREFIXES) is only the fallback for the handful of pages with no
     canonical (physicist-from-flint/ is the only indexable one; it prefixes
     to Dave). A canonical pointing at any third host excludes the page from
-    both sitemaps. Verified counts: 75 pages canonical to PMS, 577 to Dave.
+    both sitemaps. Counts change as pages are added: the script prints the
+    current sitemap membership on every run — trust the run output, not a
+    number typed here. Last verified run (November 30, 2026): 536 URLs in
+    the Dave sitemap, 58 in the PMS sitemap. (The Dave count rose from
+    535 to 536 in the correction pass because /blueprints/ stopped being
+    a meta-refresh stub and became a real page, so it joined the
+    sitemap.) (An older figure in this
+    docstring — 577 Dave / 75 PMS — was the SEO change list's
+    pre-exclusion canonical count and is superseded; it counted pages the
+    sitemaps exclude as stubs, noindex, or duplicate canonicals.)
     The root "/" exists on both hosts with different content (Dave homepage
     vs Prediction Desk homepage): dave-door/index.html canonicals to Dave,
     the repo root index.html canonicals to PMS.
@@ -196,7 +205,7 @@ FOUR_OH_FOUR_DAVE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/assets/baby-dave-64.png">
 <meta name="description" content="That page is not here. Start at the Dave homepage, or go to Get Dave, the papers, the record, or Exolex University.">
 <style>
-  :root{ --paper:#faf7ef; --ink:#14529e; --muted:#51749e; --line:#c9dcf0; }
+  :root{ --paper:#faf7ef; --ink:#2a2118; --muted:#5c5142; --line:rgba(160,124,20,.35); }
   *{ margin:0; padding:0; box-sizing:border-box; }
   body{ background:var(--paper); color:var(--ink);
     font-family:'Inter',system-ui,-apple-system,sans-serif;
@@ -247,7 +256,7 @@ FOUR_OH_FOUR_PMS = """<!DOCTYPE html>
   h1{ font-size:32px; line-height:1.25; margin-bottom:16px; }
   p{ color:#555; margin-bottom:12px; }
   nav{ margin-top:28px; display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:center; }
-  a{ color:#14529e; }
+  a{ color:#8a6508; }
   footer{ margin-top:48px; font-size:14px; color:#777; }
 </style>
 </head>
