@@ -15,7 +15,7 @@
      held in an installed app's memory across a deploy converges to the
      live build instead of drifting (Bill, Nov 16 02:01 EST: the app
      showed an old rail while the site was already correct). -->
-<meta name="x-dash-build" content="b78431a5-20261201T1957">
+<meta name="x-dash-build" content="eca4c6f1-20261201T2001">
 <script>
 (function(){
   var mine = document.querySelector('meta[name="x-dash-build"]');
@@ -135,10 +135,9 @@
   .msg-user{align-self:flex-end;background:var(--gold);border:1px solid var(--gold-deep);color:var(--dark2);border-bottom-right-radius:6px;}
   .msg img.att{max-width:240px;border-radius:12px;display:block;margin-top:6px;}
   .msg .attname{font-size:.82rem;opacity:.85;}
-  /* Speaker button under each Dave reply (Dec 1 2026): tap to hear
-     the reply aloud. Plays Dave's Helio voice note when the reply
-     carries one; otherwise reads the text with the device's speech
-     voice, so the button always works. */
+  /* Speaker button under a Dave reply that carries his Helio voice
+     note (Dec 1 2026): tap to hear the reply in Dave's own voice.
+     Replies with no voice note get no button — no robot voice. */
   .msg-actions{display:flex;gap:6px;margin-top:7px;}
   .speakbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.95rem;line-height:1;}
   .speakbtn:hover{color:var(--ink);border-color:var(--gold-deep);}
@@ -683,10 +682,11 @@
       var t = document.createElement("span");
       t.textContent = m.content;
       d.appendChild(t);
-      if(m.role === "assistant"){
-        /* Speaker button on every Dave reply (Dec 1 2026): tap to
-           hear it aloud — his Helio voice note when the reply
-           carries one, otherwise the device reading the text. */
+      if(m.role === "assistant" && m.audio){
+        /* Speaker button on a Dave reply that carries his Helio
+           voice note (Dec 1 2026): tap to hear it in his real
+           voice. Replies with no voice note get no button — there
+           is no Helio recording to play, and no robot voice. */
         var acts = document.createElement("div");
         acts.className = "msg-actions";
         var sb = document.createElement("button");
@@ -916,40 +916,24 @@
       .catch(function(){ play(full); });
   }
 
-  /* Speaker button on each Dave reply (Dec 1 2026): tap to hear it.
-     If the reply carries Dave's Helio voice note, that recording
-     plays — his real voice, the same one that auto-plays on arrival.
-     If a reply has no voice note, the text is read with the device's
-     speech voice, so the button always works. Only one reply speaks
-     at a time; tapping the playing button stops it. (The page rule
-     stands — Dave's voice is Helio; the device voice is only the
-     fallback when no Helio recording exists for that reply.) */
+  /* Speaker button on a Dave reply (Dec 1 2026): tap to hear it in
+     Dave's own voice — Helio, the same voice Prime uses. The button
+     only appears on replies that carry a Helio voice note, and it
+     plays that recording. There is no robot voice anywhere here: a
+     reply with no voice note gets no button, because there is no
+     Helio recording to play. Only one reply speaks at a time;
+     tapping the playing button stops it. */
   var speakBtn = null;
   function stopSpeaking(){
     try{ if(voiceEl){ voiceEl.pause(); voiceEl = null; } }catch(e){}
-    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
     if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; }
   }
   function speakReply(msg, btn){
     if(speakBtn === btn){ stopSpeaking(); return; }
     stopSpeaking();
-    if(!msg || !msg.content) return;
+    if(!msg || !msg.audio) return;
     speakBtn = btn; btn.classList.add("playing");
-    if(msg.audio){ playVoice(msg.audio); return; }
-    if(!window.speechSynthesis){ speakBtn = null; btn.classList.remove("playing"); return; }
-    var u = new SpeechSynthesisUtterance(msg.content);
-    u.lang = "en-US";
-    try{
-      var vs = window.speechSynthesis.getVoices() || [];
-      var pick = null, i;
-      for(i = 0; i < vs.length; i++){ if(vs[i].lang && vs[i].lang.indexOf("en") === 0 && /google us english/i.test(vs[i].name)){ pick = vs[i]; break; } }
-      if(!pick){ for(i = 0; i < vs.length; i++){ if(vs[i].lang === "en-US"){ pick = vs[i]; break; } } }
-      if(!pick){ for(i = 0; i < vs.length; i++){ if(vs[i].lang && vs[i].lang.indexOf("en") === 0){ pick = vs[i]; break; } } }
-      if(pick) u.voice = pick;
-    }catch(e){}
-    u.onend = function(){ if(speakBtn === btn){ speakBtn = null; } btn.classList.remove("playing"); };
-    u.onerror = function(){ if(speakBtn === btn){ speakBtn = null; } btn.classList.remove("playing"); };
-    window.speechSynthesis.speak(u);
+    playVoice(msg.audio);
   }
 
   /* mic (speech in only) */
