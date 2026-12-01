@@ -135,6 +135,14 @@
   .msg-user{align-self:flex-end;background:var(--gold);border:1px solid var(--gold-deep);color:var(--dark2);border-bottom-right-radius:6px;}
   .msg img.att{max-width:240px;border-radius:12px;display:block;margin-top:6px;}
   .msg .attname{font-size:.82rem;opacity:.85;}
+  /* Pictures and graphs in a Dave reply (Dec 1 2026): the worker hands
+     the model picture URLs and the model draws charts; this is what
+     makes them show up instead of rendering as literal markup. */
+  .msg figure.pic{margin:8px 0 2px;}
+  .msg img.pic{max-width:100%;border-radius:12px;display:block;}
+  .msg figure.pic figcaption{font-size:.82rem;opacity:.85;margin-top:4px;}
+  .msg svg.chart{max-width:100%;height:auto;display:block;margin:8px 0 2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;}
+  .msg a{color:inherit;text-decoration:underline;}
   /* Speaker button under a Dave reply that carries his Helio voice
      note (Dec 1 2026): tap to hear the reply in Dave's own voice.
      Replies with no voice note get no button — no robot voice. */
@@ -662,6 +670,110 @@
     renderThread();
   }
 
+  /* Rich rendering for a Dave reply (Dec 1 2026): plain text is
+     escaped, then three things render as real content — picture lines
+     [[IMG: url | caption]] and ![alt](url) images become pictures,
+     fenced chart blocks become simple SVG graphs, and bare https links
+     become tappable links. Anything else stays plain text. User
+     messages never pass through here — only Dave's replies. A bad
+     chart or a disallowed image URL falls back to plain text. */
+  /* Pictures only load from these hosts (the free image sources the
+     toolbox uses). Any other host stays as text with a tappable link —
+     a picture URL from anywhere else never auto-loads. */
+  var IMG_HOSTS = ["staticflickr.com", "wikimedia.org", "openverse.org", "pexels.com", "unsplash.com", "pixabay.com", "openclipart.org", "rawpixel.com", "flickr.com"];
+  function imgUrlOk(u){
+    if(!/^https:\/\//i.test(u)) return false;
+    var host = "";
+    try { host = new URL(u).hostname.toLowerCase(); } catch(_e){ return false; }
+    for(var i = 0; i < IMG_HOSTS.length; i++){
+      if(host === IMG_HOSTS[i] || host.slice(-IMG_HOSTS[i].length - 1) === "." + IMG_HOSTS[i]) return true;
+    }
+    return false;
+  }
+  function escHtml(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fmtNum(v){ return (Math.round(v * 100) / 100).toString(); }
+  function renderChart(spec){
+    try {
+      var s = typeof spec === "string" ? JSON.parse(spec) : spec;
+      if(!s || (s.type !== "bar" && s.type !== "line")) return null;
+      var labels = s.labels, values = s.values;
+      if(!labels || !values || labels.length !== values.length) return null;
+      if(labels.length < 2 || labels.length > 12) return null;
+      var nums = [];
+      for(var i = 0; i < values.length; i++){
+        var v = Number(values[i]);
+        if(!isFinite(v)) return null;
+        nums.push(v);
+      }
+      var W = 340, H = 190, PL = 44, PR = 10, PT = 26, PB = 28;
+      var iw = W - PL - PR, ih = H - PT - PB;
+      var mn = Math.min.apply(null, nums), mx = Math.max.apply(null, nums);
+      if(mx === mn){ mx = mn + 1; }
+      var lo = mn < 0 ? mn : 0;
+      var span = mx - lo;
+      var X = function(i){ return PL + (labels.length === 1 ? iw / 2 : (i / (labels.length - 1)) * iw); };
+      var Y = function(v){ return PT + ih - ((v - lo) / span) * ih; };
+      var y0 = Y(0);
+      var out = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escHtml(s.title || "Chart") + '">';
+      out += '<text x="' + (W / 2) + '" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">' + escHtml(s.title || "") + '</text>';
+      out += '<line x1="' + PL + '" y1="' + PT + '" x2="' + PL + '" y2="' + (PT + ih) + '" stroke="currentColor" opacity="0.35"/>';
+      out += '<line x1="' + PL + '" y1="' + (PT + ih) + '" x2="' + (PL + iw) + '" y2="' + (PT + ih) + '" stroke="currentColor" opacity="0.35"/>';
+      out += '<text x="4" y="' + (PT + 10) + '" font-size="10" fill="currentColor" opacity="0.7">' + escHtml(fmtNum(mx)) + '</text>';
+      out += '<text x="4" y="' + (PT + ih) + '" font-size="10" fill="currentColor" opacity="0.7">' + escHtml(fmtNum(lo)) + '</text>';
+      if(s.type === "bar"){
+        var bw = Math.min(34, iw / labels.length * 0.6);
+        for(var b = 0; b < nums.length; b++){
+          var by = Y(nums[b]);
+          var top = Math.min(by, y0), h = Math.max(1, Math.abs(by - y0));
+          out += '<rect x="' + (X(b) - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="#c9a227"/>';
+          out += '<text x="' + X(b).toFixed(1) + '" y="' + (top - 4).toFixed(1) + '" text-anchor="middle" font-size="10" fill="currentColor">' + escHtml(fmtNum(nums[b])) + '</text>';
+          out += '<text x="' + X(b).toFixed(1) + '" y="' + (PT + ih + 16) + '" text-anchor="middle" font-size="10" fill="currentColor">' + escHtml(String(labels[b]).slice(0, 12)) + '</text>';
+        }
+      } else {
+        var pts = [];
+        for(var l = 0; l < nums.length; l++) pts.push(X(l).toFixed(1) + "," + Y(nums[l]).toFixed(1));
+        out += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#c9a227" stroke-width="2.5"/>';
+        for(var p = 0; p < nums.length; p++){
+          out += '<circle cx="' + X(p).toFixed(1) + '" cy="' + Y(nums[p]).toFixed(1) + '" r="3.5" fill="#c9a227"/>';
+          out += '<text x="' + X(p).toFixed(1) + '" y="' + (Y(nums[p]) - 7).toFixed(1) + '" text-anchor="middle" font-size="10" fill="currentColor">' + escHtml(fmtNum(nums[p])) + '</text>';
+          out += '<text x="' + X(p).toFixed(1) + '" y="' + (PT + ih + 16) + '" text-anchor="middle" font-size="10" fill="currentColor">' + escHtml(String(labels[p]).slice(0, 12)) + '</text>';
+        }
+      }
+      out += '</svg>';
+      return out;
+    } catch(_e){ return null; }
+  }
+  function renderRich(text){
+    var src = String(text == null ? "" : text);
+    var tokens = [];
+    function stash(html){ tokens.push(html); return "\x01" + (tokens.length - 1) + "\x01"; }
+    /* 1. Chart blocks first (before escaping — the JSON must stay intact). */
+    src = src.replace(/```chart[^\n]*\n([\s\S]*?)```/g, function(_m, body){
+      var svg = renderChart(body);
+      return svg ? stash(svg) : _m;
+    });
+    /* 2. Escape everything left. */
+    var esc = escHtml(src);
+    /* 3. Picture markers [[IMG: url | caption]] (already escaped here, so
+       the captured url/caption are used as-is — no double-escaping). */
+    esc = esc.replace(/\[\[IMG:\s*([^\]|]+?)\s*\|\s*([^\]]*?)\]\]/g, function(_all, url, cap){
+      var u = url.trim();
+      if(!imgUrlOk(u)) return _all;
+      return stash('<figure class="pic"><img class="pic" src="' + u + '" alt="' + cap.trim() + '" loading="lazy" referrerpolicy="no-referrer"><figcaption>' + cap.trim() + '</figcaption></figure>');
+    });
+    /* 4. Markdown images ![alt](url). */
+    esc = esc.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, function(_all, alt, url){
+      if(!imgUrlOk(url)) return _all;
+      return stash('<figure class="pic"><img class="pic" src="' + url + '" alt="' + alt + '" loading="lazy" referrerpolicy="no-referrer"><figcaption>' + alt + '</figcaption></figure>');
+    });
+    /* 5. Bare https links become tappable. */
+    esc = esc.replace(/(https?:\/\/[^\s<>"']+)/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; });
+    /* 6. Restore the stashed pictures and charts. */
+    esc = esc.replace(/\x01(\d+)\x01/g, function(_m, i){ return tokens[+i] || ""; });
+    return esc;
+  }
   function renderThread(){
     typingEl = null; /* a rebuild wipes any live typing dots with the DOM */
     inner.innerHTML = "";
@@ -680,8 +792,16 @@
          history[idx + 1].content.indexOf("You are through to ") === 0) return;
       var d = document.createElement("div");
       d.className = "msg " + (m.role === "user" ? "msg-user" : "msg-dave");
-      var t = document.createElement("span");
-      t.textContent = m.content;
+      var t;
+      if(m.role === "assistant"){
+        /* Dave's replies render rich (pictures, graphs, links) — see
+           renderRich. User messages stay plain text, always. */
+        t = document.createElement("div");
+        t.innerHTML = renderRich(m.content);
+      } else {
+        t = document.createElement("span");
+        t.textContent = m.content;
+      }
       d.appendChild(t);
       if(m.role === "assistant" && (m.audio || m.voiceId)){
         /* Audio box on a Dave reply (Dec 1 2026): the reply's Helio
