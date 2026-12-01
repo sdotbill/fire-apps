@@ -15,7 +15,7 @@
      held in an installed app's memory across a deploy converges to the
      live build instead of drifting (Bill, Nov 16 02:01 EST: the app
      showed an old rail while the site was already correct). -->
-<meta name="x-dash-build" content="a56e5204-20261116T1333">
+<meta name="x-dash-build" content="b78431a5-20261201T1957">
 <script>
 (function(){
   var mine = document.querySelector('meta[name="x-dash-build"]');
@@ -135,6 +135,14 @@
   .msg-user{align-self:flex-end;background:var(--gold);border:1px solid var(--gold-deep);color:var(--dark2);border-bottom-right-radius:6px;}
   .msg img.att{max-width:240px;border-radius:12px;display:block;margin-top:6px;}
   .msg .attname{font-size:.82rem;opacity:.85;}
+  /* Speaker button under each Dave reply (Dec 1 2026): tap to hear
+     the reply aloud. Plays Dave's Helio voice note when the reply
+     carries one; otherwise reads the text with the device's speech
+     voice, so the button always works. */
+  .msg-actions{display:flex;gap:6px;margin-top:7px;}
+  .speakbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.95rem;line-height:1;}
+  .speakbtn:hover{color:var(--ink);border-color:var(--gold-deep);}
+  .speakbtn.playing{background:#f3e3ae;color:var(--ink);border-color:var(--gold-deep);}
   .typing i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:tbl 1.1s infinite;}
   .typing i:nth-child(2){animation-delay:.18s;} .typing i:nth-child(3){animation-delay:.36s;margin-right:0;}
   @keyframes tbl{0%,60%,100%{opacity:.25;}30%{opacity:1;}}
@@ -672,7 +680,25 @@
          history[idx + 1].content.indexOf("You are through to ") === 0) return;
       var d = document.createElement("div");
       d.className = "msg " + (m.role === "user" ? "msg-user" : "msg-dave");
-      d.textContent = m.content;
+      var t = document.createElement("span");
+      t.textContent = m.content;
+      d.appendChild(t);
+      if(m.role === "assistant"){
+        /* Speaker button on every Dave reply (Dec 1 2026): tap to
+           hear it aloud — his Helio voice note when the reply
+           carries one, otherwise the device reading the text. */
+        var acts = document.createElement("div");
+        acts.className = "msg-actions";
+        var sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "speakbtn";
+        sb.setAttribute("aria-label", "Hear this reply");
+        sb.title = "Hear this reply";
+        sb.textContent = "🔊";
+        sb.addEventListener("click", function(){ speakReply(m, sb); });
+        acts.appendChild(sb);
+        d.appendChild(acts);
+      }
       inner.appendChild(d);
     });
     thread.scrollTop = thread.scrollHeight;
@@ -709,7 +735,7 @@
           }
           hideTyping();
           if(v.text){
-            history.push({role: "assistant", content: v.text});
+            history.push({role: "assistant", content: v.text, audio: v.audio || null});
             saveHistory(); renderThread();
           }
           if(v.audio) playVoice(v.audio);
@@ -749,7 +775,7 @@
               if(seen.indexOf(rep.id) >= 0) return;
               seen.push(rep.id);
               var v = takeVoice(rep.body);
-              if(v.text) history.push({role: "assistant", content: v.text});
+              if(v.text) history.push({role: "assistant", content: v.text, audio: v.audio || null});
               if(v.audio) lastAudio = v.audio;
               feedAdd("Dave replied", "Through the cloud · owner channel", "💬");
             });
@@ -879,14 +905,51 @@
       try{
         if(voiceEl){ voiceEl.pause(); }
         voiceEl = new Audio(src);
+        voiceEl.onended = function(){ if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; } };
         var p = voiceEl.play();
-        if(p && p.catch) p.catch(function(){});
+        if(p && p.catch) p.catch(function(){ if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; } });
       }catch(e){}
     };
     fetch(full, {credentials: "include"})
       .then(function(r){ return r.ok ? r.blob() : null; })
       .then(function(b){ play(b ? URL.createObjectURL(b) : full); })
       .catch(function(){ play(full); });
+  }
+
+  /* Speaker button on each Dave reply (Dec 1 2026): tap to hear it.
+     If the reply carries Dave's Helio voice note, that recording
+     plays — his real voice, the same one that auto-plays on arrival.
+     If a reply has no voice note, the text is read with the device's
+     speech voice, so the button always works. Only one reply speaks
+     at a time; tapping the playing button stops it. (The page rule
+     stands — Dave's voice is Helio; the device voice is only the
+     fallback when no Helio recording exists for that reply.) */
+  var speakBtn = null;
+  function stopSpeaking(){
+    try{ if(voiceEl){ voiceEl.pause(); voiceEl = null; } }catch(e){}
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; }
+  }
+  function speakReply(msg, btn){
+    if(speakBtn === btn){ stopSpeaking(); return; }
+    stopSpeaking();
+    if(!msg || !msg.content) return;
+    speakBtn = btn; btn.classList.add("playing");
+    if(msg.audio){ playVoice(msg.audio); return; }
+    if(!window.speechSynthesis){ speakBtn = null; btn.classList.remove("playing"); return; }
+    var u = new SpeechSynthesisUtterance(msg.content);
+    u.lang = "en-US";
+    try{
+      var vs = window.speechSynthesis.getVoices() || [];
+      var pick = null, i;
+      for(i = 0; i < vs.length; i++){ if(vs[i].lang && vs[i].lang.indexOf("en") === 0 && /google us english/i.test(vs[i].name)){ pick = vs[i]; break; } }
+      if(!pick){ for(i = 0; i < vs.length; i++){ if(vs[i].lang === "en-US"){ pick = vs[i]; break; } } }
+      if(!pick){ for(i = 0; i < vs.length; i++){ if(vs[i].lang && vs[i].lang.indexOf("en") === 0){ pick = vs[i]; break; } } }
+      if(pick) u.voice = pick;
+    }catch(e){}
+    u.onend = function(){ if(speakBtn === btn){ speakBtn = null; } btn.classList.remove("playing"); };
+    u.onerror = function(){ if(speakBtn === btn){ speakBtn = null; } btn.classList.remove("playing"); };
+    window.speechSynthesis.speak(u);
   }
 
   /* mic (speech in only) */
