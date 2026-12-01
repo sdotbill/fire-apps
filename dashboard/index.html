@@ -15,7 +15,7 @@
      held in an installed app's memory across a deploy converges to the
      live build instead of drifting (Bill, Nov 16 02:01 EST: the app
      showed an old rail while the site was already correct). -->
-<meta name="x-dash-build" content="e1d11bb9-20261201T2017">
+<meta name="x-dash-build" content="f7d04915-20261201T2116">
 <script>
 (function(){
   var mine = document.querySelector('meta[name="x-dash-build"]');
@@ -139,9 +139,10 @@
      note (Dec 1 2026): tap to hear the reply in Dave's own voice.
      Replies with no voice note get no button — no robot voice. */
   .msg-actions{display:flex;gap:6px;margin-top:7px;}
-  .speakbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.95rem;line-height:1;}
-  .speakbtn:hover{color:var(--ink);border-color:var(--gold-deep);}
+  .speakbtn{flex:none;display:inline-flex;align-items:center;gap:7px;min-width:44px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--gold-deep);background:var(--bg2);color:var(--ink);font-size:.9rem;line-height:1;cursor:pointer;}
+  .speakbtn:hover{border-color:var(--gold-deep);background:#f3e3ae;}
   .speakbtn.playing{background:#f3e3ae;color:var(--ink);border-color:var(--gold-deep);}
+  .speakbtn.loading{opacity:.6;cursor:wait;}
   .typing i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:tbl 1.1s infinite;}
   .typing i:nth-child(2){animation-delay:.18s;} .typing i:nth-child(3){animation-delay:.36s;margin-right:0;}
   @keyframes tbl{0%,60%,100%{opacity:.25;}30%{opacity:1;}}
@@ -682,20 +683,31 @@
       var t = document.createElement("span");
       t.textContent = m.content;
       d.appendChild(t);
-      if(m.role === "assistant" && m.audio){
-        /* Speaker button on a Dave reply that carries his Helio
-           voice note (Dec 1 2026): tap to hear it in his real
-           voice. Replies with no voice note get no button — there
-           is no Helio recording to play, and no robot voice. */
+      if(m.role === "assistant" && (m.audio || m.voiceId)){
+        /* Audio box on a Dave reply (Dec 1 2026): the reply's Helio
+           voice note, played like a voice note in a chat — tap and
+           it plays at once. While the note is still being made, the
+           box shows it is loading; when it is ready it becomes the
+           Listen button. Replies with neither a note nor a voice id
+           get no box — there is no Helio recording to play, and no
+           robot voice. */
         var acts = document.createElement("div");
         acts.className = "msg-actions";
         var sb = document.createElement("button");
         sb.type = "button";
-        sb.className = "speakbtn";
-        sb.setAttribute("aria-label", "Hear this reply");
-        sb.title = "Hear this reply";
-        sb.textContent = "🔊";
-        sb.addEventListener("click", function(){ speakReply(m, sb); });
+        if(m.audio){
+          sb.className = "speakbtn";
+          sb.setAttribute("aria-label", "Listen to this reply");
+          sb.title = "Listen to this reply";
+          sb.textContent = "▶ Listen";
+          sb.addEventListener("click", function(){ speakReply(m, sb); });
+        } else {
+          sb.className = "speakbtn loading";
+          sb.setAttribute("aria-label", "Voice note loading");
+          sb.title = "Dave's voice note is still loading";
+          sb.textContent = "⏳ Voice loading…";
+          sb.disabled = true;
+        }
         acts.appendChild(sb);
         d.appendChild(acts);
       }
@@ -735,7 +747,7 @@
           }
           hideTyping();
           if(v.text){
-            var item = {role: "assistant", content: v.text, audio: v.audio || null};
+            var item = {role: "assistant", content: v.text, audio: v.audio || null, voiceId: v.voiceId || null};
             history.push(item);
             saveHistory(); renderThread();
             if(v.voiceId && !v.audio) pollVoiceNote(item, v.voiceId);
@@ -778,7 +790,7 @@
               seen.push(rep.id);
               var v = takeVoice(rep.body);
               if(v.text){
-                var item = {role: "assistant", content: v.text, audio: v.audio || null};
+                var item = {role: "assistant", content: v.text, audio: v.audio || null, voiceId: v.voiceId || null};
                 history.push(item);
                 if(v.voiceId && !v.audio) pollVoiceNote(item, v.voiceId);
               }
@@ -914,65 +926,117 @@
   /* Voice-note polling (Dec 1 2026): an in-window Prime reply that
      carries only the hidden <!-- voice:<id> --> marker has no audio
      yet — the Helio note is still being synthesised. Poll
-     /owner/voicenote/<id> every 2 seconds for up to 60 seconds (30
+     /owner/voicenote/<id> every 1 second for up to 120 seconds (120
      tries); when the note is ready, pin its URL onto the history
-     item, persist it (so the speaker button survives a reload), and
-     re-render so the button appears. Never auto-plays — Bill taps
-     the speaker button when he wants to hear it. */
+     item, buffer it (see preloadVoice — the tap then plays at once),
+     persist it (so the audio box survives a reload), and re-render
+     so the box becomes the Listen button. Never auto-plays — Bill
+     taps the audio box when he wants to hear it. */
   function pollVoiceNote(item, voiceId){
     if(!item || !voiceId) return;
     var tries = 0;
     var timer = setInterval(function(){
       tries++;
-      if(tries > 30){ clearInterval(timer); return; }
+      if(tries > 120){ clearInterval(timer); return; }
       fetch(WORKER + "/owner/voicenote/" + encodeURIComponent(voiceId) + "?identity=" + encodeURIComponent(identity || ""), {credentials: "include"})
         .then(function(r){ return r.ok ? r.json() : null; })
         .then(function(d){
           if(d && d.url){
             clearInterval(timer);
             item.audio = d.url;
+            /* Buffer the note now so the tap plays at once, like a
+               voice note in a chat — the audio is already loaded
+               before Bill touches the button. */
+            preloadVoice(d.url);
             saveHistory(); renderThread();
           }
         })
         .catch(function(){});
-    }, 2000);
+    }, 1000);
   }
   var voiceEl = null;
+  var preloadedEl = null, preloadedUrl = null;
+  /* Buffer a voice note the moment its URL is known, so the tap
+     plays at once — like a voice note in a chat, already loaded
+     before Bill touches it. Buffering only loads audio; it never
+     plays anything on its own. */
+  function preloadVoice(url){
+    if(!url) return;
+    var full = url + (url.indexOf("?") >= 0 ? "&" : "?") + "identity=" + encodeURIComponent(identity || "");
+    try{
+      if(preloadedEl){ try{ preloadedEl.pause(); }catch(e){} }
+      preloadedEl = new Audio();
+      preloadedEl.preload = "auto";
+      preloadedEl.src = full;
+      preloadedEl.load();
+      preloadedUrl = full;
+    }catch(e){ preloadedEl = null; preloadedUrl = null; }
+  }
+  /* Play a Helio voice note. The note streams straight from its URL
+     — the identity in the URL is the auth, so no cookie is needed
+     and there is no download-then-play wait. The play() call happens
+     in the same tap, so it starts at once. Only if direct streaming
+     fails with a network error does it fall back to downloading the
+     file first. A policy block (NotAllowedError) never falls back —
+     the file would fail the same way. */
   function playVoice(url){
     if(!url) return;
     var full = url + (url.indexOf("?") >= 0 ? "&" : "?") + "identity=" + encodeURIComponent(identity || "");
-    var play = function(src){
-      try{
-        if(voiceEl){ voiceEl.pause(); }
-        voiceEl = new Audio(src);
-        voiceEl.onended = function(){ if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; } };
-        var p = voiceEl.play();
-        if(p && p.catch) p.catch(function(){ if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; } });
-      }catch(e){}
+    var fellBack = false;
+    var clearPlaying = function(){ if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn.textContent = "▶ Listen"; speakBtn = null; } };
+    var blobFallback = function(){
+      if(fellBack) return;
+      fellBack = true;
+      fetch(full, {credentials: "include"})
+        .then(function(r){ return r.ok ? r.blob() : null; })
+        .then(function(b){
+          if(!b){ clearPlaying(); return; }
+          try{
+            if(voiceEl){ voiceEl.pause(); }
+            voiceEl = new Audio(URL.createObjectURL(b));
+            voiceEl.onended = function(){ clearPlaying(); };
+            var p = voiceEl.play();
+            if(p && p.catch) p.catch(function(){ clearPlaying(); });
+          }catch(e){ clearPlaying(); }
+        })
+        .catch(function(){ clearPlaying(); });
     };
-    fetch(full, {credentials: "include"})
-      .then(function(r){ return r.ok ? r.blob() : null; })
-      .then(function(b){ play(b ? URL.createObjectURL(b) : full); })
-      .catch(function(){ play(full); });
+    try{
+      if(voiceEl){ voiceEl.pause(); }
+      if(preloadedEl && preloadedUrl === full){
+        voiceEl = preloadedEl;
+        preloadedEl = null; preloadedUrl = null;
+      } else {
+        voiceEl = new Audio(full);
+      }
+      voiceEl.onended = function(){ clearPlaying(); };
+      voiceEl.addEventListener("error", function(){ blobFallback(); }, {once: true});
+      var p = voiceEl.play();
+      if(p && p.catch) p.catch(function(err){
+        if(err && err.name === "NotAllowedError"){ clearPlaying(); return; }
+        blobFallback();
+      });
+    }catch(e){ blobFallback(); }
   }
 
-  /* Speaker button on a Dave reply (Dec 1 2026): tap to hear it in
-     Dave's own voice — Helio, the same voice Prime uses. The button
-     only appears on replies that carry a Helio voice note, and it
-     plays that recording. There is no robot voice anywhere here: a
-     reply with no voice note gets no button, because there is no
-     Helio recording to play. Only one reply speaks at a time;
-     tapping the playing button stops it. */
+  /* Audio box on a Dave reply (Dec 1 2026): the reply's Helio voice
+     note, played like a voice note in a chat — tap and it plays at
+     once, in Dave's own voice (Helio, the same voice Prime uses).
+     The box shows "Voice loading…" while the note is being made and
+     becomes the Listen button when it is ready. There is no robot
+     voice anywhere here: a reply with no voice note gets no box,
+     because there is no Helio recording to play. Only one reply
+     speaks at a time; tapping the playing box stops it. */
   var speakBtn = null;
   function stopSpeaking(){
     try{ if(voiceEl){ voiceEl.pause(); voiceEl = null; } }catch(e){}
-    if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn = null; }
+    if(speakBtn){ speakBtn.classList.remove("playing"); speakBtn.textContent = "▶ Listen"; speakBtn = null; }
   }
   function speakReply(msg, btn){
     if(speakBtn === btn){ stopSpeaking(); return; }
     stopSpeaking();
     if(!msg || !msg.audio) return;
-    speakBtn = btn; btn.classList.add("playing");
+    speakBtn = btn; btn.classList.add("playing"); btn.textContent = "⏸ Stop";
     playVoice(msg.audio);
   }
 
