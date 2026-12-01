@@ -450,6 +450,7 @@
 (function(){
   "use strict";
   var WORKER = "https://dave-chat.william-ced.workers.dev";
+  var CONNECT_WORKER = "https://dave-connectors.william-ced.workers.dev";
   var IDENTITY_KEY = "dave_chat_identity";
   var SESSION_KEY  = "dave_chat_session";
   var HISTORY_KEY  = "dave_chat_history";
@@ -1410,6 +1411,27 @@
         s += '<div class="panel-sec">App</div>';
         s += '<button class="addbtn" id="install-btn">📲 Install Dave</button>';
       }
+
+      s += '<div class="panel-sec">Connected accounts</div>';
+      s += '<div class="mini" id="conn-note">Connect your Google account once and Dave can read your email, files, calendar, and site search data — read-only, never sends or changes anything.</div>';
+      s += '<div id="conn-rows"></div>';
+      s += '<div class="panel-sec">All connectors</div>';
+      s += '<div class="mini">Every connector Dave can offer, and whether it is live yet.</div>';
+      s += '<div id="conn-registry"></div>';
+      s += '<div class="panel-sec">My access (owners only)</div>';
+      s += '<div class="mini">The accounts Site Prime holds for Bill — names only, never passwords.</div>';
+      s += '<div id="conn-access"></div>';
+      s += '<div class="panel-sec">SEO &amp; Site</div>';
+      s += '<div class="mini">Audit any page, check the sitemap, and see the site repo. Site changes are owners only.</div>';
+      s += '<div class="setrow"><div class="grow"><input class="searchbox" id="seo-url" type="text" placeholder="Page to audit, e.g. https://daveexolex.com/" aria-label="Page to audit"></div></div>';
+      s += '<button class="addbtn" id="seo-audit-btn" style="margin-top:6px">\uD83D\uDD0D Audit this page</button> ';
+      s += '<button class="addbtn" id="seo-sitemap-btn" style="margin-top:6px">\uD83D\uDDFA\uFE0F Check sitemap</button> ';
+      s += '<button class="addbtn" id="gh-status-btn" style="margin-top:6px">\uD83D\uDCE6 Site repo</button>';
+      s += '<div class="setrow" style="margin-top:8px"><div class="grow"><input class="searchbox" id="seo-fix-path" type="text" placeholder="Page file, e.g. index.html" aria-label="Page file"></div></div>';
+      s += '<div class="setrow"><div class="grow"><input class="searchbox" id="seo-fix-title" type="text" placeholder="New page title" aria-label="New page title"></div></div>';
+      s += '<div class="setrow"><div class="grow"><input class="searchbox" id="seo-fix-desc" type="text" placeholder="New meta description" aria-label="New meta description"></div></div>';
+      s += '<button class="addbtn" id="seo-fix-btn" style="margin-top:6px">\u270F\uFE0F Save metadata</button>';
+      s += '<div id="conn-results" style="margin-top:8px"></div>';
       s += '<div class="panel-sec">Preferences</div>';
       s += '<div class="setrow"><div class="grow">Appearance</div><span class="val">White &amp; gold</span><span class="chev">›</span></div>';
       s += '<div class="setrow"><div class="grow">Notifications</div><span class="chev">›</span></div>';
@@ -1428,6 +1450,195 @@
           if(el) el.textContent = (d && typeof d.invited === "number") ? String(d.invited) : "0";
         })
         .catch(function(){ var el = $("inv-count"); if(el) el.textContent = "0"; });
+
+      /* Connectors + SEO & Site (Dec 1 2026, dave-connectors v1.1.0):
+         the Connect panel talks to the connectors worker. Per-account
+         state — every account sees its own connection, never anyone
+         else's (the Nov 15 connector-isolation law). */
+      (function(){
+        var CW = CONNECT_WORKER;
+        function connResults(html){ var el = $("conn-results"); if(el) el.innerHTML = html; }
+        function connGet(path){
+          return fetch(CW + path + (path.indexOf("?") === -1 ? "?" : "&") + "identity=" + encodeURIComponent(identity || ""), {credentials: "include"});
+        }
+        function connPost(path, body){
+          body = body || {}; body.identity = identity || undefined;
+          return fetch(CW + path, {method: "POST", credentials: "include", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+        }
+        function connErr(d){
+          if(!d) return "The connector service did not answer. Try again.";
+          if(d.error === "not_connected" || d.error === "scope_missing") return "Not connected yet — tap Connect next to " + (d.connector ? d.connector : "that connector") + " below.";
+          if(d.error === "reconnect_needed") return "Google needs you to sign in again — tap Connect to reconnect.";
+          if(d.error === "oauth_not_configured") return "Google sign-in is not set up yet on the service. Dave is finishing that setup.";
+          if(d.error === "github_not_configured") return "The site connection is not set up yet on the service.";
+          if(d.error === "unauthorized") return "That is owners only — sign in as the owner to use it.";
+          return "Something went wrong (" + esc(d.error || "error") + "). Try again.";
+        }
+        function loadConnStatus(){
+          var note = $("conn-note");
+          try {
+            var q = new URLSearchParams(window.location.search);
+            if(q.get("connected") === "google" && note){ note.textContent = "Google connected. Dave can now read your email, files, calendar, and site search data."; }
+            else if(q.get("connect_error") && note){ note.textContent = "Google did not connect (" + q.get("connect_error") + "). Tap Connect to try again."; }
+            if(q.get("connected") || q.get("connect_error")){
+              try { window.history.replaceState({}, "", window.location.pathname); } catch(e){}
+            }
+          } catch(e){}
+          var rows = $("conn-rows"); if(!rows) return;
+          rows.innerHTML = '<div class="mini">Loading connections…</div>';
+          connGet("/connect/status").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+            if(!d || !d.connected){ rows.innerHTML = '<div class="mini">Could not load connections.</div>'; return; }
+            var keys = ["gmail", "drive", "calendar", "searchconsole", "analytics"];
+            var h = "";
+            keys.forEach(function(k){
+              var c = d.connected[k]; if(!c) return;
+              h += '<div class="setrow"><div class="grow"><strong>' + esc(c.label) + '</strong><div class="mini">' + esc(c.what) + '</div></div>'
+                + '<span class="val">' + (c.connected ? "Connected" : "Not connected") + '</span>'
+                + '<button class="addbtn" data-conn="' + k + '" style="width:auto;padding:6px 10px">' + (c.connected ? "Disconnect" : "Connect") + '</button></div>';
+            });
+            h += '<div class="mini">Quick checks: <button class="addbtn" id="conn-mail-btn" style="width:auto;padding:6px 10px">\u2709\uFE0F Email</button> '
+              + '<button class="addbtn" id="conn-drive-btn" style="width:auto;padding:6px 10px">\uD83D\uDCC1 Drive</button> '
+              + '<button class="addbtn" id="conn-cal-btn" style="width:auto;padding:6px 10px">\uD83D\uDCC5 Calendar</button></div>';
+            rows.innerHTML = h;
+            rows.querySelectorAll("[data-conn]").forEach(function(btn){
+              btn.addEventListener("click", function(){
+                var k = btn.getAttribute("data-conn");
+                var connected = btn.textContent.trim() === "Disconnect";
+                if(connected){
+                  connPost("/connect/google/disconnect", {}).then(function(){ loadConnStatus(); })
+                    .catch(function(){ connResults("Could not disconnect. Try again."); });
+                  return;
+                }
+                /* Probe first: if Google sign-in is not configured the
+                   worker answers 400 JSON — show that instead of
+                   navigating Bill to a raw error page. */
+                fetch(CW + "/connect/google/start?scope=" + encodeURIComponent(k) + "&identity=" + encodeURIComponent(identity || ""), {credentials: "include", redirect: "manual"})
+                  .then(function(r){
+                    if(r.type === "opaqueredirect" || r.status === 302 || r.status === 0){
+                      window.location.href = CW + "/connect/google/start?scope=" + encodeURIComponent(k) + "&identity=" + encodeURIComponent(identity || "");
+                      return;
+                    }
+                    return r.json().then(function(d){ connResults(esc(connErr(d))); }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+                  })
+                  .catch(function(){ connResults("Could not reach the connector service. Try again."); });
+              });
+            });
+            var mailBtn = $("conn-mail-btn");
+            if(mailBtn) mailBtn.addEventListener("click", function(){
+              connResults('<div class="mini">Checking your email…</div>');
+              connGet("/connect/gmail/search?n=5").then(function(r){ return r.json(); }).then(function(d){
+                if(!d || d.error){ connResults(esc(connErr(d))); return; }
+                if(!d.messages || !d.messages.length){ connResults("No recent email found."); return; }
+                connResults(d.messages.map(function(m){
+                  return '<div class="setrow"><div class="grow"><strong>' + esc(m.subject || "(no subject)") + '</strong><div class="mini">' + esc(m.from || "") + " — " + esc(m.date || "") + '</div><div class="mini">' + esc(m.snippet || "") + "</div></div></div>";
+                }).join(""));
+              }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+            });
+            var driveBtn = $("conn-drive-btn");
+            if(driveBtn) driveBtn.addEventListener("click", function(){
+              connResults('<div class="mini">Listing your Drive files…</div>');
+              connGet("/connect/drive/list?n=10").then(function(r){ return r.json(); }).then(function(d){
+                if(!d || d.error){ connResults(esc(connErr(d))); return; }
+                if(!d.files || !d.files.length){ connResults("No files found."); return; }
+                connResults(d.files.map(function(f){
+                  return '<div class="setrow"><div class="grow"><strong>' + esc(f.name || "") + '</strong><div class="mini">' + esc(f.modifiedTime || "") + "</div></div></div>";
+                }).join(""));
+              }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+            });
+            var calBtn = $("conn-cal-btn");
+            if(calBtn) calBtn.addEventListener("click", function(){
+              connResults('<div class="mini">Checking your calendar…</div>');
+              connGet("/connect/calendar/events?days=7").then(function(r){ return r.json(); }).then(function(d){
+                if(!d || d.error){ connResults(esc(connErr(d))); return; }
+                if(!d.events || !d.events.length){ connResults("Nothing on your calendar in the next 7 days."); return; }
+                connResults(d.events.map(function(e){
+                  return '<div class="setrow"><div class="grow"><strong>' + esc(e.summary || "") + '</strong><div class="mini">' + esc(e.start || "") + (e.location ? " — " + esc(e.location) : "") + "</div></div></div>";
+                }).join(""));
+              }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+            });
+          }).catch(function(){ rows.innerHTML = '<div class="mini">Could not load connections.</div>'; });
+        }
+        loadConnStatus();
+        /* Full connector list + Site Prime's held access (v1.4.0).
+           Names only — a password or key value is never returned. */
+        (function(){
+          var reg = $("conn-registry"); if(!reg) return;
+          reg.innerHTML = '<div class="mini">Loading the full list…</div>';
+          var acc = $("conn-access");
+          var statusWord = {"live": "Live", "built_needs_consent": "Needs Google sign-in",
+            "needs_browser_seat": "Needs browser seat", "planned": "Planned"};
+          var viaWord = {"worker_api": "works now", "browser_seat": "needs browser seat",
+            "held_backup": "held as backup"};
+          connGet("/connect/accounts/status").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+            if(!d || !d.connectors){ reg.innerHTML = '<div class="mini">Could not load the list.</div>'; return; }
+            reg.innerHTML = d.connectors.map(function(c){
+              return '<div class="setrow"><div class="grow">' + esc(c.name) + '</div><span class="val">' + esc(statusWord[c.status] || c.status) + "</span></div>";
+            }).join("");
+            if(!acc) return;
+            if(!d.accounts){ acc.innerHTML = '<div class="mini">Owners only — sign in as the owner to see it.</div>'; return; }
+            acc.innerHTML = d.accounts.map(function(a){
+              return '<div class="setrow"><div class="grow"><strong>' + esc(a.name) + '</strong><div class="mini">' + esc(a.uses || "") + "</div></div>"
+                + '<span class="val">' + (a.held ? "Held" : "Not held") + " — " + esc(viaWord[a.usable_via] || a.usable_via) + "</span></div>";
+            }).join("") + (d.vault_logins ? '<div class="mini">Plus ' + d.vault_logins.domains.length + ' logins held in Prime\u2019s Secure Vault (usable through a browser seat).</div>' : "");
+          }).catch(function(){ reg.innerHTML = '<div class="mini">Could not load the list.</div>'; });
+        })();
+        var auditBtn = $("seo-audit-btn");
+        if(auditBtn) auditBtn.addEventListener("click", function(){
+          var u = ($("seo-url") && $("seo-url").value.trim()) || "https://daveexolex.com/";
+          connResults('<div class="mini">Auditing ' + esc(u) + '…</div>');
+          connGet("/connect/seo/audit?url=" + encodeURIComponent(u)).then(function(r){ return r.json(); }).then(function(d){
+            if(!d || d.error){ connResults(esc(connErr(d))); return; }
+            var h = "<strong>Audit: " + esc(d.url || u) + "</strong>";
+            if(d.pagespeed) h += '<div class="mini">PageSpeed — performance ' + d.pagespeed.performance + ", SEO " + d.pagespeed.seo + ", accessibility " + d.pagespeed.accessibility + ".</div>";
+            h += '<div class="mini">Title (' + (d.titleLength || 0) + ' chars): ' + esc(d.title || "none") + "</div>";
+            h += '<div class="mini">Description (' + (d.descriptionLength || 0) + ' chars): ' + esc(d.description || "none") + "</div>";
+            h += '<div class="mini">Words: ' + (d.words || 0) + ", images: " + (d.images || 0) + " (" + (d.imagesMissingAlt || 0) + " missing alt), links: " + (d.linksInternal || 0) + " internal / " + (d.linksExternal || 0) + " external.</div>";
+            if(d.findings && d.findings.length) h += d.findings.map(function(f){ return '<div class="mini">• ' + esc(f) + "</div>"; }).join("");
+            else h += '<div class="mini">No issues found.</div>';
+            connResults(h);
+          }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+        });
+        var smBtn = $("seo-sitemap-btn");
+        if(smBtn) smBtn.addEventListener("click", function(){
+          var u = ($("seo-url") && $("seo-url").value.trim()) || "https://daveexolex.com/";
+          var site = u.replace(/\/$/, "").split("/").slice(0, 3).join("/");
+          connResults('<div class="mini">Checking the sitemap for ' + esc(site) + '…</div>');
+          connGet("/connect/seo/sitemap?site=" + encodeURIComponent(site)).then(function(r){ return r.json(); }).then(function(d){
+            if(!d || d.error){ connResults(esc(connErr(d))); return; }
+            if(!d.found){ connResults("No sitemap found at " + esc(d.sitemap_url || (site + "/sitemap.xml")) + "."); return; }
+            var h = "<strong>Sitemap: " + esc(d.sitemap_url) + "</strong>";
+            h += '<div class="mini">' + d.total + " pages listed, checked " + d.checked + ", " + d.ok + " OK, " + d.broken.length + " broken.</div>";
+            if(d.broken.length) h += d.broken.map(function(b){ return '<div class="mini">• ' + esc(b.url) + " — " + esc(String(b.status)) + "</div>"; }).join("");
+            connResults(h);
+          }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+        });
+        var ghBtn = $("gh-status-btn");
+        if(ghBtn) ghBtn.addEventListener("click", function(){
+          connResults('<div class="mini">Checking the site repo…</div>');
+          connGet("/connect/github/status?repo=fire-apps").then(function(r){ return r.json(); }).then(function(d){
+            if(!d || d.error){ connResults(esc(connErr(d))); return; }
+            var h = "<strong>Site repo: fire-apps (" + esc(d.default_branch || "main") + ")</strong>";
+            if(d.last_commit) h += '<div class="mini">Last commit: ' + esc(d.last_commit.sha || "") + " — " + esc(d.last_commit.message || "") + " (" + esc(d.last_commit.date || "") + ")</div>";
+            if(d.pages_build) h += '<div class="mini">Pages build: ' + esc(d.pages_build.status || "") + " (" + esc(d.pages_build.commit || "") + ")</div>";
+            connResults(h);
+          }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+        });
+        var fixBtn = $("seo-fix-btn");
+        if(fixBtn) fixBtn.addEventListener("click", function(){
+          var path = ($("seo-fix-path") && $("seo-fix-path").value.trim()) || "";
+          var title = ($("seo-fix-title") && $("seo-fix-title").value.trim()) || "";
+          var desc = ($("seo-fix-desc") && $("seo-fix-desc").value.trim()) || "";
+          if(!path || (!title && !desc)){ connResults("Give a page file and a new title or description first."); return; }
+          connResults('<div class="mini">Saving metadata for ' + esc(path) + '…</div>');
+          connPost("/connect/seo/fix", {repo: "fire-apps", path: path, title: title, description: desc}).then(function(r){ return r.json(); }).then(function(d){
+            if(!d || d.error){ connResults(esc(connErr(d))); return; }
+            connResults("<strong>Saved " + esc(d.path) + " (commit " + esc(d.commit_sha || "") + ").</strong>"
+              + '<div class="mini">Title: ' + esc(d.old_title || "") + " → " + esc(d.new_title || "") + "</div>"
+              + '<div class="mini">Description: ' + esc(d.old_description || "") + " → " + esc(d.new_description || "") + "</div>"
+              + '<div class="mini">The site rebuilds from the commit — the change goes live with the next Pages build.</div>');
+          }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
+        });
+      })();
     }
     if(view === "projects"){
       /* Per-account Projects (Bill, Nov 16 03:23 EST): the same
