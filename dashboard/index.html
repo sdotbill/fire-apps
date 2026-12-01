@@ -15,7 +15,7 @@
      held in an installed app's memory across a deploy converges to the
      live build instead of drifting (Bill, Nov 16 02:01 EST: the app
      showed an old rail while the site was already correct). -->
-<meta name="x-dash-build" content="eca4c6f1-20261201T2001">
+<meta name="x-dash-build" content="e1d11bb9-20261201T2017">
 <script>
 (function(){
   var mine = document.querySelector('meta[name="x-dash-build"]');
@@ -735,8 +735,10 @@
           }
           hideTyping();
           if(v.text){
-            history.push({role: "assistant", content: v.text, audio: v.audio || null});
+            var item = {role: "assistant", content: v.text, audio: v.audio || null};
+            history.push(item);
             saveHistory(); renderThread();
+            if(v.voiceId && !v.audio) pollVoiceNote(item, v.voiceId);
           }
           if(v.audio) playVoice(v.audio);
         } else {
@@ -775,7 +777,11 @@
               if(seen.indexOf(rep.id) >= 0) return;
               seen.push(rep.id);
               var v = takeVoice(rep.body);
-              if(v.text) history.push({role: "assistant", content: v.text, audio: v.audio || null});
+              if(v.text){
+                var item = {role: "assistant", content: v.text, audio: v.audio || null};
+                history.push(item);
+                if(v.voiceId && !v.audio) pollVoiceNote(item, v.voiceId);
+              }
               if(v.audio) lastAudio = v.audio;
               feedAdd("Dave replied", "Through the cloud · owner channel", "💬");
             });
@@ -887,15 +893,49 @@
      Lane replies carry their Helio voice note as a link in the body:
        🔊 [Voice note](https://…/owner/audio/<id>)
      takeVoice lifts that link out of the transcript; playVoice plays
-     the mp3 itself — Dave's actual voice, gated to the bound owner. */
+     the mp3 itself — Dave's actual voice, gated to the bound owner.
+     In-window Prime replies (JSON dialect) carry no note yet — the
+     worker appends a hidden marker instead:
+       \n<!-- voice:<reply_id> -->
+     takeVoice lifts that marker out too and returns its id, so the
+     dashboard can poll /owner/voicenote/<id> until the Helio note is
+     ready (see pollVoiceNote). The marker is stripped from the
+     displayed text, the same as the link. */
   function takeVoice(text){
-    var audio = null;
+    var audio = null, voiceId = null;
     var out = String(text == null ? "" : text).replace(/🔊\s*\[Voice note\]\((https?:[^)\s]+)\)/g, function(_m, u){ audio = u; return ""; });
     if(!audio){
       var m = out.match(/https?:\S+\/owner\/audio\/[0-9]+-[a-f0-9]+/);
       if(m){ audio = m[0]; out = out.replace(m[0], ""); }
     }
-    return { text: out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), audio: audio };
+    out = out.replace(/<!--\s*voice:([^\s>]+)\s*-->/g, function(_m, id){ if(!voiceId) voiceId = id; return ""; });
+    return { text: out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), audio: audio, voiceId: voiceId };
+  }
+  /* Voice-note polling (Dec 1 2026): an in-window Prime reply that
+     carries only the hidden <!-- voice:<id> --> marker has no audio
+     yet — the Helio note is still being synthesised. Poll
+     /owner/voicenote/<id> every 2 seconds for up to 60 seconds (30
+     tries); when the note is ready, pin its URL onto the history
+     item, persist it (so the speaker button survives a reload), and
+     re-render so the button appears. Never auto-plays — Bill taps
+     the speaker button when he wants to hear it. */
+  function pollVoiceNote(item, voiceId){
+    if(!item || !voiceId) return;
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if(tries > 30){ clearInterval(timer); return; }
+      fetch(WORKER + "/owner/voicenote/" + encodeURIComponent(voiceId) + "?identity=" + encodeURIComponent(identity || ""), {credentials: "include"})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          if(d && d.url){
+            clearInterval(timer);
+            item.audio = d.url;
+            saveHistory(); renderThread();
+          }
+        })
+        .catch(function(){});
+    }, 2000);
   }
   var voiceEl = null;
   function playVoice(url){
