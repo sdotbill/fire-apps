@@ -74,7 +74,9 @@ if (location.hostname.indexOf('premiummarketingsolutionsllc.com') > -1) {
      global * reset kills paragraph margins, so on a phone the text ran
      edge-to-edge with no gaps. Scoped to this page only. */
   main > section:not(.block), main > .hero, main > .proof-zone{padding-left:20px;padding-right:20px}
-  main > section:not(.block){padding-top:44px;padding-bottom:8px}
+  main > section:not(.block){padding-top:48px;padding-bottom:48px;border-top:1px solid var(--line)}
+  main > section:not(.block):first-child{border-top:0;padding-top:40px}
+  section.block, section.block.tight{padding-top:48px;padding-bottom:48px;border-top:1px solid var(--line)}
   main > section:not(.block) > h2,
   main > section:not(.block) > p,
   main > section:not(.block) > ul,
@@ -92,15 +94,25 @@ if (location.hostname.indexOf('premiummarketingsolutionsllc.com') > -1) {
   main > section:not(.block) > ol{margin-top:14px}
   main > section:not(.block) > .sub{margin-top:12px}
   h2.title{text-wrap:balance}
-  main > .hero{padding-top:44px;padding-bottom:8px}
+  main > .hero{padding-top:48px;padding-bottom:48px;border-top:1px solid var(--line)}
   main > .hero > p{margin-top:14px}
   main > .proof-zone{max-width:1120px;margin-left:auto;margin-right:auto}
+  /* ---- get-dave colour fix (Dec 1 2026): white-on-white buttons ----
+     This page uses --blue / --btn1 / --btn2 / --muted, but pms.css never
+     defines them, so every background that depended on them vanished and
+     left white text on bare paper. Map them to the white-and-gold palette
+     so every pill, button and step number reads. The button gradients are
+     dark gold, so white text on them has real contrast. */
+  :root{
+    --blue:#c9a227; --blue-deep:#8a6508; --blue-dark:#2a2118;
+    --btn1:#8a6508; --btn2:#241a02; --muted:#5c5142;
+  }
   /* keep the last lines clear of the fixed "Ask Dave anything" bar */
   body{padding-bottom:100px}
 </style>
 <style id="consolidation-merge">
-.btn-primary{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#fff;box-shadow:0 4px 14px rgba(138,101,8,.30);}
-.btn-primary:hover{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));color:#fff;}
+.btn-primary{background:linear-gradient(135deg,var(--btn1),var(--btn2));background-color:#8a6508;color:#fff;box-shadow:0 4px 14px rgba(138,101,8,.30);}
+.btn-primary:hover{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));background-color:#2a2118;color:#fff;}
 .btn-ghost{border:1.5px solid var(--blue);color:var(--blue-dark);background:rgba(201,162,39,.07);}
 .btn-ghost:hover{border-color:var(--blue-deep);color:var(--blue-deep);background:rgba(201,162,39,.14);}
 .definition{
@@ -145,7 +157,7 @@ if (location.hostname.indexOf('premiummarketingsolutionsllc.com') > -1) {
 ol.steps{list-style:none;counter-reset:step;}
 ol.steps li{counter-increment:step;position:relative;padding:6px 0 20px 52px;color:var(--muted);}
 ol.steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;
-    background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+    background:linear-gradient(135deg,var(--btn1),var(--btn2));background-color:#8a6508;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1rem;}
 ol.steps li strong{color:var(--ink);display:block;font-size:1.08rem;font-family:'Fraunces',serif;}
 /* ---- footer proof zone: compact, findable, out of the main scroll ---- */
   .proof-zone{margin-top:52px;border-top:1px solid var(--line);padding-top:26px;
@@ -155,7 +167,7 @@ ol.steps li strong{color:var(--ink);display:block;font-size:1.08rem;font-family:
 .proof-item h3{font-family:'Fraunces',serif;font-size:1.02rem;color:var(--ink);margin-bottom:6px;}
 .proof-item p{margin-bottom:0;}
 .proof-item strong{color:var(--ink);}
-.btn-primary:hover{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));}
+.btn-primary:hover{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));background-color:#2a2118;}
 .hero-media{margin:30px auto 0;max-width:420px;}
 .hero-media img{border-radius:24px;box-shadow:0 14px 38px rgba(138,101,8,.18);height:auto;}
 .definition{font-size:1.18rem;line-height:1.6;margin:26px auto 0;max-width:36rem;text-align:left;}
