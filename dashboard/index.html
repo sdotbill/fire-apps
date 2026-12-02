@@ -822,6 +822,13 @@
           sb.title = "Listen to this reply";
           sb.textContent = "▶ Listen";
           sb.addEventListener("click", function(){ speakReply(m, sb); });
+        } else if(m.voiceFailed){
+          /* Dec 2 2026: the note never arrived in 120s — offer a retry instead of a stuck loading button. */
+          sb.className = "speakbtn";
+          sb.setAttribute("aria-label", "Voice note not ready — tap to retry");
+          sb.title = "Dave's voice note is not ready yet — tap to try again";
+          sb.textContent = "↻ Retry voice";
+          sb.addEventListener("click", function(){ m.voiceFailed = false; saveHistory(); renderThread(); pollVoiceNote(m, m.voiceId); });
         } else {
           sb.className = "speakbtn loading";
           sb.setAttribute("aria-label", "Voice note loading");
@@ -1058,7 +1065,7 @@
     var tries = 0;
     var timer = setInterval(function(){
       tries++;
-      if(tries > 120){ clearInterval(timer); return; }
+      if(tries > 120){ clearInterval(timer); /* Dec 2 2026: never leave the box stuck on "Voice loading…" — mark it failed so the reply re-renders with a Retry button instead. */ item.voiceFailed = true; saveHistory(); renderThread(); return; }
       fetch(WORKER + "/owner/voicenote/" + encodeURIComponent(voiceId) + "?identity=" + encodeURIComponent(identity || ""), {credentials: "include"})
         .then(function(r){ return r.ok ? r.json() : null; })
         .then(function(d){
