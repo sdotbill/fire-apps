@@ -1509,18 +1509,11 @@
                     .catch(function(){ connResults("Could not disconnect. Try again."); });
                   return;
                 }
-                /* Probe first: if Google sign-in is not configured the
-                   worker answers 400 JSON — show that instead of
-                   navigating Bill to a raw error page. */
-                fetch(CW + "/connect/google/start?scope=" + encodeURIComponent(k) + "&identity=" + encodeURIComponent(identity || ""), {credentials: "include", redirect: "manual"})
-                  .then(function(r){
-                    if(r.type === "opaqueredirect" || r.status === 302 || r.status === 0){
-                      window.location.href = CW + "/connect/google/start?scope=" + encodeURIComponent(k) + "&identity=" + encodeURIComponent(identity || "");
-                      return;
-                    }
-                    return r.json().then(function(d){ connResults(esc(connErr(d))); }).catch(function(){ connResults("Could not reach the connector service. Try again."); });
-                  })
-                  .catch(function(){ connResults("Could not reach the connector service. Try again."); });
+                /* OAuth start is a redirect, so navigate directly.
+                   (The fetch probe was failing in the browser and the
+                   worker is confirmed oauth-configured, so no probe.) */
+                if(!identity){ connResults("Please sign in again, then try Connect."); return; }
+                window.location.href = CW + "/connect/google/start?scope=" + encodeURIComponent(k) + "&identity=" + encodeURIComponent(identity);
               });
             });
             var mailBtn = $("conn-mail-btn");
