@@ -1510,10 +1510,10 @@
       }
 
       s += '<div class="panel-sec">Connected accounts</div>';
-      s += '<div class="mini" id="conn-note">Connect your Google account once and Dave can read your email, files, calendar, and site search data — read-only, never sends or changes anything.</div>';
+      s += '<div class="mini" id="conn-note">Connect your Google account once and Dave can read and send your email, read and write your files and calendar, and read your site search data — he only sends or changes things when you ask him to.</div>';
       s += '<div id="conn-rows"></div>';
       s += '<div class="panel-sec">All connectors</div>';
-      s += '<div class="mini">Every connector Dave can offer, and whether it is live yet.</div>';
+      s += '<div class="mini">Every connector Dave can offer, and whether it is live yet. Social accounts sign in through Dave\u2019s browser seat — no password is typed on this page.</div>';
       s += '<div id="conn-registry"></div>';
       s += '<div class="panel-sec">My access (owners only)</div>';
       s += '<div class="mini">The accounts Site Prime holds for Bill — names only, never passwords.</div>';
@@ -1575,7 +1575,7 @@
           var note = $("conn-note");
           try {
             var q = new URLSearchParams(window.location.search);
-            if(q.get("connected") === "google" && note){ note.textContent = "Google connected. Dave can now read your email, files, calendar, and site search data."; }
+            if(q.get("connected") === "google" && note){ note.textContent = "Google connected. Dave can now read and send your email, read and write your files and calendar, and read your site search data."; }
             else if(q.get("connect_error") && note){ note.textContent = "Google did not connect (" + q.get("connect_error") + "). Tap Connect to try again."; }
             if(q.get("connected") || q.get("connect_error")){
               try { window.history.replaceState({}, "", window.location.pathname); } catch(e){}
