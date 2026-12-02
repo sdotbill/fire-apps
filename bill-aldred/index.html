@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Bill Aldred — Premium Marketing Solutions LLC</title>
+    <meta name="description" content="Digital business card for William Alexander Aldred, Owner / Founder of Premium Marketing Solutions LLC, Davison, Michigan. Call, email, save the contact, or scan the QR code to meet Dave at daveexolex.com." />
+    <meta property="og:title" content="Bill Aldred — Premium Marketing Solutions LLC" />
+    <meta property="og:description" content="Digital business card for William Alexander Aldred, Owner / Founder of Premium Marketing Solutions LLC, Davison, Michigan. Call, email, save the contact, or scan the QR code to meet Dave at daveexolex.com." />
+    <meta property="og:image" content="https://muse.ai/s/bill-aldred-digital-business-card-xpq74pxyhc6xc1/XWTrcPH4aFtXNLwjV2_FIrF9fYZEHzqejURiFA-s3tk/assets/bill-suit-photo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-soft: #faf7ef;
+        --card: #ffffff;
+        --ink: #1c1917;
+        --ink-soft: #57534e;
+        --gold: #a07d1f;
+        --gold-bright: #c9a227;
+        --gold-deep: #7c5f14;
+        --gold-tint: #f5ecd2;
+        --line: #e7ddc4;
+        --btn-ink: #ffffff;
+        --shadow: 0 18px 50px rgba(124, 95, 20, 0.14), 0 2px 8px rgba(28, 25, 23, 0.06);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+      a { color: var(--gold-deep); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--gold-bright);
+        outline-offset: 2px;
+      }
+      .page {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 28px 18px 44px;
+      }
+      /* ---------- Card ---------- */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .card-top {
+        background: var(--bg-soft);
+        border-bottom: 3px solid var(--gold-bright);
+        padding: 26px 28px 22px;
+        text-align: center;
+      }
+      .company {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 0;
+      }
+      .company-sub {
+        margin: 6px 0 0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .card-body { padding: 26px 28px 30px; text-align: center; }
+      .avatar {
+        width: 96px; height: 96px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        /* Matches the headshot's own dark backdrop, so the space around
+           the shrunken photo blends in instead of showing a pale ring. */
+        background: #171719;
+        overflow: hidden;
+        flex: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .avatar img {
+        display: block;
+        /* Photo sits smaller inside the circle, anchored to the bottom:
+           the whole head fits with clear margin above it inside the gold
+           ring, and the bottom of the frame still shows his tie. */
+        width: 86%; height: 86%;
+        object-fit: cover;
+      }
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.35rem;
+        line-height: 1.08;
+        font-weight: 700;
+        margin: 0;
+      }
+      .title {
+        margin: 8px 0 0;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .intro {
+        margin: 16px auto 0;
+        max-width: 42ch;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      .intro strong { color: var(--ink); }
+      /* ---------- Actions ---------- */
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 52px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 0.98rem; font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid var(--gold-bright);
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn svg { flex: none; }
+      .btn-gold {
+        grid-column: 1 / -1;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        color: #ffffff;
+        border-color: var(--gold-deep);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--gold-deep);
+      }
+      .btn-outline:hover { background: var(--gold-tint); }
+      /* ---------- Contact rows ---------- */
+      .rows { margin-top: 26px; text-align: left; border-top: 1px solid var(--line); }
+      .row {
+        display: flex; align-items: center; gap: 14px;
+        padding: 14px 4px;
+        min-height: 56px;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .row-icon {
+        width: 40px; height: 40px; flex: none;
+        border-radius: 10px;
+        background: var(--gold-tint);
+        color: var(--gold-deep);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .row-label {
+        display: block;
+        font-size: 0.72rem; font-weight: 800;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gold);
+      }
+      .row > span:not(.row-icon) { flex: 1 1 auto; min-width: 0; }
+      .row-value {
+        display: block;
+        font-weight: 600;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+      }
+      /* The email address is long: run it smaller and keep it on one
+         line — it never wraps, so no lone ".com" can spill onto a
+         second line. */
+      .row-value-email { font-size: 0.7rem; letter-spacing: -0.01em; white-space: nowrap; }
+      /* The company URL is nearly as long: same one-line treatment. */
+      .row-value-url { font-size: 0.74rem; white-space: nowrap; }
+      .row-plain { cursor: default; }
+      /* ---------- QR ---------- */
+      .qr-section {
+        margin-top: 26px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 28px 24px 30px;
+        text-align: center;
+      }
+      .qr-section h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.7rem; font-weight: 700;
+        margin: 0;
+      }
+      .qr-section p { color: var(--ink-soft); margin: 8px auto 0; max-width: 40ch; font-size: 0.97rem; }
+      .qr-tile {
+        margin: 20px auto 6px;
+        width: min(240px, 70vw);
+        background: #ffffff;
+        border: 2px solid var(--gold-bright);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .qr-tile img { display: block; width: 100%; height: auto; }
+      .qr-url {
+        font-weight: 800; letter-spacing: 0.04em; color: var(--gold-deep);
+        font-size: 1.02rem; margin-top: 10px;
+      }
+      .qr-visit { margin-top: 16px; display: inline-flex; width: 100%; }
+      /* ---------- How to share ---------- */
+      .share {
+        margin-top: 26px;
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px 24px 10px;
+      }
+      .share h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.45rem; font-weight: 700; margin: 0 0 6px;
+      }
+      .step { display: flex; gap: 14px; padding: 12px 0 16px; }
+      .step + .step { border-top: 1px solid var(--line); }
+      .step-num {
+        width: 32px; height: 32px; flex: none;
+        border-radius: 50%;
+        background: var(--gold-bright);
+        color: #ffffff;
+        font-weight: 800; font-size: 0.95rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step h3 { margin: 4px 0 4px; font-size: 1rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+      footer {
+        text-align: center;
+        margin-top: 28px;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+      footer .foot-company { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-size: 0.75rem; }
+      /* The email gets its own footer line and never wraps mid-address. */
+      footer .foot-email { white-space: nowrap; }
+      @media (max-width: 480px) {
+        .card-body, .card-top { padding-left: 20px; padding-right: 20px; }
+      }
+      @media (max-width: 380px) {
+        h1 { font-size: 2rem; }
+        .row-value-email { font-size: 0.62rem; }
+        .row-value-url { font-size: 0.66rem; }
+        footer .foot-email { font-size: 0.74rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+
+      <section class="card" aria-label="Business card">
+        <div class="card-top">
+          <p class="company">Premium Marketing Solutions</p>
+          <p class="company-sub">LLC &middot; Davison, Michigan</p>
+        </div>
+        <div class="card-body">
+          <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Portrait of William Alexander Aldred in a dark suit and tie" width="200" height="200" /></div>
+          <h1>William Alexander Aldred</h1>
+          <p class="title">Owner / Founder</p>
+          <p class="intro">Premium Marketing Solutions is home to <strong>Dave</strong> — our AI that helps local businesses get found, get customers, and get time back. Scan the code below to meet him.</p>
+
+          <div class="actions">
+            <a class="btn btn-gold" href="data:application/octet-stream;base64,QkVHSU46VkNBUkQKVkVSU0lPTjozLjAKTjpBbGRyZWQ7V2lsbGlhbTtBbGV4YW5kZXI7OwpGTjpXaWxsaWFtIEFsZXhhbmRlciBBbGRyZWQKT1JHOlByZW1pdW0gTWFya2V0aW5nIFNvbHV0aW9ucyBMTEMKVElUTEU6T3duZXIgLyBGb3VuZGVyClRFTDtUWVBFPUNFTEwsVk9JQ0U6KzEtOTg5LTk5MC0xMDQ4CkVNQUlMO1RZUEU9V09SSzp3aWxsaWFtQHByZW1pdW1tYXJrZXRpbmdzb2x1dGlvbnNsbGMuY29tClVSTDpodHRwczovL2RhdmVleG9sZXguY29tClVSTDpodHRwczovL3ByZW1pdW1tYXJrZXRpbmdzb2x1dGlvbnNsbGMuY29tCkVORDpWQ0FSRAo=" download="Bill-Aldred.vcf">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+              Save Contact
+            </a>
+            <a class="btn btn-outline" href="tel:+19899901048">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call
+            </a>
+            <a class="btn btn-outline" href="mailto:william@premiummarketingsolutionsllc.com">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+          </div>
+
+          <div class="rows">
+            <a class="row" href="tel:+19899901048">
+              <span class="row-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><span class="row-label">Phone</span><span class="row-value">989-990-1048</span></span>
+            </a>
+            <a class="row" href="mailto:william@premiummarketingsolutionsllc.com">
+              <span class="row-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+              <span><span class="row-label">Email</span><span class="row-value row-value-email">william@premiummarketingsolutionsllc.com</span></span>
+            </a>
+            <a class="row" href="https://daveexolex.com">
+              <span class="row-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span><span class="row-label">Meet Dave</span><span class="row-value">daveexolex.com</span></span>
+            </a>
+            <a class="row" href="https://premiummarketingsolutionsllc.com">
+              <span class="row-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span><span class="row-label">Company</span><span class="row-value row-value-url">premiummarketingsolutionsllc.com</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="qr-section" aria-label="QR code to Dave">
+        <h2>Scan to Meet Dave</h2>
+        <p>Point any phone camera at this code and it goes straight to Dave's site.</p>
+        <div class="qr-tile">
+          <img src="data:image/png;base64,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" alt="QR code that opens daveexolex.com" width="660" height="660" />
+        </div>
+        <div class="qr-url">daveexolex.com</div>
+        <a class="btn btn-gold qr-visit" href="https://daveexolex.com">
+          Visit daveexolex.com
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </section>
+
+      <section class="share" aria-label="How to share this card">
+        <h2>How to share this card</h2>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <div>
+            <h3>Text it</h3>
+            <p>Send this page's link in a text or any message app. The person who gets it taps the link and this card opens — no app, no sign-up.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <div>
+            <h3>Show it in person</h3>
+            <p>Pull this page up on your phone and let them point their camera at the QR code — it takes them straight to Dave. They can also open this card from the link you text them and tap Save Contact.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <div>
+            <h3>They save you in one tap</h3>
+            <p>The Save Contact button puts your name, number, email, and both websites right into their phone's contacts, so you're saved properly — not lost in a pile of paper cards.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p class="foot-company">Premium Marketing Solutions LLC</p>
+        <p>Davison, Michigan<br />989-990-1048<br /><span class="foot-email">william@premiummarketingsolutionsllc.com</span></p>
+      </footer>
+
+    </main>
+  </body>
+</html>
