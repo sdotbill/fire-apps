@@ -1807,10 +1807,9 @@
       var items = [
         ["📄", "The Papers", "The full public record, deposited", "/papers/"],
         ["📖", "The Books", "Six books, with audiobooks", "/books/"],
-        ["🗂", "The Record", "Papers, books, and the evidence", "/record/"],
+        ["🎯", "Big Hits", "170 predictions that came true — the evidence", "/picks/big-hits/"],
         ["🌍", "For the World", "The designs, open for licence", "/for-the-world/"],
         ["📐", "Blueprints", "Build packages for the designs", "/blueprints/"],
-        ["🎯", "Predictions", "The Prediction Desk, scored in public", "/predictions.html"]
       ];
       b.innerHTML = items.map(function(it){
         return '<a class="libitem" href="' + it[3] + '">' + it[0] + '<span>' + esc(it[1]) + '<small>' + esc(it[2]) + '</small></span></a>';

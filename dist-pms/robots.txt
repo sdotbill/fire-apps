@@ -1,4 +1,4 @@
-# premiummarketingsolutionsllc.com — Premium Marketing Solutions, The Prediction Desk
+# premiummarketingsolutionsllc.com — Premium Marketing Solutions
 # Every crawler is welcome. Nothing here is paywalled.
 
 User-agent: *

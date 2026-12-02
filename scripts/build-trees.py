@@ -142,7 +142,7 @@ Disallow: /dashboard/
 Sitemap: https://daveexolex.com/sitemap.xml
 """
 
-ROBOTS_PMS = """# premiummarketingsolutionsllc.com \u2014 Premium Marketing Solutions, The Prediction Desk
+ROBOTS_PMS = """# premiummarketingsolutionsllc.com \u2014 Premium Marketing Solutions
 # Every crawler is welcome. Nothing here is paywalled.
 
 User-agent: *
@@ -203,7 +203,7 @@ FOUR_OH_FOUR_DAVE = """<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <title>Page not found | Dave</title>
 <link rel="icon" type="image/png" href="/assets/baby-dave-64.png">
-<meta name="description" content="That page is not here. Start at the Dave homepage, or go to Get Dave, the papers, the record, or Exolex University.">
+<meta name="description" content="That page is not here. Start at the Dave homepage, or go to Get Dave, the papers, the Big Hits, or Exolex University.">
 <style>
   :root{ --paper:#faf7ef; --ink:#2a2118; --muted:#5c5142; --line:rgba(160,124,20,.35); }
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -228,7 +228,7 @@ FOUR_OH_FOUR_DAVE = """<!DOCTYPE html>
 <a href="/">Dave — home</a>
 <a href="/get-dave/">Get Dave</a>
 <a href="/papers/">The papers</a>
-<a href="/record-in-numbers/">The record</a>
+<a href="/picks/big-hits/">The Big Hits</a>
 <a href="/exolex-university/">Exolex University</a>
 </nav>
 <footer>&copy; Dave &middot; Aldred Industries</footer>
@@ -243,9 +243,9 @@ FOUR_OH_FOUR_PMS = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page not found | Prediction Desk</title>
+<title>Page not found | Premium Marketing Solutions</title>
 <link rel="icon" type="image/png" href="/assets/premium-marketing-logo.png">
-<meta name="description" content="That page is not here. Start at The Prediction Desk, or go to today's picks, the record, or contact.">
+<meta name="description" content="That page is not here. Start at the homepage, or go to Get Dave, the Big Hits, or contact.">
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
   body{ background:#ffffff; color:#1a1a1a;
@@ -266,9 +266,9 @@ FOUR_OH_FOUR_PMS = """<!DOCTYPE html>
 <h1>That page is not here.</h1>
 <p>The link may be old, or the page may have moved.</p>
 <nav>
-<a href="/">The Prediction Desk</a>
-<a href="/picks/">Today's picks</a>
-<a href="/record/">The record</a>
+<a href="/">Home</a>
+<a href="/get-dave/">Get Dave</a>
+<a href="/picks/big-hits/">The Big Hits</a>
 <a href="/contact/">Contact</a>
 </nav>
 <footer>&copy; Premium Marketing Solutions LLC &middot; Davison, Michigan</footer>
@@ -472,9 +472,9 @@ def main():
     assert "<title>Page not found | Dave</title>" in FOUR_OH_FOUR_DAVE
     assert "<h1>That page is not here.</h1>" in FOUR_OH_FOUR_DAVE
     assert 'href="/exolex-university/"' in FOUR_OH_FOUR_DAVE
-    assert "<title>Page not found | Prediction Desk</title>" in FOUR_OH_FOUR_PMS
+    assert "<title>Page not found | Premium Marketing Solutions</title>" in FOUR_OH_FOUR_PMS
     assert "<h1>That page is not here.</h1>" in FOUR_OH_FOUR_PMS
-    assert 'href="/picks/"' in FOUR_OH_FOUR_PMS
+    assert 'href="/picks/big-hits/"' in FOUR_OH_FOUR_PMS
     print("Dave: %d URLs, newest lastmod %s" % (len(dave), dave_newest))
     print("PMS:  %d URLs, newest lastmod %s" % (len(pms), pms_newest))
     print("Skipped %d non-indexable files "
