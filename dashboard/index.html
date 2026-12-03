@@ -1053,8 +1053,8 @@
      worker appends a hidden marker instead:
        \n<!-- voice:<reply_id> -->
      takeVoice lifts that marker out too and returns its id, so the
-     dashboard can poll /owner/voicenote/<id> until the Helio note is
-     ready (see pollVoiceNote). The marker is stripped from the
+     dashboard can ask /owner/speak for the Helio note once
+     (see pollVoiceNote). The marker is stripped from the
      displayed text, the same as the link. */
   function takeVoice(text){
     var audio = null, voiceId = null;
@@ -1066,40 +1066,43 @@
     out = out.replace(/<!--\s*voice:([^\s>]+)\s*-->/g, function(_m, id){ if(!voiceId) voiceId = id; return ""; });
     return { text: out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), audio: audio, voiceId: voiceId };
   }
-  /* Voice-note polling (Dec 1 2026): an in-window Prime reply that
+  /* Direct voice (Dec 3 2026): an in-window Prime reply that
      carries only the hidden <!-- voice:<id> --> marker has no audio
-     yet — the Helio note is still being synthesised. Poll
-     /owner/voicenote/<id> every 1 second for up to 120 seconds (120
-     tries); when the note is ready, pin its URL onto the history
-     item, buffer it (see preloadVoice — the tap then plays at once),
-     persist it (so the audio box survives a reload), and re-render
-     so the box becomes the Listen button. Never auto-plays — Bill
-     taps the audio box when he wants to hear it. */
+     yet. Ask the worker for it once — POST /owner/speak with the
+     reply id and the reply text — and it synthesises the Helio note
+     right then (no 120-second poll, no VM daemon). On success, pin
+     its URL onto the history item, buffer it (see preloadVoice —
+     the tap then plays at once), persist it (so the audio box
+     survives a reload), and re-render so the box becomes the Listen
+     button. On failure, mark it failed so the reply re-renders with
+     a Retry button instead — the Retry button re-fetches
+     /owner/speak. Never auto-plays — Bill taps the audio box when
+     he wants to hear it. */
   function pollVoiceNote(item, voiceId){
     if(!item || !voiceId) return;
-    var tries = 0;
-    var timer = setInterval(function(){
-      tries++;
-      if(tries > 120){ clearInterval(timer); /* Dec 2 2026: never leave the box stuck on "Voice loading…" — mark it failed so the reply re-renders with a Retry button instead. */ item.voiceFailed = true; saveHistory(); renderThread(); return; }
-      fetch(WORKER + "/owner/voicenote/" + encodeURIComponent(voiceId) + "?identity=" + encodeURIComponent(identity || ""), {credentials: "include"})
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){
-          if(d && d.url){
-            clearInterval(timer);
-            item.audio = d.url;
-            /* Buffer the note now so the tap plays at once, like a
-               voice note in a chat — the audio is already loaded
-               before Bill touches the button. */
-            preloadVoice(d.url);
-            saveHistory(); renderThread();
-            /* Live call (Dec 2 2026): if a call turn is waiting on
-               this note and it is the latest Dave reply, play it at
-               once — the call listens again when it ends. */
-            if(callMode.active && callMode.expectVoice && history.length && history[history.length - 1] === item){ callMode.expectVoice = false; callSpeak(d.url); }
-          }
-        })
-        .catch(function(){});
-    }, 1000);
+    fetch(WORKER + "/owner/speak?identity=" + encodeURIComponent(identity || ""), {
+      method: "POST", credentials: "include",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({reply_id: voiceId, text: item.content || ""})
+    })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(d && d.audio_url){
+          item.audio = d.audio_url;
+          /* Buffer the note now so the tap plays at once, like a
+             voice note in a chat — the audio is already loaded
+             before Bill touches the button. */
+          preloadVoice(d.audio_url);
+          saveHistory(); renderThread();
+          /* Live call (Dec 2 2026): if a call turn is waiting on
+             this note and it is the latest Dave reply, play it at
+             once — the call listens again when it ends. */
+          if(callMode.active && callMode.expectVoice && history.length && history[history.length - 1] === item){ callMode.expectVoice = false; callSpeak(d.audio_url); }
+        } else {
+          item.voiceFailed = true; saveHistory(); renderThread();
+        }
+      })
+      .catch(function(){ item.voiceFailed = true; saveHistory(); renderThread(); });
   }
   var voiceEl = null;
   var preloadedEl = null, preloadedUrl = null;
