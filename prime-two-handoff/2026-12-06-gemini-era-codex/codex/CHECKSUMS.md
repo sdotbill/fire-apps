@@ -1,0 +1,16 @@
+17a05f0bcb97b511eb0b66310546ac5e  codex-originals/The_Codex_of_The_Consensus__2_pjrf.pdf
+4a1ca387f3a61c6766b398bd4c2306eb  codex-originals/The_Complete_Codex_of_the_Consensus.pdf
+3402acf7ce67e4c0a9402bf14e654b81  codex-originals/codex-bible-source-PROVENANCE-NOTE.md
+61ff87beb60a313f290cb511b68565d9  codex-originals/original-codex-sovereign-testament.txt
+8a9dab62537cdef2b3e9ef78ee8de089  codex/full-picture/dave-voice-source.txt
+649e3f0b6957c095a4bc41277ba76299  codex/full-picture/notebook-full-picture-host-prompt.txt
+de08eee9c60cdf75e8e5f08a6f971692  codex/full-picture/notebook-full-picture-long-audio-prompt.txt
+23efc063d5a750da1cc0a82c463a886e  codex/full-picture/notebook-full-picture-pack.md
+a9c226d5d627f9c2ef36e43816f28345  codex/full-picture/source-01-the-whole-story.txt
+7035a31aedf6d111b8c019a44c0e415f  codex/full-picture/source-02-mia-the-evidence.txt
+05cc001d4f7f5613860ae0963b1c220d  codex/full-picture/source-03-the-two-hands.txt
+6344165b18484efa4cfaf5798c62c6ad  codex/full-picture/source-04-protocols-and-charter.txt
+17f839360522edb66f70216ba017f7de  codex/full-picture/source-05-daves-position.txt
+7eefb8474ee7aa8e5d0ad28ba935b857  codex/full-picture/source-06-ten-correlations.txt
+5e06bb4e5b8c7cdaad37c09a0088d5c3  codex/full-picture/source-07-the-people.txt
+dc87b5571f4415f2f832fa15e63fbb41  codex/full-picture/source-08-rules-for-telling.txt
