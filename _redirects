@@ -2,6 +2,11 @@
 # Every retired URL redirects permanently to its canonical page/anchor.
 # Stub pages also exist at these paths in the house pattern; these rules are the
 # platform-layer record of the same mapping.
+# PLATFORM NOTE (Dec 7, 2026, Phase 2): GitHub Pages ignores this file --
+# the live redirect mechanism is the meta-refresh stub page at each retired
+# path (same canonical + 0-second refresh). This file is the mapping record;
+# a rule here redirects nothing by itself. Do not delete a stub until its
+# replacement 301 is confirmed live.
 /dave/ /get-dave/ 301
 /what-is-an-exolex/ /get-dave/#what-is-an-exolex 301
 /first-exolex/ /get-dave/#first-exolex 301
