@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://daveexolex.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://daveexolex.com/about/</loc>
@@ -1585,6 +1585,10 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://daveexolex.com/papers/the-prime-layer-v11/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://daveexolex.com/papers/the-prime-layer-v8/</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -1911,6 +1915,10 @@
   <url>
     <loc>https://daveexolex.com/physics/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://daveexolex.com/prime-layer/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://daveexolex.com/privacy.html</loc>
