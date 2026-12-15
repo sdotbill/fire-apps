@@ -1,0 +1,59 @@
+  DROP data-where-it-lives-and-what-it-proves L01 q0: choice 'confident sentences' is not lesson material :: What does Professor Korhonen say data is, in his opening def
+  DROP data-where-it-lives-and-what-it-proves L01 q1: number answer not among the lesson’s numbers :: In the email example, forty-two customers were emailed and t
+  DROP data-where-it-lives-and-what-it-proves L01 q2: choice 'a chosen metric' is not lesson material :: What does the word noise mean in this class?
+  DROP data-where-it-lives-and-what-it-proves L01 q4: choice 'only successes were kept' is not lesson material :: What makes the predictions record in the lesson an example o
+  DROP data-where-it-lives-and-what-it-proves L01 q5: choice 'who complained loudest' is not lesson material :: Nine customers complained this week. What does the lesson sa
+  DROP data-where-it-lives-and-what-it-proves L01 q6: choice 'a number stated in fine detail' is not lesson material :: What is survivorship bias, as taught in this lesson?
+  DROP data-where-it-lives-and-what-it-proves L01 q7: choice 'precision is accuracy' is not lesson material :: In the advertisement example, clicks fall from six on Tuesda
+  DROP data-where-it-lives-and-what-it-proves L01 q8: number answer not among the lesson’s numbers :: The software seller's figure came from a set number of shops
+  DROP data-where-it-lives-and-what-it-proves L01 q9: choice 'proven' is not lesson material :: Which judgement does the lesson say is correct for a claim w
+  DROP data-where-it-lives-and-what-it-proves L01 q10: choice 'A record written in advance and kept whole, hits and misses together' is not lesson material :: In your own words, explain what makes a record trustworthy r
+data-where-it-lives-and-what-it-proves lesson 01: ONLY 1 survive (<6) — questions do NOT ship
+  DROP data-where-it-lives-and-what-it-proves L02 q0: choice 'one column, many formats' is not lesson material :: What is the single most important rule of tables in this les
+  DROP data-where-it-lives-and-what-it-proves L02 q1: choice 'one single cell' is not lesson material :: What is a record, as the lesson defines it?
+  DROP data-where-it-lives-and-what-it-proves L02 q2: number answer not among the lesson’s numbers :: The customer table has eight hundred customers, and two hund
+  DROP data-where-it-lives-and-what-it-proves L02 q3: choice 'the middle value in order' is not lesson material :: What is a proportion, in the lesson's words?
+  DROP data-where-it-lives-and-what-it-proves L02 q4: number answer not among the lesson’s numbers :: Monday's orders were ten, twenty, thirty, forty and one hund
+  DROP data-where-it-lives-and-what-it-proves L02 q5: choice 'zero is an absence' is not lesson material :: Why does the lesson warn against treating an empty field as 
+  DROP data-where-it-lives-and-what-it-proves L02 q6: choice 'sorted and filtered' is not lesson material :: What does raw mean, for a table that matters?
+  DROP data-where-it-lives-and-what-it-proves L02 q7: number answer not among the lesson’s numbers :: The predictions record holds sixty rows, with thirty-nine hi
+  DROP data-where-it-lives-and-what-it-proves L02 q8: choice 'five dollars' is not lesson material :: An advertisement cost fifty dollars and produced one hundred
+  DROP data-where-it-lives-and-what-it-proves L02 q9: choice "the customer's name" is not lesson material :: What is a key in a table?
+  DROP data-where-it-lives-and-what-it-proves L02 q10: choice 'If a figure cannot be traced to rows, it came from someone, not from the table' is not lesson material :: In your own words, explain why a figure that cannot be trace
+data-where-it-lives-and-what-it-proves lesson 02: ONLY 0 survive (<6) — questions do NOT ship
+  DROP data-where-it-lives-and-what-it-proves L03 q1: number answer not among the lesson’s numbers :: In the survey example, two hundred customers were asked and 
+  DROP data-where-it-lives-and-what-it-proves L03 q2: number answer not among the lesson’s numbers :: Of the one hundred and sixty who replied, one hundred and tw
+  DROP data-where-it-lives-and-what-it-proves L03 q3: choice 'the share who did not answer' is not lesson material :: What is the margin of error?
+  DROP data-where-it-lives-and-what-it-proves L03 q4: number answer not among the lesson’s numbers :: What was the response rate in the survey example?
+  DROP data-where-it-lives-and-what-it-proves L03 q5: choice 'large samples always wobble' is not lesson material :: Why can a very large sample still be badly wrong?
+  DROP data-where-it-lives-and-what-it-proves L03 q6: exact answer not in the lesson text :: What is a convenience sample good for, and what is it worthl
+  DROP data-where-it-lives-and-what-it-proves L03 q7: exact answer not in the lesson text :: The predictions record shows thirty-nine hits in sixty predi
+  DROP data-where-it-lives-and-what-it-proves L03 q8: number answer not among the lesson’s numbers :: In the town poll, one thousand voters were sampled and five 
+  DROP data-where-it-lives-and-what-it-proves L03 q9: choice 'divides the population into groups and samples from each group' is not lesson material :: What does stratified sampling do?
+  DROP data-where-it-lives-and-what-it-proves L03 q10: choice 'The number, plus the sample size, plus how the sample was chosen, plus the share who answered' is not lesson material :: In your own words, explain what a complete finding from a sa
+data-where-it-lives-and-what-it-proves lesson 03: ONLY 1 survive (<6) — questions do NOT ship
+  DROP data-where-it-lives-and-what-it-proves L04 q0: choice 'they were chosen at random' is not lesson material :: What does it mean to say two things are correlated?
+  DROP data-where-it-lives-and-what-it-proves L04 q1: choice 'the group where nothing was changed' is not lesson material :: What is a confounder?
+  DROP data-where-it-lives-and-what-it-proves L04 q2: number answer not among the lesson’s numbers :: In the experiment, the new advertisement's group produced on
+  DROP data-where-it-lives-and-what-it-proves L04 q3: choice 'swimming alone' is not lesson material :: In the confounder example with ice cream and drowning, what 
+  DROP data-where-it-lives-and-what-it-proves L04 q4: choice 'the group where you changed nothing' is not lesson material :: What is the control group in an experiment?
+  DROP data-where-it-lives-and-what-it-proves L04 q5: number answer not among the lesson’s numbers :: June revenue was four thousand dollars on four hundred dolla
+  DROP data-where-it-lives-and-what-it-proves L04 q6: choice 'correlation is always spurious' is not lesson material :: Why can correlation not tell you the direction of causation?
+  DROP data-where-it-lives-and-what-it-proves L04 q7: choice 'a group left unchanged' is not lesson material :: What is a mechanism, in a causal argument?
+  DROP data-where-it-lives-and-what-it-proves L04 q8: number answer not among the lesson’s numbers :: A changed group rose ten percent while an unchanged comparis
+  DROP data-where-it-lives-and-what-it-proves L04 q9: choice 'an arithmetic error' is not lesson material :: What is a spurious correlation?
+  DROP data-where-it-lives-and-what-it-proves L04 q10: choice 'Two things can move together because a third factor pushes both, so the pattern alone does not prove causation' is not lesson material :: In your own words, explain why a correlation, on its own, do
+data-where-it-lives-and-what-it-proves lesson 04: ONLY 0 survive (<6) — questions do NOT ship
+  DROP data-where-it-lives-and-what-it-proves L05 q0: exact answer not in the lesson text :: What is an axis, in a chart?
+  DROP data-where-it-lives-and-what-it-proves L05 q1: number answer not among the lesson’s numbers :: Monthly enquiries were ninety-six, ninety-eight, one hundred
+  DROP data-where-it-lives-and-what-it-proves L05 q2: choice 'it fell by half' is not lesson material :: Complaints rose from five to ten while customers rose from f
+  DROP data-where-it-lives-and-what-it-proves L05 q3: exact answer not in the lesson text :: What is the cherry-picked range lean?
+  DROP data-where-it-lives-and-what-it-proves L05 q4: exact answer not in the lesson text :: What are the three questions in the lesson's method for audi
+  DROP data-where-it-lives-and-what-it-proves L05 q5: number answer not among the lesson’s numbers :: In the worked example, complaints fell from forty in March t
+  DROP data-where-it-lives-and-what-it-proves L05 q6: number answer not among the lesson’s numbers :: Hits per month were six, seven, five, eight, six and seven. 
+  DROP data-where-it-lives-and-what-it-proves L05 q7: number answer not among the lesson’s numbers :: A rate moves from two percent to three percent. How does the
+  DROP data-where-it-lives-and-what-it-proves L05 q8: choice "the maker's pure heart straightens it" is not lesson material :: Why does the lesson say intent is not the standard for judgi
+  DROP data-where-it-lives-and-what-it-proves L05 q9: choice 'greys the misses out' is not lesson material :: What does the honest chart do with hits and misses?
+  DROP data-where-it-lives-and-what-it-proves L05 q10: choice 'Name the claim, then ask for the denominator, what range was chosen and what was left outside it, and whether the axis starts where honesty starts' is not lesson material :: In your own words, describe how you would audit a chart some
+data-where-it-lives-and-what-it-proves lesson 05: ONLY 0 survive (<6) — questions do NOT ship
+AUDIT TOTAL: 2 ship, 53 dropped

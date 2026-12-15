@@ -1,0 +1,6 @@
+ai-fundamentals-what-a-mind-made-of-math-is lesson 01: 11 ship, 0 dropped
+ai-fundamentals-what-a-mind-made-of-math-is lesson 02: 11 ship, 0 dropped
+ai-fundamentals-what-a-mind-made-of-math-is lesson 03: 11 ship, 0 dropped
+  DROP ai-fundamentals-what-a-mind-made-of-math-is L04 q3: number answer not among the lesson’s numbers :: In the grading example, the tool's top prediction was right 
+ai-fundamentals-what-a-mind-made-of-math-is lesson 04: 10 ship, 1 dropped
+AUDIT TOTAL: 43 ship, 1 dropped

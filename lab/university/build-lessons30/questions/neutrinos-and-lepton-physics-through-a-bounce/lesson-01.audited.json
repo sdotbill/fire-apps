@@ -1,0 +1,142 @@
+[
+ {
+  "teach": "Think back to the lesson — the paper 'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History'. The result it reported gives a value for electron_T_MeV, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: electron_T_MeV = 1.4853079412171946, muon_tau_T_MeV = 1.8713707407155602, rho_at_dec_kg_m3 = 3993581435.9749627, rho_ratio = 4.1095615496779844e-49, fractional_T_shift = -6.849269249463307e-50. And here is that same result with the words stripped away — just the quantities standing in a row: electron_T_MeV = 1.4853079412171946; muon_tau_T_MeV = 1.8713707407155602; rho_at_dec_kg_m3 = 3993581435.9749627. Find electron_T_MeV in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History' stated its result. (2) That result pairs names with values: electron_T_MeV = 1.4853079412171946; muon_tau_T_MeV = 1.8713707407155602; rho_at_dec_kg_m3 = 3993581435.9749627. (3) This question asks for the value paired with electron_T_MeV. (4) In that row, electron_T_MeV stands beside 1.4853079412171946 — so the answer the lesson gives is 1.4853079412171946. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History' reported a number for electron_T_MeV. What number did it report?",
+  "kind": "number",
+  "answer": 1.4853079412171946,
+  "disp": "1.4853079412171946",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "3.044",
+   "0.05",
+   "1.4853079412171946",
+   "6.0"
+  ],
+  "mcAnswer": "1.4853079412171946",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Diffuse Supernova Neutrino Background in a Bounce Frame'. The result it reported gives a value for predicted_flux_cm2_s, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Diffuse Supernova Neutrino Background in a Bounce Frame'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: predicted_flux_cm2_s = 6.0, experimental_upper_cm2_s = 2.7, ratio = 0.4, mean_energy_MeV = 15.0, flux_above_17MeV_cm2_s = 1.1. And here is that same result with the words stripped away — just the quantities standing in a row: predicted_flux_cm2_s = 6.0; experimental_upper_cm2_s = 2.7; mean_energy_MeV = 15.0. Find predicted_flux_cm2_s in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Diffuse Supernova Neutrino Background in a Bounce Frame' stated its result. (2) That result pairs names with values: predicted_flux_cm2_s = 6.0; experimental_upper_cm2_s = 2.7; mean_energy_MeV = 15.0. (3) This question asks for the value paired with predicted_flux_cm2_s. (4) In that row, predicted_flux_cm2_s stands beside 6.0 — so the answer the lesson gives is 6.0. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Diffuse Supernova Neutrino Background in a Bounce Frame' reported a number for predicted_flux_cm2_s. What number did it report?",
+  "kind": "number",
+  "answer": 6.0,
+  "disp": "6.0",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "1.4853079412171946",
+   "3.044",
+   "6.0",
+   "0.05"
+  ],
+  "mcAnswer": "6.0",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Neutrino Contribution to the Effective Radiation Density Through a Bounce'. The result it reported gives a value for Neff_standard, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Neutrino Contribution to the Effective Radiation Density Through a Bounce'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: Neff_standard = 3.044, Neff_observed = 2.99, uncertainty = 0.17, bounce_delta_Neff = 4.1095615496779844e-49, pull_sigma = 0.31764705882352834. And here is that same result with the words stripped away — just the quantities standing in a row: Neff_standard = 3.044; Neff_observed = 2.99; bounce_delta_Neff = 4.1095615496779844e-49. Find Neff_standard in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Neutrino Contribution to the Effective Radiation Density Through a Bounce' stated its result. (2) That result pairs names with values: Neff_standard = 3.044; Neff_observed = 2.99; bounce_delta_Neff = 4.1095615496779844e-49. (3) This question asks for the value paired with Neff_standard. (4) In that row, Neff_standard stands beside 3.044 — so the answer the lesson gives is 3.044. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Neutrino Contribution to the Effective Radiation Density Through a Bounce' reported a number for Neff_standard. What number did it report?",
+  "kind": "number",
+  "answer": 3.044,
+  "disp": "3.044",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "6.0",
+   "1.4853079412171946",
+   "3.044",
+   "0.05"
+  ],
+  "mcAnswer": "3.044",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum'. The result it reported gives a value for mass_eV, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: mass_eV = 0.05, free_streaming_Mpc = 120.0, horizon_Mpc = 14000, ratio = 0.008571428571428572, rhoA_kg_m3 = 9.717779835388742e+57. And here is that same result with the words stripped away — just the quantities standing in a row: mass_eV = 0.05; free_streaming_Mpc = 120.0; horizon_Mpc = 14000. Find mass_eV in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum' stated its result. (2) That result pairs names with values: mass_eV = 0.05; free_streaming_Mpc = 120.0; horizon_Mpc = 14000. (3) This question asks for the value paired with mass_eV. (4) In that row, mass_eV stands beside 0.05 — so the answer the lesson gives is 0.05. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum' reported a number for mass_eV. What number did it report?",
+  "kind": "number",
+  "answer": 0.05,
+  "disp": "0.05",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "6.0",
+   "3.044",
+   "1.4853079412171946",
+   "0.05"
+  ],
+  "mcAnswer": "0.05",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'High-Energy Astrophysical Neutrino Propagation Effects in the Frame'. The result it reported gives a value for energy_TeV, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'High-Energy Astrophysical Neutrino Propagation Effects in the Frame'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: energy_TeV = 100, standard_phase_rad = 977490499999999.9, arrival_flavour = averaged mixture, frame_phase_fraction = 1e-38, speed_fractional_bound = 1e-30. And here is that same result with the words stripped away — just the quantities standing in a row: energy_TeV = 100; standard_phase_rad = 977490499999999.9; frame_phase_fraction = 1e-38. Find energy_TeV in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'High-Energy Astrophysical Neutrino Propagation Effects in the Frame' stated its result. (2) That result pairs names with values: energy_TeV = 100; standard_phase_rad = 977490499999999.9; frame_phase_fraction = 1e-38. (3) This question asks for the value paired with energy_TeV. (4) In that row, energy_TeV stands beside 100 — so the answer the lesson gives is 100. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'High-Energy Astrophysical Neutrino Propagation Effects in the Frame' reported a number for energy_TeV. What number did it report?",
+  "kind": "number",
+  "answer": 100.0,
+  "disp": "100",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "3.044",
+   "6.0",
+   "100",
+   "1.4853079412171946"
+  ],
+  "mcAnswer": "100",
+  "rank": 1
+ },
+ {
+  "teach": "The class's set problem — you met it in the lesson as my worked example, worked in full. Now it is yours to work, in your own words. Take your time: say it out loud or type it; either door is open.",
+  "teach2": "Back to the exact passage, from the lesson — my worked example: Now my worked example — this class's set problem, worked in full. The problem: Take the paper “Neutrino Decoupling Temperature in a Bounce-Modified Expansion History”. Its stated result is: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: electron_T_MeV = 1.4853079412171946, muon_tau_T_MeV = 1.8713707407155602, rho_at_dec_kg_m3 = 3993581435.9749627, rho_ratio = 4.1095615496779844e-49, fractional_T_shift = (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong. The worked answer: A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions. And here is the shape of that answer: it stands on restate · borrow · recompute · re-measure · headline · quantity · against · number. Build yours on the same bones, in your own words — it does not have to sound like the book; it has to stand on the same ideas.",
+  "walk": "Walk it through with me, step by step, along the worked answer's own road. (1) A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions. An answer of yours that touches restate · borrow · recompute · re-measure · headline · quantity · against · number walks the same road. Now put it in your own words and say it.",
+  "capstone": true,
+  "q": "Take the paper “Neutrino Decoupling Temperature in a Bounce-Modified Expansion History”. Its stated result is: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: electron_T_MeV = 1.4853079412171946, muon_tau_T_MeV = 1.8713707407155602, rho_at_dec_kg_m3 = 3993581435.9749627, rho_ratio = 4.1095615496779844e-49, fractional_T_shift = (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong.",
+  "kind": "keywords",
+  "keywords": [
+   [
+    "restate",
+    "restates"
+   ],
+   [
+    "borrow",
+    "borrowing"
+   ],
+   [
+    "recompute"
+   ],
+   [
+    "re-measure"
+   ],
+   [
+    "headline"
+   ],
+   [
+    "quantity"
+   ],
+   [
+    "against"
+   ],
+   [
+    "number"
+   ]
+  ],
+  "need": 3,
+  "why": "You are doing this because this is the class's real problem — the one your professor set. It is answered here, in session, not taken away as homework.",
+  "substantive": true,
+  "rank": 3
+ }
+]

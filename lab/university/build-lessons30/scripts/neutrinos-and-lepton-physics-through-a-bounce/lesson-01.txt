@@ -1,0 +1,37 @@
+# Lesson 1 — Settle in.
+
+Welcome in. I am Professor Inès Duarte, and this is Neutrinos and Lepton Physics Through a Bounce. This is lesson 1 of 1 in the full thirty-minute build of this class. In this lesson we take the class's own material in order — nothing here is imported, and nothing is asked later that is not taught here first. We begin here: Settle in.
+
+Settle in. I am Professor Inès Duarte, and this is Neutrinos and Lepton Physics Through a Bounce. This class is built on real papers — deposited, citable work. I will present each paper and what it reports; that presentation is the lesson. At the end I will ask you questions on what was taught here — nothing else.
+
+Here is the next piece of the material, in the order the class presents it.
+
+'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: electron_T_MeV = 1.4853079412171946, muon_tau_T_MeV = 1.8713707407155602, rho_at_dec_kg_m3 = 3993581435.9749627, rho_ratio = 4.1095615496779844e-49, fractional_T_shift = -6.849269249463307e-50.
+
+Now we go one step further into the material.
+
+'Diffuse Supernova Neutrino Background in a Bounce Frame'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: predicted_flux_cm2_s = 6.0, experimental_upper_cm2_s = 2.7, ratio = 0.4, mean_energy_MeV = 15.0, flux_above_17MeV_cm2_s = 1.1.
+
+The next piece is where this starts to come together.
+
+'Neutrino Contribution to the Effective Radiation Density Through a Bounce'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: Neff_standard = 3.044, Neff_observed = 2.99, uncertainty = 0.17, bounce_delta_Neff = 4.1095615496779844e-49, pull_sigma = 0.31764705882352834.
+
+Listen carefully here — this piece carries weight in the questions later.
+
+'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: mass_eV = 0.05, free_streaming_Mpc = 120.0, horizon_Mpc = 14000, ratio = 0.008571428571428572, rhoA_kg_m3 = 9.717779835388742e+57.
+
+We take the pieces in order, because each one stands on the last.
+
+'High-Energy Astrophysical Neutrino Propagation Effects in the Frame'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: energy_TeV = 100, standard_phase_rad = 977490499999999.9, arrival_flavour = averaged mixture, frame_phase_fraction = 1e-38, speed_fractional_bound = 1e-30.
+
+Stay with me, because the next piece builds directly on that one.
+
+'Lepton Asymmetry Generated or Erased Across a Bounce'. Its stated result: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: T_bounce_MeV = 1045027636488.8951, initial_asymmetry = 0.01, survival_fraction = 1.0, observed_bound = asymmetry below 0.01 from nucleosynthesis (order of magnitude), rhoA_kg_m3 = 9.717779835388742e+57.
+
+Here is the next piece of the material, in the order the class presents it.
+
+Now my worked example — this class's set problem, worked in full. The problem: Take the paper “Neutrino Decoupling Temperature in a Bounce-Modified Expansion History”. Its stated result is: Computed in a bounce frame regulated by the Aldred Limit on its neutron branch, this study reports the following headline values: electron_T_MeV = 1.4853079412171946, muon_tau_T_MeV = 1.8713707407155602, rho_at_dec_kg_m3 = 3993581435.9749627, rho_ratio = 4.1095615496779844e-49, fractional_T_shift = (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong. The worked answer: A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions.
+
+Let us gather what this lesson taught, in order: Settle in; 'Neutrino Decoupling Temperature in a Bounce-Modified Expansion History'; 'Diffuse Supernova Neutrino Background in a Bounce Frame'; 'Neutrino Contribution to the Effective Radiation Density Through a Bounce'; 'Neutrino Free-Streaming Length Against a Bounce-Set Initial Spectrum'; 'High-Energy Astrophysical Neutrino Propagation Effects in the Frame'. Those are the pieces — hold them in that order, because the questions follow the same road.
+
+That is the lesson, whole. Below it are the questions — every one of them drawn from what was just taught, and nothing else. The full text of this lesson stays open beside the questions, and going back to read a piece again is learning, not cheating. When you are ready, begin.

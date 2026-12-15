@@ -1,0 +1,49 @@
+  DROP machine-learning-i-how-machines-learn-from-data L01 q3: number answer not among the lesson’s numbers :: In the jam stall example, sunny days sold twenty jars and tw
+  DROP machine-learning-i-how-machines-learn-from-data L01 q4: number answer not among the lesson’s numbers :: In the jam stall example, rainy days sold ten jars and twelv
+  DROP machine-learning-i-how-machines-learn-from-data L01 q7: teach2 does not quote a 60-char run of the lesson :: According to the lesson, what are the four beats that repeat
+  DROP machine-learning-i-how-machines-learn-from-data L01 q8: choice 'use a calculator' is not lesson material :: A bakery owner has sixty mornings of honest records and want
+  DROP machine-learning-i-how-machines-learn-from-data L01 q9: choice 'How many dials does the model have?' is not lesson material :: What question does the lesson tell you to ask to decide whet
+machine-learning-i-how-machines-learn-from-data lesson 01: 6 ship, 5 dropped
+  DROP machine-learning-i-how-machines-learn-from-data L02 q2: choice 'only the label' is not lesson material :: In real use, on a brand new case, what does the machine see?
+  DROP machine-learning-i-how-machines-learn-from-data L02 q3: teach2 does not quote a 60-char run of the lesson :: What must be true of every feature for it to be usable in re
+  DROP machine-learning-i-how-machines-learn-from-data L02 q5: teach2 does not quote a 60-char run of the lesson :: According to the lesson, what are perfect scores on a fuzzy 
+  DROP machine-learning-i-how-machines-learn-from-data L02 q6: number answer not among the lesson’s numbers :: In the marketing example, fifty people came by referral and 
+  DROP machine-learning-i-how-machines-learn-from-data L02 q7: number answer not among the lesson’s numbers :: In the marketing example, one hundred people came by advert 
+  DROP machine-learning-i-how-machines-learn-from-data L02 q8: exact answer not in the lesson text :: Which proposed column did the lesson judge to be a good feat
+machine-learning-i-how-machines-learn-from-data lesson 02: ONLY 5 survive (<6) — questions do NOT ship
+  DROP machine-learning-i-how-machines-learn-from-data L03 q0: choice 'leakage' is not lesson material :: What do we call the single number that measures how bad a gu
+  DROP machine-learning-i-how-machines-learn-from-data L03 q1: choice 'feature table' is not lesson material :: What do we call the recipe that takes a guess and the true l
+  DROP machine-learning-i-how-machines-learn-from-data L03 q2: choice 'the worst guess' is not lesson material :: What does a loss of zero mean?
+  DROP machine-learning-i-how-machines-learn-from-data L03 q3: number answer not among the lesson’s numbers :: The truth is twenty-one jars and the model guesses eighteen 
+  DROP machine-learning-i-how-machines-learn-from-data L03 q4: number answer not among the lesson’s numbers :: An error of three is squared to punish it. What is the squar
+  DROP machine-learning-i-how-machines-learn-from-data L03 q5: number answer not among the lesson’s numbers :: What does an error of ten become when it is squared?
+  DROP machine-learning-i-how-machines-learn-from-data L03 q6: number answer not among the lesson’s numbers :: Three guesses have squared errors of one, sixteen and one. W
+  DROP machine-learning-i-how-machines-learn-from-data L03 q7: number answer not among the lesson’s numbers :: The same three guesses have absolute errors of one, four and
+  DROP machine-learning-i-how-machines-learn-from-data L03 q8: choice 'leakage' is not lesson material :: Which kind of error punishes big misses far more than small 
+  DROP machine-learning-i-how-machines-learn-from-data L03 q9: choice 'a small loss' is not lesson material :: In classification, what does the loss punish most savagely?
+machine-learning-i-how-machines-learn-from-data lesson 03: ONLY 1 survive (<6) — questions do NOT ship
+  DROP machine-learning-i-how-machines-learn-from-data L04 q0: choice 'classification' is not lesson material :: What is the method called where you feel the slope, take a s
+  DROP machine-learning-i-how-machines-learn-from-data L04 q3: number answer not among the lesson’s numbers :: The dial starts at ten jars, the truth is twenty-one jars, a
+  DROP machine-learning-i-how-machines-learn-from-data L04 q4: number answer not among the lesson’s numbers :: After a step of five jars the dial says fifteen, against a t
+  DROP machine-learning-i-how-machines-learn-from-data L04 q7: teach2 does not quote a 60-char run of the lesson :: What is one full pass through the whole training set called?
+machine-learning-i-how-machines-learn-from-data lesson 04: 7 ship, 4 dropped
+  DROP machine-learning-i-how-machines-learn-from-data L05 q0: choice 'leakage' is not lesson material :: What is it called when a model matches the training examples
+  DROP machine-learning-i-how-machines-learn-from-data L05 q1: teach2 does not quote a 60-char run of the lesson :: How does the lesson describe overfitting in four words?
+  DROP machine-learning-i-how-machines-learn-from-data L05 q2: choice 'leakage' is not lesson material :: What is the opposite failure called, where a model learns to
+  DROP machine-learning-i-how-machines-learn-from-data L05 q3: number answer not among the lesson’s numbers :: A model gets one hundred and ninety-six out of two hundred t
+  DROP machine-learning-i-how-machines-learn-from-data L05 q4: number answer not among the lesson’s numbers :: The same model gets sixty-one out of one hundred fresh, unse
+  DROP machine-learning-i-how-machines-learn-from-data L05 q5: number answer not among the lesson’s numbers :: What is the gap, in percentage points, between a training sc
+  DROP machine-learning-i-how-machines-learn-from-data L05 q6: choice 'How many dials does it have?' is not lesson material :: When a vendor shows you only a training score, what question
+  DROP machine-learning-i-how-machines-learn-from-data L05 q7: choice 'leakage' is not lesson material :: What is it called when you watch unseen-example performance 
+  DROP machine-learning-i-how-machines-learn-from-data L05 q8: choice 'none of them' is not lesson material :: Three students are tested. Student A scores one hundred perc
+  DROP machine-learning-i-how-machines-learn-from-data L05 q9: choice 'the gradient' is not lesson material :: What do we call the random wobble of the world in the data t
+machine-learning-i-how-machines-learn-from-data lesson 05: ONLY 1 survive (<6) — questions do NOT ship
+  DROP machine-learning-i-how-machines-learn-from-data L06 q0: choice 'feature table' is not lesson material :: What do we call the slice of data set aside, untouched by tr
+  DROP machine-learning-i-how-machines-learn-from-data L06 q3: number answer not among the lesson’s numbers :: A dataset holds two hundred examples and seventy percent is 
+  DROP machine-learning-i-how-machines-learn-from-data L06 q4: number answer not among the lesson’s numbers :: Fifteen percent of the same two hundred examples is sliced f
+  DROP machine-learning-i-how-machines-learn-from-data L06 q5: number answer not among the lesson’s numbers :: A finished model gets twenty-four out of thirty test cases r
+  DROP machine-learning-i-how-machines-learn-from-data L06 q6: choice 'eleven times while adjusting features' is not lesson material :: How often should the sealed test set be used to grade the fi
+  DROP machine-learning-i-how-machines-learn-from-data L06 q8: choice 'How many dials does it have?' is not lesson material :: Besides the score itself, what does the lesson tell you to a
+  DROP machine-learning-i-how-machines-learn-from-data L06 q9: choice 'early stopping' is not lesson material :: What is the technique called where, when data is scarce, you
+machine-learning-i-how-machines-learn-from-data lesson 06: ONLY 4 survive (<6) — questions do NOT ship
+AUDIT TOTAL: 24 ship, 42 dropped

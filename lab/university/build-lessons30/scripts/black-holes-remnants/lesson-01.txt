@@ -1,0 +1,37 @@
+# Lesson 1 — Settle in.
+
+Welcome in. I am Professor Sung-Min Moon, and this is Black Holes & Remnants. This is lesson 1 of 1 in the full thirty-minute build of this class. In this lesson we take the class's own material in order — nothing here is imported, and nothing is asked later that is not taught here first. We begin here: Settle in.
+
+Settle in. I am Professor Sung-Min Moon, and this is Black Holes & Remnants. This class is built on real papers — deposited, citable work. I will present each paper and what it reports; that presentation is the lesson. At the end I will ask you questions on what was taught here — nothing else.
+
+Here is the next piece of the material, in the order the class presents it.
+
+'Accretion Growth Limits for Primordial Black Holes in the Early Universe'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on accretion Growth Limits for Primordial Black Holes in the Early Universe. Headline computed values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. The full calculation, data tables, and text are deposited in the record's four files.
+
+Now we go one step further into the material.
+
+'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes. Headline computed values: f max at Mstar = 2.53e-09; T at Mstar MeV = 21.15. The full calculation, data tables, and text are deposited in the record's four files.
+
+The next piece is where this starts to come together.
+
+'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes. Headline computed values: strongest stated f = 0.08; window g = 1e17-1e20. The full calculation, data tables, and text are deposited in the record's four files.
+
+Listen carefully here — this piece carries weight in the questions later.
+
+'Neutron Star Capture Constraints on Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on neutron Star Capture Constraints on Primordial Black Holes. Headline computed values: example f at 1e22g = 1.00e+00. The full calculation, data tables, and text are deposited in the record's four files.
+
+We take the pieces in order, because each one stands on the last.
+
+'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings'. Its stated result: The computation converts published quasar and active-galaxy source properties into density and shear units and compares them with a spin-torsion density ceiling of 9.718e+57 kg/m3 and a derived shear ceiling of 4.037e+24 per second. Headline values from the deposited computation are: sep_10yr_pc = 0.023, shear_ratio_1yr = 7.397e-32, max_rho_ratio = 1.280e-70, rhoA_kg_m3 = 9.718e+57, shear_max_per_s = 4.037e+24.
+
+Stay with me, because the next piece builds directly on that one.
+
+'Radiative Shell Formation in Supernova Remnants Is Insensitive to Dissolution Heating'. Its stated result: Radiative shell formation in supernova remnants is insensitive to dissolution heating: the shell forms at 3.60e4 years in gas of density 1 per cubic centimetre regardless of the term, and even at f = 1 a Cygnus-Loop-like remnant's shock Mach number at shell formation falls only from 22 to 21 — driving it to the weak-shock value of 3 would require f = 548, a coupling exceeding unity by nearly three orders of magnitude
+
+Here is the next piece of the material, in the order the class presents it.
+
+Now my worked example — this class's set problem, worked in full. The problem: Take the paper “Accretion Growth Limits for Primordial Black Holes in the Early Universe”. Its stated result is: This paper reports a computation from stated assumptions (status: simulated, not measured) on accretion Growth Limits for Primordial Black Holes in the Early Universe. Headline computed values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong. The worked answer: A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions.
+
+Let us gather what this lesson taught, in order: Settle in; 'Accretion Growth Limits for Primordial Black Holes in the Early Universe'; 'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes'; 'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes'; 'Neutron Star Capture Constraints on Primordial Black Holes'; 'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings'. Those are the pieces — hold them in that order, because the questions follow the same road.
+
+That is the lesson, whole. Below it are the questions — every one of them drawn from what was just taught, and nothing else. The full text of this lesson stays open beside the questions, and going back to read a piece again is learning, not cheating. When you are ready, begin.

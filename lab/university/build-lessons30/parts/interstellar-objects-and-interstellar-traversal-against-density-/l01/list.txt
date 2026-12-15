@@ -1,0 +1,6 @@
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-000.mp3'
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-001.mp3'
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-002.mp3'
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-003.mp3'
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-004.mp3'
+file '/home/hatch/workspace/fire-apps-git/lab/university/build-lessons30/parts/interstellar-objects-and-interstellar-traversal-against-density-/l01/part-005.mp3'

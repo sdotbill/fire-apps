@@ -1,0 +1,46 @@
+  DROP agents-ai-that-acts-tools-memory-and-work L01 q3: choice 'following fixed rules written in advance' is not lesson material :: What does autonomy mean in this lesson, in plain words?
+  DROP agents-ai-that-acts-tools-memory-and-work L01 q7: choice 'grouping messages together' is not lesson material :: Where does the lesson say the stop point belongs, when you h
+  DROP agents-ai-that-acts-tools-memory-and-work L01 q8: choice 'long and impressive' is not lesson material :: What two qualities make a job a strong candidate to hand to 
+agents-ai-that-acts-tools-memory-and-work lesson 01: 8 ship, 3 dropped
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q0: choice 'a long friendly conversation about your inbox' is not lesson material :: What is a tool, as the lesson defines it in plain words?
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q1: choice 'a cheerful list of tips' is not lesson material :: The lesson says the set of tools connected to an agent is wh
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q4: choice 'The tool always decides.' is not lesson material :: Which statement does the lesson make about tools and decidin
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q5: choice 'it changes nothing in the world' is not lesson material :: Why does the lesson say sending is different in kind from re
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q6: choice 'Code judges what should be done.' is not lesson material :: In the lesson's division of labour, what does code do?
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q7: choice 'Intelligence stretches reach.' is not lesson material :: What does the lesson say about intelligence and an agent's r
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q8: choice 'One lazy look settles any search.' is not lesson material :: What caution does the lesson give about an agent reporting t
+  DROP agents-ai-that-acts-tools-memory-and-work L02 q9: choice 'Drafts before facts. Promises before checks. Sending before approval.' is not lesson material :: What order does the lesson teach for briefing an agent well,
+agents-ai-that-acts-tools-memory-and-work lesson 02: ONLY 3 survive (<6) — questions do NOT ship
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q0: choice 'everything ever stored in the filing cabinet' is not lesson material :: What does the lesson say context means, in plain words?
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q1: choice 'the conversation so far in this session' is not lesson material :: What is the long record, as the lesson defines it?
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q2: choice 'what it was told, it always uses' is not lesson material :: The lesson asks you to remember one sentence above all about
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q4: choice 'searching before guessing' is not lesson material :: What does the lesson call the habit of saying the one crucia
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q5: choice 'the model itself, retrained nightly' is not lesson material :: According to the lesson, when an agent seems to learn you ov
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q6: choice 'say it once, in passing, in a chat' is not lesson material :: What rule does the lesson give for anything that will still 
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q7: choice 'the round trip' is not lesson material :: What does the lesson call the slow accumulation of stale and
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q8: choice 'Summaries for deciding.' is not lesson material :: The lesson says summaries are for steering. What are sources
+  DROP agents-ai-that-acts-tools-memory-and-work L03 q9: choice 'seeing everything at once, always' is not lesson material :: What does the lesson say the art of memory is, for minds and
+agents-ai-that-acts-tools-memory-and-work lesson 03: ONLY 2 survive (<6) — questions do NOT ship
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q0: choice 'a complete sequence to be marched through exactly as written' is not lesson material :: What is a plan, as this lesson defines it for an agent?
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q1: choice 'one long conversation with fifty turns' is not lesson material :: What is a loop, in the lesson's plain definition?
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q2: choice 'record drift' is not lesson material :: What does the lesson call the pattern of marching through a 
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q3: choice 'Show me how confident the summary sounds.' is not lesson material :: What single question does the lesson give you to test whethe
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q4: choice 'The plan stays fixed while the goal stays fluid.' is not lesson material :: What nine-word principle does the lesson call the management
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q5: choice 'restating the load bearing fact' is not lesson material :: What does the lesson call it when the agent stops the loop a
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q6: choice 'the one that reports what it did' is not lesson material :: According to the lesson, which agent is the dangerous one?
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q7: choice 'Fast loops on serious ground.' is not lesson material :: How should loops run on serious ground, where actions are ha
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q8: choice 'checking before drafting' is not lesson material :: What does the lesson call the failure where an agent keeps t
+  DROP agents-ai-that-acts-tools-memory-and-work L04 q9: choice 'Goal, tools, memory, reports.' is not lesson material :: What four things, in order, does the lesson tell you to writ
+agents-ai-that-acts-tools-memory-and-work lesson 04: ONLY 1 survive (<6) — questions do NOT ship
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q0: choice 'how far the agent may go before coming back to you' is not lesson material :: What does permission mean, in this lesson's plain definition
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q1: choice 'whether the agent may do a kind of thing at all' is not lesson material :: What does latitude mean, in contrast to permission?
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q2: choice 'Latitude decides what kinds of acts are on the table at all. Permission decides how far the agent may walk with them alone.' is not lesson material :: Which sentence pair does the lesson give as the one to hold 
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q3: choice 'the agent itself, since it does the work' is not lesson material :: Who decides what the agent may do, according to the lesson?
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q4: choice 'whether an act was performed quickly' is not lesson material :: What does reversibility mean, as the lesson defines it?
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q5: choice 'Latitude should grow as reversibility shrinks.' is not lesson material :: What rule connects latitude to reversibility everywhere in a
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q6: choice 'a sign that the agent is not trusted' is not lesson material :: What is an approval, defined properly in this lesson?
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q7: choice 'Commit freely. Prepare narrowly.' is not lesson material :: What is the safe shape for agent work around money and promi
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q8: choice 'Confidence, immediately, for everything at once.' is not lesson material :: By what road should latitude ever grow, according to the les
+  DROP agents-ai-that-acts-tools-memory-and-work L05 q9: choice 'across routine filing' is not lesson material :: Latitude never extends across what, however convenient the c
+agents-ai-that-acts-tools-memory-and-work lesson 05: ONLY 1 survive (<6) — questions do NOT ship
+AUDIT TOTAL: 15 ship, 40 dropped

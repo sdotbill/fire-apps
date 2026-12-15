@@ -1,0 +1,142 @@
+[
+ {
+  "teach": "Think back to the lesson — the paper 'Accretion Growth Limits for Primordial Black Holes in the Early Universe'. The result it reported gives a value for max growth factor lambda1, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Accretion Growth Limits for Primordial Black Holes in the Early Universe'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on accretion Growth Limits for Primordial Black Holes in the Early Universe. Headline computed values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. The full calculation, data tables, and text are deposited in the record's four files. And here is that same result with the words stripped away — just the quantities standing in a row: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. Find max growth factor lambda1 in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Accretion Growth Limits for Primordial Black Holes in the Early Universe' stated its result. (2) That result pairs names with values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. (3) This question asks for the value paired with max growth factor lambda1. (4) In that row, max growth factor lambda1 stands beside 1.247e+00 — so the answer the lesson gives is 1.247e+00. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Accretion Growth Limits for Primordial Black Holes in the Early Universe' reported a number for max growth factor lambda1. What number did it report?",
+  "kind": "number",
+  "answer": 1.247,
+  "disp": "1.247e+00",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "1.247e+00",
+   "1.00e+00",
+   "2.53e-09",
+   "0.08"
+  ],
+  "mcAnswer": "1.247e+00",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes'. The result it reported gives a value for f max at Mstar, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes. Headline computed values: f max at Mstar = 2.53e-09; T at Mstar MeV = 21.15. The full calculation, data tables, and text are deposited in the record's four files. And here is that same result with the words stripped away — just the quantities standing in a row: f max at Mstar = 2.53e-09; T at Mstar MeV = 21.15. Find f max at Mstar in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes' stated its result. (2) That result pairs names with values: f max at Mstar = 2.53e-09; T at Mstar MeV = 21.15. (3) This question asks for the value paired with f max at Mstar. (4) In that row, f max at Mstar stands beside 2.53e-09 — so the answer the lesson gives is 2.53e-09. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Extragalactic Gamma-Ray Background Limits on Evaporating Primordial Black Holes' reported a number for f max at Mstar. What number did it report?",
+  "kind": "number",
+  "answer": 2.53e-09,
+  "disp": "2.53e-09",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "0.08",
+   "1.247e+00",
+   "1.00e+00",
+   "2.53e-09"
+  ],
+  "mcAnswer": "2.53e-09",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes'. The result it reported gives a value for strongest stated f, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes. Headline computed values: strongest stated f = 0.08; window g = 1e17-1e20. The full calculation, data tables, and text are deposited in the record's four files. And here is that same result with the words stripped away — just the quantities standing in a row: strongest stated f = 0.08; window g = 1e17. Find strongest stated f in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes' stated its result. (2) That result pairs names with values: strongest stated f = 0.08; window g = 1e17. (3) This question asks for the value paired with strongest stated f. (4) In that row, strongest stated f stands beside 0.08 — so the answer the lesson gives is 0.08. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Femtolensing of Gamma-Ray Bursts as a Limit on Low-Mass Primordial Black Holes' reported a number for strongest stated f. What number did it report?",
+  "kind": "number",
+  "answer": 0.08,
+  "disp": "0.08",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "1.247e+00",
+   "0.08",
+   "2.53e-09",
+   "1.00e+00"
+  ],
+  "mcAnswer": "0.08",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Neutron Star Capture Constraints on Primordial Black Holes'. The result it reported gives a value for example f at 1e22g, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Neutron Star Capture Constraints on Primordial Black Holes'. Its stated result: This paper reports a computation from stated assumptions (status: simulated, not measured) on neutron Star Capture Constraints on Primordial Black Holes. Headline computed values: example f at 1e22g = 1.00e+00. The full calculation, data tables, and text are deposited in the record's four files. And here is that same result with the words stripped away — just the quantities standing in a row: example f at 1e22g = 1.00e+00. Find example f at 1e22g in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Neutron Star Capture Constraints on Primordial Black Holes' stated its result. (2) That result pairs names with values: example f at 1e22g = 1.00e+00. (3) This question asks for the value paired with example f at 1e22g. (4) In that row, example f at 1e22g stands beside 1.00e+00 — so the answer the lesson gives is 1.00e+00. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Neutron Star Capture Constraints on Primordial Black Holes' reported a number for example f at 1e22g. What number did it report?",
+  "kind": "number",
+  "answer": 1.0,
+  "disp": "1.00e+00",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "0.08",
+   "1.247e+00",
+   "2.53e-09",
+   "1.00e+00"
+  ],
+  "mcAnswer": "1.00e+00",
+  "rank": 1
+ },
+ {
+  "teach": "Think back to the lesson — the paper 'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings'. The result it reported gives a value for sep_10yr_pc, and that value is what this question asks for.",
+  "teach2": "Here is the exact passage from the lesson again: 'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings'. Its stated result: The computation converts published quasar and active-galaxy source properties into density and shear units and compares them with a spin-torsion density ceiling of 9.718e+57 kg/m3 and a derived shear ceiling of 4.037e+24 per second. Headline values from the deposited computation are: sep_10yr_pc = 0.023, shear_ratio_1yr = 7.397e-32, max_rho_ratio = 1.280e-70, rhoA_kg_m3 = 9.718e+57, shear_max_per_s = 4.037e+24. And here is that same result with the words stripped away — just the quantities standing in a row: sep_10yr_pc = 0.023; shear_ratio_1yr = 7.397e-32; max_rho_ratio = 1.280e-70. Find sep_10yr_pc in that row; the value beside it is the one this question asks for. Say it in figures, any honest form: as printed, rounded, or written out in full.",
+  "walk": "Walk it through with me, step by step. (1) In the lesson, the paper 'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings' stated its result. (2) That result pairs names with values: sep_10yr_pc = 0.023; shear_ratio_1yr = 7.397e-32; max_rho_ratio = 1.280e-70. (3) This question asks for the value paired with sep_10yr_pc. (4) In that row, sep_10yr_pc stands beside 0.023 — so the answer the lesson gives is 0.023. Now it is yours: say that value, in any honest form.",
+  "q": "In the lesson, the paper 'Binary Supermassive Black Holes: Cavity Shear and Circumbinary Disc Densities Against Ceilings' reported a number for sep_10yr_pc. What number did it report?",
+  "kind": "number",
+  "answer": 0.023,
+  "disp": "0.023",
+  "tol": 0.03,
+  "why": "You are doing this because a number you can produce from memory — and defend — is worth ten you have only seen glide past.",
+  "substantive": true,
+  "choices": [
+   "1.247e+00",
+   "0.023",
+   "2.53e-09",
+   "0.08"
+  ],
+  "mcAnswer": "0.023",
+  "rank": 1
+ },
+ {
+  "teach": "The class's set problem — you met it in the lesson as my worked example, worked in full. Now it is yours to work, in your own words. Take your time: say it out loud or type it; either door is open.",
+  "teach2": "Back to the exact passage, from the lesson — my worked example: Now my worked example — this class's set problem, worked in full. The problem: Take the paper “Accretion Growth Limits for Primordial Black Holes in the Early Universe”. Its stated result is: This paper reports a computation from stated assumptions (status: simulated, not measured) on accretion Growth Limits for Primordial Black Holes in the Early Universe. Headline computed values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong. The worked answer: A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions. And here is the shape of that answer: it stands on restate · borrow · recompute · re-measure · headline · quantity · against · number. Build yours on the same bones, in your own words — it does not have to sound like the book; it has to stand on the same ideas.",
+  "walk": "Walk it through with me, step by step, along the worked answer's own road. (1) A strong answer restates the claim without borrowing the paper’s wording, then names a test the paper itself would accept — here, the natural test is to recompute or re-measure the headline quantity in the stated result and check it against the paper’s own number, under the paper’s own stated assumptions. An answer of yours that touches restate · borrow · recompute · re-measure · headline · quantity · against · number walks the same road. Now put it in your own words and say it.",
+  "capstone": true,
+  "q": "Take the paper “Accretion Growth Limits for Primordial Black Holes in the Early Universe”. Its stated result is: This paper reports a computation from stated assumptions (status: simulated, not measured) on accretion Growth Limits for Primordial Black Holes in the Early Universe. Headline computed values: max growth factor lambda1 = 1.247e+00; max growth factor lambda01 = 1.020e+00. (a) Restate the claim in your own words. (b) Name one observation or computation that could prove it wrong.",
+  "kind": "keywords",
+  "keywords": [
+   [
+    "restate",
+    "restates"
+   ],
+   [
+    "borrow",
+    "borrowing"
+   ],
+   [
+    "recompute"
+   ],
+   [
+    "re-measure"
+   ],
+   [
+    "headline"
+   ],
+   [
+    "quantity"
+   ],
+   [
+    "against"
+   ],
+   [
+    "number"
+   ]
+  ],
+  "need": 3,
+  "why": "You are doing this because this is the class's real problem — the one your professor set. It is answered here, in session, not taken away as homework.",
+  "substantive": true,
+  "rank": 3
+ }
+]

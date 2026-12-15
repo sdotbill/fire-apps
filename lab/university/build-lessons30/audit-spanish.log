@@ -1,0 +1,23 @@
+espanol-i-speak-from-zero lesson 01: 12 ship, 0 dropped
+espanol-i-speak-from-zero lesson 02: 12 ship, 0 dropped
+  DROP espanol-i-speak-from-zero L03 q0: number answer not among the lesson’s numbers :: Carmen counts the first ten in Spanish: cero, uno, dos, tres
+  DROP espanol-i-speak-from-zero L03 q1: number answer not among the lesson’s numbers :: What number is 'veinte'?
+  DROP espanol-i-speak-from-zero L03 q4: number answer not among the lesson’s numbers :: In Carmen's Key West flower shop story, the shopkeeper answe
+espanol-i-speak-from-zero lesson 03: 9 ship, 3 dropped
+  DROP espanol-i-speak-from-zero L04 q6: teach2 does not quote a 60-char run of the lesson :: Which Spanish word means 'the computer'?
+espanol-i-speak-from-zero lesson 04: 11 ship, 1 dropped
+  DROP espanol-i-speak-from-zero L05 q1: teach2 does not quote a 60-char run of the lesson :: What does 'Tengo sed' mean?
+espanol-i-speak-from-zero lesson 05: 10 ship, 1 dropped
+  DROP espanol-i-speak-from-zero L06 q3: teach2 does not quote a 60-char run of the lesson :: The clock says one o'clock. What is the correct answer to '¿
+espanol-i-speak-from-zero lesson 06: 11 ship, 1 dropped
+  DROP espanol-i-speak-from-zero L07 q7: teach2 does not quote a 60-char run of the lesson :: What are 'los votos'?
+  DROP espanol-i-speak-from-zero L07 q9: teach2 does not quote a 60-char run of the lesson :: After the ceremony — after sí, acepto, los votos, and el ani
+  DROP espanol-i-speak-from-zero L07 q10: choice 'Jillian, te quiero. Hoy, en la playa, te doy mi corazón para siempre.' is not lesson material :: What is the full short vow Carmen builds for Bill to say on 
+espanol-i-speak-from-zero lesson 07: 9 ship, 3 dropped
+espanol-i-speak-from-zero lesson 08: 11 ship, 0 dropped
+  DROP espanol-i-speak-from-zero L11 q6: choice 'It changes its ending for each person' is not lesson material :: Carmen says the pattern is generous because of what happens 
+  DROP espanol-i-speak-from-zero L11 q8: choice 'When he is speaking only about himself' is not lesson material :: When should Bill use 'Vamos a' instead of 'Voy a'?
+espanol-i-speak-from-zero lesson 11: 10 ship, 2 dropped
+  DROP espanol-i-speak-from-zero L12 q10: choice 'Buenos días. ¿Cómo estás?' is not lesson material :: Jillian has come home after a long, hard shift. Which pair o
+espanol-i-speak-from-zero lesson 12: 11 ship, 1 dropped
+AUDIT TOTAL: 106 ship, 12 dropped
