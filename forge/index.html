@@ -203,7 +203,7 @@ details.help summary{cursor:pointer;color:var(--accent)}
     <button data-tab="clients" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 15.3c1.7.8 2.7 2.3 3 4.7"/></svg>Clients</button>
     <button data-tab="studio" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Post Studio</button>
     <button data-tab="pipeline" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Pipeline</button>
-    <button data-tab="audit" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Free Audit</button>
+    <button data-tab="dave" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Meet Dave</button>
     <button data-tab="payments" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Payments</button>
     <button data-tab="drive" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a4.5 4.5 0 1 1 .7-8.9A6 6 0 0 1 19.5 11 3.75 3.75 0 0 1 18 18.5H7z"/></svg>Drive</button>
     <button data-tab="settings" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Settings</button>
@@ -310,26 +310,19 @@ details.help summary{cursor:pointer;color:var(--accent)}
   <div class="kanban" id="kanban"></div>
 </section>
 
-<!-- FREE AUDIT -->
-<section class="tab" id="tab-audit">
-  <h2>Free Audit</h2>
-  <p class="sub">The entry point of the funnel. Queue a growth audit, hand it to Dave with one tap, and track it until the report lands.</p>
+<!-- MEET DAVE -->
+<section class="tab" id="tab-dave">
+  <h2>Meet Dave</h2>
+  <p class="sub">Premium Marketing Solutions markets Dave — Exolex class AI with persistent memory, governance, autonomy, and workflow. Not a chatbot, not an assistant, not just an agent: a different kind of mind that remembers you and works beside you.</p>
   <div class="card">
-    <h3>Queue a new audit</h3>
-    <div class="grid2">
-      <div><label for="auditBiz">Business name</label><input type="text" id="auditBiz" placeholder="e.g. Mike's Plumbing" autocomplete="off"></div>
-      <div><label for="auditCity">City</label><input type="text" id="auditCity" placeholder="e.g. Burton, MI" autocomplete="off"></div>
+    <h3>Dave for your business</h3>
+    <p class="sub">Your Dave keeps your memory under your own identity, carries it across models, and does the work end to end. We do not sell your information.</p>
+    <div class="btnrow">
+      <a class="btn" href="https://premiummarketingsolutionsllc.com/dave-for-business/">Dave for Business</a>
+      <a class="btn ghost" href="../exolex-class-ai/">What is Exolex class AI?</a>
+      <a class="btn ghost" href="../get-dave/">Get Dave</a>
     </div>
-    <div class="grid2">
-      <div><label for="auditTrade">Trade</label><input type="text" id="auditTrade" placeholder="e.g. plumber" autocomplete="off"></div>
-      <div><label for="auditContact">Contact (optional)</label><input type="text" id="auditContact" placeholder="Phone or email" autocomplete="off"></div>
-    </div>
-    <label for="auditNotes">Notes (optional)</label>
-    <input type="text" id="auditNotes" placeholder="Anything Dave should know&hellip;" autocomplete="off">
-    <div class="btnrow"><button class="btn" id="auditQueue">🔍 Queue audit</button></div>
   </div>
-  <h3 style="margin-top:20px">Audit queue</h3>
-  <div class="list" id="auditList"></div>
 </section>
 
 <!-- PAYMENTS -->
@@ -481,7 +474,7 @@ function fallbackCopy(text, done){
 const LS_KEY = "forge_data_v1";
 const LS_ONBOARD = "forge_onboarded_v1";
 function blankState(){
-  return { clients:[], drafts:[], prospects:[], payments:[], audits:[],
+  return { clients:[], drafts:[], prospects:[], payments:[],
            settings:{ paypalClientId:"", googleClientId:"", geminiKey:"" } };
 }
 let S = blankState();
@@ -498,7 +491,7 @@ function saveState(){
 }
 
 /* ============ Tabs ============ */
-const TAB_IDS = ["clients","studio","audit","pipeline","payments","drive","settings"];
+const TAB_IDS = ["clients","studio","dave","pipeline","payments","drive","settings"];
 function showTab(id){
   TAB_IDS.forEach(t => {
     $("tab-"+t).classList.toggle("active", t===id);
@@ -507,58 +500,11 @@ function showTab(id){
   if(id==="studio") refreshStudio();
   if(id==="payments") renderPayments();
   if(id==="drive") refreshDrive();
-  if(id==="audit") renderAudits();
   if(id==="pipeline") renderKanban();
   try{ history.replaceState(null,"","#"+id); }catch(e){}
 }
 document.querySelectorAll('#tabs button').forEach(b =>
   b.addEventListener("click", ()=>showTab(b.dataset.tab)));
-
-/* ============ Free Audit ============ */
-function auditMsg(a){
-  var m = "Run a growth audit on " + a.biz + " in " + a.city + " (" + a.trade + ").";
-  if(a.contact) m += " Contact: " + a.contact + ".";
-  if(a.notes) m += " Notes: " + a.notes;
-  return m;
-}
-$("auditQueue").addEventListener("click", ()=>{
-  var biz = $("auditBiz").value.trim(), city = $("auditCity").value.trim(), trade = $("auditTrade").value.trim();
-  if(!biz || !city || !trade){ toast("Business, city and trade — those three first"); return; }
-  S.audits.unshift({ id: uid(), biz: biz, city: city, trade: trade,
-    contact: $("auditContact").value.trim(), notes: $("auditNotes").value.trim(),
-    status: "queued", createdAt: Date.now() });
-  saveState(); renderAudits();
-  ["auditBiz","auditCity","auditTrade","auditContact","auditNotes"].forEach(id=>{ $(id).value=""; });
-  toast("Audit queued — tap \u2709\uFE0F to hand it to Dave");
-});
-function renderAudits(){
-  var list = $("auditList");
-  if(!S.audits.length){ list.innerHTML = '<div class="empty">No audits queued yet — this is where every free audit starts.</div>'; return; }
-  var badge = { queued:'<span class="tag">QUEUED</span>', sent:'<span class="tag">WITH DAVE</span>', delivered:'<span class="tag">DELIVERED</span>' };
-  list.innerHTML = S.audits.map(function(a){
-    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">'
-      + '<b>' + esc(a.biz) + '</b>' + (badge[a.status]||"") + '</div>'
-      + '<div class="sub" style="margin:4px 0">' + esc(a.trade) + ' &middot; ' + esc(a.city)
-      + (a.contact ? ' &middot; ' + esc(a.contact) : '') + '<br>Queued ' + esc(fmtDate(a.createdAt)) + '</div>'
-      + '<div class="btnrow">'
-      + (a.status==="queued" ? '<button class="btn small" data-asend="' + a.id + '">\u2709\uFE0F Copy Dave message</button>' : '')
-      + (a.status==="sent" ? '<button class="btn small" data-adel="' + a.id + '">Mark delivered</button>' : '')
-      + '<button class="btn ghost small" data-adel2="' + a.id + '">Remove</button>'
-      + '</div></div>';
-  }).join("");
-  list.querySelectorAll("[data-asend]").forEach(b=>b.addEventListener("click",()=>{
-    var a = S.audits.find(x=>x.id===b.dataset.asend); if(!a) return;
-    copyText(auditMsg(a), ()=>{ a.status="sent"; saveState(); renderAudits(); toast("Copied — paste it to Dave and he runs it"); });
-  }));
-  list.querySelectorAll("[data-adel]").forEach(b=>b.addEventListener("click",()=>{
-    var a = S.audits.find(x=>x.id===b.dataset.adel); if(!a) return;
-    a.status="delivered"; saveState(); renderAudits(); toast("Marked delivered");
-  }));
-  list.querySelectorAll("[data-adel2]").forEach(b=>b.addEventListener("click",()=>{
-    if(!confirm("Remove this audit from the queue?")) return;
-    S.audits = S.audits.filter(x=>x.id!==b.dataset.adel2); saveState(); renderAudits();
-  }));
-}
 
 /* ============ Onboarding ============ */
 function maybeOnboard(){
@@ -1012,11 +958,11 @@ $("settingsSave").addEventListener("click", ()=>{
 });
 $("wipeAll").addEventListener("click", ()=>{
   if(!confirm("Wipe EVERYTHING Forge stored in this browser? This cannot be undone.")) return;
-  if(!confirm("Last chance \u2014 delete all clients, drafts, prospects, payments, audits and settings?")) return;
+  if(!confirm("Last chance \u2014 delete all clients, drafts, prospects, payments and settings?")) return;
   try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_ONBOARD); }catch(e){}
   S = blankState(); gToken = null;
   resetClientForm(); loadSettingsForm();
-  renderClients(); refreshClientSelects(); renderDrafts(); renderAudits(); renderKanban(); renderPayments(); refreshDrive();
+  renderClients(); refreshClientSelects(); renderDrafts(); renderKanban(); renderPayments(); refreshDrive();
   toast("All data wiped");
   $("onboardModal").classList.add("open");
 });
@@ -1028,7 +974,6 @@ function init(){
   renderClients();
   refreshClientSelects();
   renderDrafts();
-  renderAudits();
   renderKanban();
   renderPayments();
   refreshDrive();
