@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://daveexolex.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://daveexolex.com/about/</loc>
@@ -71,6 +71,10 @@
   <url>
     <loc>https://daveexolex.com/ecosystem/</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://daveexolex.com/exolex-class-ai/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://daveexolex.com/exolex-university/</loc>
