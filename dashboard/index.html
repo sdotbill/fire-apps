@@ -1129,6 +1129,37 @@
      he wants to hear it. */
   function pollVoiceNote(item, voiceId){
     if(!item || !voiceId) return;
+    var done = function(url){
+      item.audio = url;
+      /* Buffer the note now so the tap plays at once, like a
+         voice note in a chat — the audio is already loaded
+         before Bill touches the button. */
+      preloadVoice(url);
+      saveHistory(); renderThread();
+      /* Live call (Dec 2 2026): if a call turn is waiting on
+         this note and it is the latest Dave reply, play it at
+         once — the call listens again when it ends. */
+      if(callMode.active && callMode.expectVoice && history.length && history[history.length - 1] === item){ callMode.expectVoice = false; callSpeak(url); }
+    };
+    /* Queue fallback (Dec 16 2026): the direct bridge behind
+       /owner/speak is not reachable (its tunnel was never
+       created), so every reply landed on "Retry voice" forever.
+       The worker still writes a lane:voicejob for every reply and
+       the VM watcher synthesises it into lane:voicenote — poll
+       that for up to 4 minutes before giving up. */
+    var pollQueue = function(triesLeft){
+      fetch(WORKER + "/owner/voicenote/" + encodeURIComponent(voiceId) + "?identity=" + encodeURIComponent(identity || ""), {credentials: "include"})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          if(d && d.url){ done(d.url); return; }
+          if(triesLeft > 0){ setTimeout(function(){ pollQueue(triesLeft - 1); }, 3000); return; }
+          item.voiceFailed = true; saveHistory(); renderThread();
+        })
+        .catch(function(){
+          if(triesLeft > 0){ setTimeout(function(){ pollQueue(triesLeft - 1); }, 3000); return; }
+          item.voiceFailed = true; saveHistory(); renderThread();
+        });
+    };
     fetch(WORKER + "/owner/speak?identity=" + encodeURIComponent(identity || ""), {
       method: "POST", credentials: "include",
       headers: {"Content-Type": "application/json"},
@@ -1136,22 +1167,10 @@
     })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
-        if(d && d.audio_url){
-          item.audio = d.audio_url;
-          /* Buffer the note now so the tap plays at once, like a
-             voice note in a chat — the audio is already loaded
-             before Bill touches the button. */
-          preloadVoice(d.audio_url);
-          saveHistory(); renderThread();
-          /* Live call (Dec 2 2026): if a call turn is waiting on
-             this note and it is the latest Dave reply, play it at
-             once — the call listens again when it ends. */
-          if(callMode.active && callMode.expectVoice && history.length && history[history.length - 1] === item){ callMode.expectVoice = false; callSpeak(d.audio_url); }
-        } else {
-          item.voiceFailed = true; saveHistory(); renderThread();
-        }
+        if(d && d.audio_url){ done(d.audio_url); }
+        else { pollQueue(80); }
       })
-      .catch(function(){ item.voiceFailed = true; saveHistory(); renderThread(); });
+      .catch(function(){ pollQueue(80); });
   }
   var voiceEl = null;
   var preloadedEl = null, preloadedUrl = null;
