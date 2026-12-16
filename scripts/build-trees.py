@@ -271,7 +271,7 @@ FOUR_OH_FOUR_PMS = """<!DOCTYPE html>
 <a href="/predictions/">Cryptographically Sealed Predictions</a>
 <a href="/contact/">Contact</a>
 </nav>
-<footer>&copy; Premium Marketing Solutions LLC &middot; Davison, Michigan</footer>
+<footer>&copy; Premium Marketing Solutions LLC &middot; Michigan</footer>
 </div>
 </body>
 </html>
