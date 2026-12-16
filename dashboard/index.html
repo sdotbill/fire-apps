@@ -80,6 +80,30 @@
   .rail button.on{background:var(--panel2);color:var(--amber2);}
   .rail .sp{flex:1;}
   .rail .eye-mini{font-size:1.3rem;color:var(--amber);}
+  /* Bill XOX eyes (Dec 16 2026): ONE set-of-eyes item in the left
+     rail opens ONE small vision sheet — no tabs. Tap eyes to open,
+     tap eyes again (or double-tap the sheet/video, or ✕) to close;
+     closing stops every camera track immediately. */
+  #rail-eyes{font-size:1.25rem;}
+  #rail-eyes.live{color:#b3261e;box-shadow:inset 0 0 0 2px #b3261e;}
+  .vision-sheet{position:fixed;left:66px;bottom:16px;z-index:60;width:min(300px,calc(100vw - 82px));
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 18px 44px rgba(42,33,24,.34);}
+  .vision-sheet[hidden]{display:none;}
+  .vision-stage{position:relative;background:#14100a;aspect-ratio:4/3;touch-action:manipulation;}
+  .vision-stage video,.vision-stage img{width:100%;height:100%;object-fit:cover;display:block;}
+  .vision-stage video.front{transform:scaleX(-1);}
+  .vision-live-dot{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;
+    background:rgba(20,16,10,.72);color:#fff;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;}
+  .vision-live-dot i{width:8px;height:8px;border-radius:50%;background:#e5484d;animation:tbl 1.1s infinite;}
+  .vision-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;
+    background:rgba(20,16,10,.72);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;}
+  .vision-bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;}
+  .vision-bar button{flex:1 1 auto;padding:9px 8px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--panel2);font:inherit;font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .vision-bar button.on{background:var(--gold);border-color:var(--gold-deep);color:var(--dark2);}
+  .vision-bar button.primary{background:var(--gold);border-color:var(--gold-deep);color:var(--dark2);}
+  .vision-note{padding:0 12px 11px;color:var(--muted);font-size:.8rem;line-height:1.35;}
   /* Exolex University rail item (Bill, Nov 16 01:04 EST placement;
      renamed 01:22 EST): the University sits in the left-hand sidebar
      itself, word and all — never in the sign-in gate, never in a
@@ -387,6 +411,10 @@
          signed-in app, so the item is shown to every signed-in
          session (see syncRail) and hidden again on sign-out. -->
     <button id="rail-brain" title="Brain" aria-label="Brain" aria-pressed="false" hidden>🧠</button>
+    <!-- Eyes (Bill, Dec 16 2026): a set of eyes in the left rail,
+         beside the brains and the graduation cap. Tap to open the
+         one small vision sheet, tap again to close it. -->
+    <button id="rail-eyes" title="Eyes — camera" aria-label="Eyes — camera" aria-pressed="false" hidden>👀</button>
     <!-- Google Colab (Bill, Nov 16 07:43 EST): moved out of the
          owner Projects panel into the LEFT rail as its own item
          — the Colab symbol alone, no words. It opens the same
@@ -398,6 +426,25 @@
     <div class="sp"></div>
     <button id="rail-new" title="New chat" aria-label="New chat">➕</button>
   </nav>
+
+  <!-- VISION SHEET (Bill XOX eyes): one small sheet, no tabs.
+       Front/back camera, live or still, Show Dave sends the frame
+       through the normal attachment lane. Double-tap closes. -->
+  <div class="vision-sheet" id="vision-sheet" hidden role="dialog" aria-label="Dave's eyes">
+    <div class="vision-stage" id="vision-stage">
+      <video id="vision-video" autoplay playsinline muted></video>
+      <img id="vision-still" alt="Captured still" hidden>
+      <span class="vision-live-dot" id="vision-live-dot" hidden><i></i>Live</span>
+      <button class="vision-close" id="vision-close" type="button" aria-label="Close eyes">✕</button>
+    </div>
+    <div class="vision-bar">
+      <button type="button" id="vision-facing">🔄 Back camera</button>
+      <button type="button" id="vision-mode">📸 Still</button>
+      <button type="button" id="vision-show" class="primary">Show Dave</button>
+      <button type="button" id="vision-talk">📞 Talk live</button>
+    </div>
+    <p class="vision-note" id="vision-note">Tap 👀 again, double-tap the picture, or tap ✕ to close. Closing stops the camera right away.</p>
+  </div>
 
   <!-- LEFT PANEL -->
   <aside class="panel closed" id="panel">
@@ -1279,6 +1326,129 @@
   }
   $("call-btn").addEventListener("click", startCall);
   $("call-end").addEventListener("click", endCall);
+  /* ---------- Bill XOX eyes: streamlined vision (Dec 16 2026) ----------
+     One 👀 in the left rail. Tap opens one small sheet; tap 👀
+     again, double-tap the picture, or ✕ closes it and stops every
+     track at once — the eyes can never stick on. Front/back switch,
+     live preview or still capture; "Show Dave" sends the current
+     frame through the normal attachment lane (upload + chip), and
+     "Talk live" rides the existing live call, so voice + vision
+     run together without any tab clutter. */
+  var vision = {open:false, stream:null, facing:"user", mode:"live", stillBlob:null, starting:false};
+  function visionEls(){ return {sheet:$("vision-sheet"), video:$("vision-video"), still:$("vision-still"),
+    dot:$("vision-live-dot"), facing:$("vision-facing"), mode:$("vision-mode"),
+    show:$("vision-show"), talk:$("vision-talk"), note:$("vision-note"), rail:$("rail-eyes")}; }
+  function visionStopTracks(){
+    if(vision.stream){ vision.stream.getTracks().forEach(function(t){ try{t.stop();}catch(e){} }); vision.stream = null; }
+    var v = $("vision-video"); if(v) v.srcObject = null;
+  }
+  function visionSync(){
+    var e = visionEls();
+    e.sheet.hidden = !vision.open;
+    e.rail.classList.toggle("on", vision.open);
+    e.rail.classList.toggle("live", !!(vision.open && vision.stream && vision.mode === "live"));
+    e.rail.setAttribute("aria-pressed", vision.open ? "true" : "false");
+    e.dot.hidden = !(vision.stream && vision.mode === "live" && !vision.stillBlob);
+    e.facing.textContent = vision.facing === "user" ? "🔄 Back camera" : "🔄 Front camera";
+    e.mode.textContent = vision.mode === "live" ? "📸 Still" : "🎥 Live";
+    e.show.textContent = vision.stillBlob ? "Send still" : "Show Dave";
+    e.talk.textContent = callMode.active ? "📞 End talk" : "📞 Talk live";
+    e.talk.classList.toggle("on", !!callMode.active);
+    e.video.classList.toggle("front", vision.facing === "user");
+  }
+  function visionClose(){
+    vision.open = false; vision.starting = false; vision.stillBlob = null;
+    visionStopTracks();
+    var e = visionEls();
+    e.still.hidden = true; e.video.hidden = false;
+    visionSync();
+  }
+  function visionStart(){
+    if(vision.starting) return;
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      visionEls().note.textContent = "This browser can't open a camera from this page.";
+      return;
+    }
+    vision.starting = true;
+    visionStopTracks();
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:vision.facing}}, audio:false})
+      .then(function(stream){
+        vision.starting = false;
+        if(!vision.open){ stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+        vision.stream = stream;
+        var e = visionEls();
+        e.video.srcObject = stream; e.video.hidden = false; e.still.hidden = true;
+        vision.stillBlob = null;
+        e.note.textContent = "Tap 👀 again, double-tap the picture, or tap ✕ to close. Closing stops the camera right away.";
+        visionSync();
+      }).catch(function(){
+        vision.starting = false;
+        visionEls().note.textContent = "Camera didn't open — check the browser camera permission, then tap 👀 again.";
+        visionSync();
+      });
+  }
+  function visionOpen(){
+    if(!identity){ feedAdd("Eyes", "Sign in first, then tap the eyes", "👀"); return; }
+    vision.open = true; visionSync(); visionStart();
+  }
+  function visionFrameBlob(cb){
+    if(vision.stillBlob){ cb(vision.stillBlob); return; }
+    var v = $("vision-video");
+    if(!v || !v.videoWidth){ cb(null); return; }
+    var c = document.createElement("canvas");
+    var scale = Math.min(1, 1280 / v.videoWidth);
+    c.width = Math.round(v.videoWidth * scale); c.height = Math.round(v.videoHeight * scale);
+    var ctx = c.getContext("2d");
+    if(vision.facing === "user"){ ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(v, 0, 0, c.width, c.height);
+    if(c.toBlob) c.toBlob(function(b){ cb(b); }, "image/jpeg", 0.85);
+    else cb(null);
+  }
+  $("rail-eyes").addEventListener("click", function(){ vision.open ? visionClose() : visionOpen(); });
+  $("vision-close").addEventListener("click", visionClose);
+  $("vision-stage").addEventListener("dblclick", visionClose);
+  (function(){ var lastTap = 0;
+    $("vision-stage").addEventListener("touchend", function(ev){
+      if(ev.target.closest("button")) return;
+      var now = Date.now();
+      if(now - lastTap < 350){ lastTap = 0; visionClose(); }
+      else lastTap = now;
+    }, {passive:true});
+  })();
+  $("vision-facing").addEventListener("click", function(){
+    vision.facing = vision.facing === "user" ? "environment" : "user";
+    vision.stillBlob = null; visionSync(); visionStart();
+  });
+  $("vision-mode").addEventListener("click", function(){
+    if(vision.mode === "live"){
+      vision.mode = "still";
+      visionFrameBlob(function(b){
+        if(!b){ vision.mode = "live"; visionSync(); return; }
+        vision.stillBlob = b;
+        var e = visionEls();
+        e.still.src = URL.createObjectURL(b); e.still.hidden = false; e.video.hidden = true;
+        visionStopTracks(); visionSync();
+      });
+    } else {
+      vision.mode = "live"; vision.stillBlob = null;
+      var e = visionEls(); e.still.hidden = true; e.video.hidden = false;
+      visionSync(); visionStart();
+    }
+  });
+  $("vision-show").addEventListener("click", function(){
+    visionFrameBlob(function(b){
+      if(!b){ visionEls().note.textContent = "No picture yet — give the camera a second, then tap Show Dave."; return; }
+      var f = new File([b], "dave-eyes-" + Date.now() + ".jpg", {type:"image/jpeg"});
+      takeFiles([f]);
+      visionEls().note.textContent = "Frame attached — type or talk, then send, and Dave sees it with your words.";
+      feedAdd("Eyes", "Frame shown to Dave", "👀");
+    });
+  });
+  $("vision-talk").addEventListener("click", function(){
+    if(callMode.active) endCall(); else startCall();
+    setTimeout(visionSync, 50);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && vision.open) visionClose(); });
   /* Invite (round 4): a unique code per identity, Facebook-style —
      the worker mints it, the link carries it, and a newcomer who
      creates their account with it counts as yours in Settings. */
@@ -2013,6 +2183,7 @@
     $("rail-projects").hidden = !(owner || admin || accountName);
     $("rail-lab").hidden = false;
     $("rail-brain").hidden = false;
+    $("rail-eyes").hidden = false;
     $("rail-colab").hidden = !owner;
   }
   function openDashboard(){
@@ -2323,6 +2494,8 @@
     $("rail-projects").hidden = true;
     $("rail-lab").hidden = true;
     $("rail-brain").hidden = true;
+    $("rail-eyes").hidden = true;
+    if(typeof visionClose === "function") visionClose();
     $("rail-colab").hidden = true;
     lsSet(HISTORY_KEY, "[]"); lsSet(ANCHOR_KEY, "[]"); lsDel(PROJ_KEY);
     identity = null; lsDel(IDENTITY_KEY);
