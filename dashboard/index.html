@@ -1288,10 +1288,22 @@
      text, and ending the call changes nothing about the chat. */
   var callMode = {active:false, expectVoice:false, afterSpeech:null};
   var callRecog = null;
+  /* Seat identity (Dec 16 2026): the owner's signed-in seat is
+     Bill XOX, not Dave. Public/account seats stay Dave. Every
+     user-facing call label resolves through this one function so
+     the owner never sees "Talking live with Dave" on his own seat. */
+  function seatName(){ return owner ? "Bill XOX" : "Dave"; }
+  function syncCallLabels(){
+    if(callMode.active) return;
+    var label = "Call " + seatName() + " — talk live";
+    ["call-btn","rail-call"].forEach(function(id){ var b=$(id); if(b){ b.setAttribute("aria-label",label); b.title=label; } });
+    var show = $("vision-show");
+    if(show && !(typeof vision !== "undefined" && vision.stillBlob)) show.textContent = "Show " + seatName();
+  }
   function callSetStatus(t){ var el = $("call-status"); if(el) el.textContent = t; }
   function callSpeak(url){
     if(!callMode.active) return;
-    callSetStatus("Dave is speaking…");
+    callSetStatus(seatName() + " is speaking…");
     callMode.afterSpeech = function(){ callSetStatus("Listening…"); callListen(); };
     playVoice(url);
   }
@@ -1311,7 +1323,7 @@
       done = true;
       try{ r.stop(); }catch(e){}
       callMode.expectVoice = true;
-      callSetStatus("Dave is thinking…");
+      callSetStatus(seatName() + " is thinking…");
       sendText(t);
     };
     r.onend = function(){
@@ -1334,7 +1346,7 @@
     ["call-btn","rail-call"].forEach(function(id){ var b=$(id); if(b){ b.classList.add("live"); b.setAttribute("aria-label","End live call"); b.title="End live call"; b.setAttribute("aria-pressed","true"); } });
     var bar = $("call-bar"); if(bar) bar.hidden = false;
     callListen();
-    feedAdd("Live call", "Talking live with Dave — tap End call to stop", "📞");
+    feedAdd("Live call", "Talking live with " + seatName() + " — tap End call to stop", "📞");
   }
   function endCall(){
     if(!callMode.active && !callRecog) return;
@@ -1342,7 +1354,7 @@
     try{ if(callRecog) callRecog.abort(); }catch(e){}
     callRecog = null;
     stopSpeaking();
-    ["call-btn","rail-call"].forEach(function(id){ var b=$(id); if(b){ b.classList.remove("live"); b.setAttribute("aria-label","Call Dave — talk live"); b.title="Call Dave — talk live"; b.setAttribute("aria-pressed","false"); } });
+    ["call-btn","rail-call"].forEach(function(id){ var b=$(id); if(b){ b.classList.remove("live"); b.setAttribute("aria-pressed","false"); } }); syncCallLabels();
     var bar = $("call-bar"); if(bar) bar.hidden = true;
   }
   $("call-btn").addEventListener("click", startCall);
@@ -1373,7 +1385,7 @@
     e.dot.hidden = !(vision.stream && vision.mode === "live" && !vision.stillBlob);
     e.facing.textContent = vision.facing === "user" ? "🔄 Back camera" : "🔄 Front camera";
     e.mode.textContent = vision.mode === "live" ? "📸 Still" : "🎥 Live";
-    e.show.textContent = vision.stillBlob ? "Send still" : "Show Dave";
+    e.show.textContent = vision.stillBlob ? "Send still" : "Show " + seatName();
     e.talk.textContent = callMode.active ? "📞 End talk" : "📞 Talk live";
     e.talk.classList.toggle("on", !!callMode.active);
     e.video.classList.toggle("front", vision.facing === "user");
@@ -1459,11 +1471,11 @@
   });
   $("vision-show").addEventListener("click", function(){
     visionFrameBlob(function(b){
-      if(!b){ visionEls().note.textContent = "No picture yet — give the camera a second, then tap Show Dave."; return; }
+      if(!b){ visionEls().note.textContent = "No picture yet — give the camera a second, then tap Show " + seatName() + "."; return; }
       var f = new File([b], "dave-eyes-" + Date.now() + ".jpg", {type:"image/jpeg"});
       takeFiles([f]);
-      visionEls().note.textContent = "Frame attached — type or talk, then send, and Dave sees it with your words.";
-      feedAdd("Eyes", "Frame shown to Dave", "👀");
+      visionEls().note.textContent = "Frame attached — type or talk, then send, and " + seatName() + " sees it with your words.";
+      feedAdd("Eyes", "Frame shown to " + seatName(), "👀");
     });
   });
   $("vision-talk").addEventListener("click", function(){
@@ -2208,6 +2220,7 @@
     $("rail-eyes").hidden = false;
     $("rail-call").hidden = false;
     $("rail-colab").hidden = !owner;
+    syncCallLabels();
   }
   function openDashboard(){
     /* The owner's thread is his own (Bill, Nov 15 21:50 EST): the
