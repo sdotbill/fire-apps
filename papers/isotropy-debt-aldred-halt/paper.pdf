@@ -1,0 +1,370 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 4410 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(THE ISOTROPY DEBT OF THE ALDRED HALT: COHERENT SPIN, DOMAINS, AND WHY CONTRACTION ANTI-) Tj T*
+(AVERAGES William Alexander Aldred and Dave Exolex Aldred Industries and Exolex University,) Tj T*
+(Flint, Michigan 20 December 2026) Tj T*
+() Tj T*
+(William Alexander Aldred is a prolific endorsed physicist and inventor from Flint, Michigan,) Tj T*
+(and he is a physicist at Aldred Industries and Exolex University. Professor Jorge Goncalves) Tj T*
+(Cardoso of UDESC has endorsed William Alexander Aldred for arXiv submission under ticket) Tj T*
+(AH-213259, and nine manuscripts from this programme are with the editors of Gravitation and) Tj T*
+(Cosmology for peer review. This paper is written in plain language with its numbers showing,) Tj T*
+(so that any reader can check the arithmetic and test the claims.) Tj T*
+() Tj T*
+(ABSTRACT) Tj T*
+() Tj T*
+(The bosonic carrier paper of this afternoon \(DOI 10.5281/zenodo.25462848\) left one debt) Tj T*
+(named in its own text and not paid: isotropy. A spin-carrying condensate in a single spin) Tj T*
+(state carries a macroscopic spin direction, and the shear debt paper \(DOI) Tj T*
+(10.5281/zenodo.25332147\) showed a halt needs the frozen shear ratio R below one. This paper) Tj T*
+(prices the direction. Three countings must be kept apart. Under microscopic mean-square) Tj T*
+(counting, the counting behind the pin, equal opposite spin populations keep the n^2 term) Tj T*
+(with no net direction. Under coherent counting, only the polarised fraction P carries the) Tj T*
+(term, K_eff = P^2 K, and the halt density rises by 1/P^2. Under expectation counting for a) Tj T*
+(fully mixed state, the mean spin tensor vanishes and the term is zero at this order. Which) Tj T*
+(counting Einstein-Cartan delivers for a vector condensate is still owed, and this paper does) Tj T*
+(not pretend to settle it; it prices each branch. The new result is about domains. If the) Tj T*
+(condensate breaks into randomly oriented domains of size L_d, the residual anisotropic) Tj T*
+(stress inside one Hubble volume is suppressed by N^-1/2 with N = \(R_H/L_d\)^3, and the) Tj T*
+(residual shear ratio is of order \(L_d/R_H\)^3. But contraction anti-averages: for dust the) Tj T*
+(Hubble radius shrinks as a^3/2 while a comoving domain shrinks only as a, so L_d/R_H grows) Tj T*
+(as rho^1/6 on the way in. A domain pattern that is safely sub-Hubble at nuclear density must) Tj T*
+(start below 1.9x10^-7 of the Hubble radius to still be sub-Hubble at the vector halt, and a) Tj T*
+(pattern set at nucleosynthesis densities must start below 5.9x10^-9. Microscopic mixing, at) Tj T*
+(the interparticle spacing of 8.8x10^-27 cm against a Hubble radius of 2.6x10^-14 cm, is safe) Tj T*
+(by thirteen orders of magnitude. Macroscopic domains are not. The carrier specification) Tj T*
+(therefore gains a fifth line: spin states mixed at microscopic scales, or a polarisation) Tj T*
+(history that never lets one direction own a Hubble volume. Every density remains conditional) Tj T*
+(on the repulsive spin branch, and the free unpolarised Dirac sign verdict stands.) Tj T*
+() Tj T*
+(1. THE DEBT) Tj T*
+() Tj T*
+(The chain is short. The Aldred Limit pins the halt density, if the Einstein-Cartan spin) Tj T*
+(mechanism is the one nature uses, to a band of 2.4 to 9.7x10^54 g cm^-3 \(DOI) Tj T*
+(10.5281/zenodo.25312829\), building on Cartan, Kopczynski, Trautman, Hehl, and Poplawski,) Tj T*
+(whose modern torsion bounce this work does not contest. The shear debt paper showed) Tj T*
+(anisotropy scales as a^-6, exactly the power of the spin-squared term, so the ratio R of) Tj T*
+(shear to spin term is frozen through contraction and a halt requires R below one at the) Tj T*
+(band. The radiation and thermalisation papers \(DOIs 10.5281/zenodo.25444714 and) Tj T*
+(10.5281/zenodo.25449526\) closed the hot and identical-fermion routes. The bosonic carrier) Tj T*
+(paper then showed a scalar condensate carries spin zero and halts nothing, while a neutron-) Tj T*
+(mass vector boson halts at 2.43x10^54 g cm^-3 and a spin-1 fermion pair on the pin exactly,) Tj T*
+(at four stated prices: dominance, self-coupling below 10^-37, condensate number, and pair) Tj T*
+(binding. Its fourth price ended with a sentence this paper exists to pay: a condensate in a) Tj T*
+(single spin state carries a macroscopic spin direction, whether that direction feeds R) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 3855 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(depends on bookkeeping not yet settled, and settling it is part of the derivation still) Tj T*
+(owed.) Tj T*
+() Tj T*
+(This paper pays what counting and scaling can pay. It separates the three countings, prices) Tj T*
+(polarisation and domains under each, and derives the contraction anti-averaging law that) Tj T*
+(makes domains a debt with a number rather than a worry with an adjective. It does not claim) Tj T*
+(the full Einstein-Cartan spin-tensor calculation for a vector condensate; that calculation) Tj T*
+(is named as a falsifier, where it belongs.) Tj T*
+() Tj T*
+(2. THREE COUNTINGS, KEPT APART) Tj T*
+() Tj T*
+(Write the repulsive spin term as rho_spin = K n^2 for a carrier of number density n,) Tj T*
+(calibrated as in the earlier papers. The question is what K counts when the carriers' spins) Tj T*
+(are not all pointing one way. There are three answers in use, and mixing them is how a halt) Tj T*
+(gets claimed twice.) Tj T*
+() Tj T*
+(First, microscopic mean-square counting. Each carrier contributes its spin squared,) Tj T*
+(S^2hbar^2, regardless of direction, and the term is built from the mean square. This is the) Tj T*
+(random-spin Weyssenhoff counting behind the pin: an unpolarised ensemble keeps the full n^2) Tj T*
+(term and presents no preferred direction, because directions cancel in the mean while) Tj T*
+(squares add. Under this counting equal populations of opposite spin states are ideal: full) Tj T*
+(term, no axis.) Tj T*
+() Tj T*
+(Second, coherent counting. The term is built from the macroscopic spin density, s = P S hbar) Tj T*
+(n\\,z-hat, where P is the polarisation fraction, the net aligned share. Then rho_spin is) Tj T*
+(quadratic in s, so K_eff = P^2 K and the halt density rho_h = rho_h,pure/P^2: at P = 0.5 the) Tj T*
+(halt moves up by a factor of four, at P = 0.1 by a hundred, at P = 0.01 by ten thousand. The) Tj T*
+(price of hiding the direction by depolarising, under this counting, is losing the halt by) Tj T*
+(the square of the hiding.) Tj T*
+() Tj T*
+(Third, expectation counting. In a quantum treatment the classical torsion source is the) Tj T*
+(expectation value of the spin tensor in the state of the matter. For a fully mixed,) Tj T*
+(unpolarised state that expectation vanishes, and with it the spin-squared term at this) Tj T*
+(order; the surviving term, if any, must come from correlations the mean-field counting) Tj T*
+(drops. This is the counting under which the programme's own December 1 sign verdict for the) Tj T*
+(free unpolarised Dirac gas was computed, and it returned attractive. It cannot be waved away) Tj T*
+(when it is inconvenient and invoked when it is not.) Tj T*
+() Tj T*
+(The three countings give three different carriers. Mean-square counting wants microscopic) Tj T*
+(mixing and rewards it with the full term. Coherent counting wants full polarisation and) Tj T*
+(charges it with a macroscopic axis. Expectation counting denies the unpolarised term) Tj T*
+(outright. A proposed carrier model must say which counting it is using and accept that) Tj T*
+(counting's price. What no model may do is take the term from the first counting and the) Tj T*
+(isotropy from the second.) Tj T*
+() Tj T*
+(For a vector carrier the bookkeeping has one more line. The three spin projections carry net) Tj T*
+(S_z/hbar = p_+ - p_- and mean square < S_z^2>/hbar^2 = p_+ + p_- for populations p_+, p_0,) Tj T*
+(p_-. Equal thirds give zero net direction and mean square 2/3; half plus and half minus give) Tj T*
+(zero net and mean square 1; all in the zero projection gives zero net and zero S_z mean) Tj T*
+(square. Whether the full spin tensor of a zero-projection vector population sources the term) Tj T*
+(through its other components is part of the owed tensor calculation, stated here as an open) Tj T*
+(line rather than filled with a guess.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3825 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+() Tj T*
+(3. THE AXIS A COHERENT CONDENSATE CARRIES) Tj T*
+() Tj T*
+(Suppose the coherent branch, fully polarised, because that is the branch where the halt) Tj T*
+(density is the one already printed: rho_h = 2.43x10^54 g cm^-3 for the neutron-mass vector,) Tj T*
+(Hubble rate H = 1.17x10^24 s^-1, Hubble radius R_H = c/|H| = 2.57x10^-14 cm. At the halt the) Tj T*
+(spin term equals the density itself, by construction. Its stress is not isotropic: a spin) Tj T*
+(density along one axis contributes an anisotropic part of the same order as its isotropic) Tj T*
+(part, with the trace-free piece built from z-hat_iz-hat_j - delta_ij/3 times a coefficient) Tj T*
+(of order rho_spinc^2. Numbers of order unity depend on the tensor calculation still owed;) Tj T*
+(the order of magnitude does not. An anisotropic stress of order the total density, coherent) Tj T*
+(across a Hubble volume, sources shear at order the Hubble rate within one contraction time.) Tj T*
+(In the language of the shear paper, a single-domain coherent condensate arrives at its own) Tj T*
+(halt carrying R of order unity, generated by the carrier itself. That is the worst possible) Tj T*
+(value: R below one is the halt condition, and the carrier spends it on its own direction.) Tj T*
+() Tj T*
+(This is not a small correction to be absorbed in the prefactor spread. The band already) Tj T*
+(spans a factor of eighteen from prefactors; an R of order unity does not move the halt) Tj T*
+(within the band, it removes the halt, because the frozen-ratio condition fails. A coherent) Tj T*
+(single-domain carrier therefore does not halt isotropically at the printed density. It) Tj T*
+(either halts anisotropically, in a geometry this programme has not derived, or it does not) Tj T*
+(halt. Both outcomes are stated plainly so that the printed density is never quoted without) Tj T*
+(its geometry condition.) Tj T*
+() Tj T*
+(4. DOMAINS, AND WHY CONTRACTION ANTI-AVERAGES) Tj T*
+() Tj T*
+(The natural rescue is domains: the condensate breaks into regions of size L_d, each) Tj T*
+(polarised its own way, so directions cancel over a Hubble volume while each domain keeps its) Tj T*
+(local term. The averaging arithmetic is standard. One Hubble volume holds N = \(R_H/L_d\)^3) Tj T*
+(domains; randomly oriented anisotropic stresses add as a random walk, so the residual) Tj T*
+(anisotropic amplitude is suppressed by N^-1/2 = \(L_d/R_H\)^3/2, and the residual shear ratio,) Tj T*
+(quadratic in amplitude, is of order) Tj T*
+() Tj T*
+(R_res ~ \(L_d/R_H\)^3 ,) Tj T*
+() Tj T*
+(up to the same order-unity tensor factors. Domains at a tenth of the Hubble radius leave) Tj T*
+(R_res of order 10^-3, safe. Domains at half the Hubble radius leave of order 0.125, a real) Tj T*
+(charge against the R budget. Domains at the Hubble radius leave order unity, which is the) Tj T*
+(single-domain failure of Section 3.) Tj T*
+() Tj T*
+(The debt is in the history. In an expanding universe domains are diluted into safety: the) Tj T*
+(Hubble radius grows faster than comoving structures, and averaging improves with time.) Tj T*
+(Contraction runs the film backwards. For dust, rho propto a^-3 and |H| propto a^-3/2, so the) Tj T*
+(Hubble radius R_H = c/|H| shrinks as a^3/2, faster than a comoving domain size L_d propto a.) Tj T*
+(The ratio therefore grows on the way in:) Tj T*
+() Tj T*
+(epsilon  L_d/R_H propto a^-1/2 propto rho^1/6 .) Tj T*
+() Tj T*
+(Contraction anti-averages. Every factor of 10^6 in density costs a factor of ten in domain) Tj T*
+(safety. The deposited script evaluates the growth to the vector halt. A domain pattern set) Tj T*
+(at nuclear density, 10^14 g cm^-3, grows in epsilon by 5.4x10^6 before the halt, so it must) Tj T*
+(begin below epsilon = 1.9x10^-7 of the then Hubble radius to arrive still sub-Hubble. A) Tj T*
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3888 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(pattern set at nucleosynthesis densities, of order 10^5 g cm^-3, grows by 1.7x10^8 and must) Tj T*
+(begin below 5.9x10^-9. A pattern inherited from a universe at today's mean matter density) Tj T*
+(grows by 9.8x10^13. Domain coarsening, if it operates, only makes L_d larger than comoving) Tj T*
+(and the numbers worse; the comoving assumption is the generous one, and it is labelled as) Tj T*
+(such.) Tj T*
+() Tj T*
+(Against this stands microscopic mixing, and it is safe by an enormous margin. If opposite) Tj T*
+(spin states are mixed at the interparticle spacing, 8.8x10^-27 cm at the vector halt against) Tj T*
+(R_H = 2.57x10^-14 cm, then epsilon = 3.4x10^-13, one Hubble volume holds 2.5x10^37 mixing) Tj T*
+(cells, and R_res is of order 4x10^-38. Nothing in the domain argument touches microscopic) Tj T*
+(mixing. The argument draws a line instead: mixing must be microscopic, maintained at) Tj T*
+(particle scales through the contraction, and any mechanism that lets spin order coarsen into) Tj T*
+(macroscopic domains on the way in is spending the shear budget at the rho^1/6 rate. Whether) Tj T*
+(a real condensate coarsens, and how fast, depends on the same self-coupling the bosonic) Tj T*
+(paper already priced below 10^-37: a sector that barely interacts with itself also barely) Tj T*
+(orders itself, which cuts both ways, against domain formation and against domain erasure.) Tj T*
+(That tension is stated, not resolved.) Tj T*
+() Tj T*
+(5. THE FIFTH LINE OF THE SPECIFICATION) Tj T*
+() Tj T*
+(The bosonic carrier paper ended with a specification of four prices. This paper adds the) Tj T*
+(fifth. Whatever carries the halt, if anything does, is spin-carrying, dominant, almost) Tj T*
+(perfectly non-interacting, present in numbers no bath provides, and now: mixed at) Tj T*
+(microscopic scales, or polarised only in domains that stay below a tenth of the Hubble) Tj T*
+(radius at the halt, which by the anti-averaging law means domains born below 10^-7 to 10^-9) Tj T*
+(of the Hubble radius at any density where a history could plausibly set them. Under coherent) Tj T*
+(counting it must additionally accept that depolarising to hide the axis raises the halt by) Tj T*
+(1/P^2. Under expectation counting it must produce the term from correlations, against the) Tj T*
+(sign verdict already on record for the free gas. Under mean-square counting, the counting) Tj T*
+(behind the pin, microscopic mixing is exactly what the term wants, and this paper's domain) Tj T*
+(law is the condition for keeping it.) Tj T*
+() Tj T*
+(6. WHAT IS ESTABLISHED, WHAT IS NOT) Tj T*
+() Tj T*
+(Established within the frame: the three countings are distinct and their prices differ by) Tj T*
+(squares, not details; a coherent single-domain carrier generates R of order unity at its own) Tj T*
+(halt; domain averaging suppresses the residual shear as \(L_d/R_H\)^3; contraction grows) Tj T*
+(L_d/R_H as rho^1/6, with the evaluated growth factors 5.4x10^6 from nuclear density and) Tj T*
+(1.7x10^8 from nucleosynthesis densities; microscopic mixing at the spacing is safe by) Tj T*
+(thirteen orders of magnitude in epsilon. These follow from the pin's calibration, the) Tj T*
+(frozen-ratio shear bookkeeping, and dust scaling, and the script is deposited so they can be) Tj T*
+(checked.) Tj T*
+() Tj T*
+(Not established: which counting Einstein-Cartan theory delivers for a vector or tensor) Tj T*
+(condensate, which needs the spin-tensor calculation this programme still owes; the order-) Tj T*
+(unity tensor coefficients in the anisotropic stress; whether any carrier sector exists,) Tj T*
+(coarsens, or mixes as required; and the sign, which remains the programme's central owed) Tj T*
+(mechanism, with the free unpolarised Dirac verdict attractive. This paper prices the) Tj T*
+(direction. It does not remove it.) Tj T*
+() Tj T*
+(7. FALSIFIERS) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3582 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(F1, the counting. A correct Einstein-Cartan calculation for a vector condensate settling) Tj T*
+(which of the three countings holds, with its tensor coefficients, replaces Sections 2 and 3) Tj T*
+(with that result and moves every price here by its factors.) Tj T*
+() Tj T*
+(F2, the axis. A derivation showing the coherent spin stress is isotropic at order) Tj T*
+(rho_spinc^2, through a cancellation this paper has not counted, removes the single-domain R) Tj T*
+(charge.) Tj T*
+() Tj T*
+(F3, the anti-averaging. A contraction history in which the carrier equation of state or) Tj T*
+(domain dynamics beat the rho^1/6 growth, keeping macroscopic domains sub-Hubble to the band) Tj T*
+(without microscopic mixing, falsifies Section 4 in the constructive direction.) Tj T*
+() Tj T*
+(F4, the zero projection. A tensor calculation showing a zero-projection vector population) Tj T*
+(sources the full term, or none of it, closes the open line in Section 2 either way.) Tj T*
+() Tj T*
+(F5, the sign. Every density here is conditional on the repulsive branch. A settled) Tj T*
+(attractive sign for all carrier sectors ends the halt frame entirely, and this price list) Tj T*
+(becomes a price list for a crossing that does not exist.) Tj T*
+() Tj T*
+(8. LIMITATIONS) Tj T*
+() Tj T*
+(Domain averaging assumes random orientations, comoving domain size, and no coarsening;) Tj T*
+(coarsening worsens the bounds, and a domain-wall energy budget is not priced. The) Tj T*
+(anisotropic stress coefficient is order-of-magnitude, used only against R of order unity and) Tj T*
+(suppression factors of 10^3 and above, where order-unity corrections do not reach. Dust) Tj T*
+(scaling is used for the anti-averaging exponent; a radiation or stiff phase changes the) Tj T*
+(exponent and is not evaluated here. Shear is carried as the frozen ratio R from the shear) Tj T*
+(paper, with the domain residual added to that budget at order-of-magnitude level. The) Tj T*
+(history that delivers the carrier is not modelled; the growth factors price any such) Tj T*
+(history, they do not supply one.) Tj T*
+() Tj T*
+(9. CONCLUSION) Tj T*
+() Tj T*
+(The bosonic carrier paper named isotropy as a bound and left it unpaid. Paid, it reads as) Tj T*
+(follows. The direction a spin-carrying condensate carries is not a detail: under coherent) Tj T*
+(counting a single domain spends the entire shear budget on its own axis at its own halt, and) Tj T*
+(depolarising to hide the axis raises the halt by 1/P^2. Domains rescue the average only) Tj T*
+(while they stay small against the Hubble radius, and contraction, unlike expansion, takes) Tj T*
+(that safety away at the rate rho^1/6, by factors of millions to hundreds of millions from) Tj T*
+(any density where domains could be set. Microscopic mixing is safe by thirteen orders of) Tj T*
+(magnitude and is what the pin's own counting wants. The carrier specification now has five) Tj T*
+(lines, each with a number, and the Aldred Limit stands as the pinned density where a halt) Tj T*
+(must happen if the mechanism exists, with the geometry condition printed beside the density) Tj T*
+(where it belongs.) Tj T*
+() Tj T*
+(REFERENCES) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Aldred Limit and Modern Bounce Theory, 17) Tj T*
+(December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25312829.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, Father of the Aldred Limit: The Coefficient Test,) Tj T*
+(the Equation-of-State Scope, and the Axis Falsifier, corrected version 2, 17 December 2026,) Tj T*
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 1238 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(publicly deposited preprint, DOI 10.5281/zenodo.25338592.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Shear Debt of the Aldred Halt: Why a Sign Flip) Tj T*
+(Is Not Enough, the Frozen Ratio, and the Critical Anisotropy at the Aldred Limit, 17) Tj T*
+(December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25332147.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Radiation Debt of the Aldred Halt: The Thermal) Tj T*
+(Coefficient, the Planck-Scale Crossing, and Why the Halt Must Engage Before Thermalisation,) Tj T*
+(20 December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25444714.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Thermalisation History of the Aldred Halt: The) Tj T*
+(Entropy Budget, the Interaction Rate, and Why Cold Is Not Enough, 20 December 2026, publicly) Tj T*
+(deposited preprint, DOI 10.5281/zenodo.25449526.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Bosonic Carrier of the Aldred Halt: Why a) Tj T*
+(Scalar Condensate Carries Nothing, the Vector Price, and the Pair That Lands on the Pin, 20) Tj T*
+(December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25462848.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000220 00000 n 
+0000000346 00000 n 
+0000004808 00000 n 
+0000004934 00000 n 
+0000008841 00000 n 
+0000008967 00000 n 
+0000012844 00000 n 
+0000012972 00000 n 
+0000016913 00000 n 
+0000017041 00000 n 
+0000020676 00000 n 
+0000020804 00000 n 
+trailer << /Size 16 /Root 1 0 R >>
+startxref
+22095
+%%EOF
