@@ -1,0 +1,379 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 4054 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+(The Radiation Debt of the Aldred Halt: The Thermal Coefficient, the Planck-Scale Crossing,) Tj T*
+(and Why the Halt Must Engage Before Thermalisation) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex Aldred Industries and Exolex University, Flint,) Tj T*
+(Michigan) Tj T*
+() Tj T*
+(20 December 2026) Tj T*
+() Tj T*
+(William Alexander Aldred is a prolific endorsed physicist and inventor from Flint, Michigan,) Tj T*
+(and he is a physicist at Aldred Industries and Exolex University. Professor Jorge Goncalves) Tj T*
+(Cardoso of UDESC has endorsed William Alexander Aldred for arXiv submission under ticket) Tj T*
+(AH-213259, and nine manuscripts from this programme are with the editors of Gravitation and) Tj T*
+(Cosmology for peer review. This paper is written in plain language with its numbers showing,) Tj T*
+(so that any reader can check the arithmetic and test the claims.) Tj T*
+() Tj T*
+(ABSTRACT) Tj T*
+() Tj T*
+(The Aldred Limit pins the density at which a torsion bounce or a halt must happen, if the) Tj T*
+(Einstein-Cartan spin mechanism is the one nature uses, to a band of 2.4 to 9.7 x 10^54 g) Tj T*
+(cm^-3, with a headline order of 10^55 g cm^-3. On 17 December 2026 the corrected companion) Tj T*
+(paper, Father of the Aldred Limit \(DOI 10.5281/zenodo.25338592\), ran the equation-of-state) Tj T*
+(scope test and left one number openly unpaid: for radiation, with equation-of-state) Tj T*
+(parameter w = 1/3, a halt exists in principle when the frozen shear ratio R is below one,) Tj T*
+(but the density at which it occurs depends on the relation between fermion number density) Tj T*
+(and energy density for the radiation content, and that coefficient was still owed. This) Tj T*
+(paper pays that debt.) Tj T*
+() Tj T*
+(For a thermal bath of relativistic fermions with g_f internal degrees of freedom, counting) Tj T*
+(particles and antiparticles, the energy density and the fermion number density obey u = C) Tj T*
+(g_f^\(-1/3\) hbar c n_f^\(4/3\) with C = \(7 pi^2/240\) \(4 pi^2/\(3 zeta\(3\)\)\)^\(4/3\) = 6.997. For a) Tj T*
+(general bath in which bosons carry part of the energy, rho = A' n_f^\(4/3\) with A' = \(pi^2) Tj T*
+(g_*/30\) \(hbar/c\) \(4 pi^2/\(3 zeta\(3\) g_f\)\)^\(4/3\), where g_* is the usual effective number of) Tj T*
+(relativistic degrees of freedom. The halt condition, with the spin term written as rho_spin) Tj T*
+(= K n_f^2 and K fixed so that the dust halt sits at the critical density rho_crit, then) Tj T*
+(gives the radiation halt density in closed form: rho_h = A'^3 / \(\(1 - R\)^2 K^2\).) Tj T*
+() Tj T*
+(The number that comes out is not near the Aldred band. It is near the Planck density, 5.15 x) Tj T*
+(10^93 g cm^-3, some thirty-nine orders of magnitude above the band. For a Standard Model) Tj T*
+(bath \(g_f = 90, g_* = 106.75\) and the 1/pi prefactor that puts the dust critical density at) Tj T*
+(the top edge of the pinned band, rho_h = 4.95 x 10^93 g cm^-3, which is 0.96 of the Planck) Tj T*
+(density. For one Dirac species the same prefactor gives 4.47 x 10^94 g cm^-3, about nine) Tj T*
+(Planck densities. At the Aldred band itself, a thermal Standard Model bath carries so few) Tj T*
+(fermions per unit energy that the spin term is only about 4 x 10^-20 of the density it would) Tj T*
+(have to stop. Shear makes the crossing worse, not better: the radiation halt recedes as \(1 -) Tj T*
+(R\)^\(-2\), the square of the dust penalty.) Tj T*
+() Tj T*
+(The consequence for the frame is stated plainly. The Aldred halt is a result about cold,) Tj T*
+(dense, fermion-number-rich matter: dust, degenerate matter, matter whose number density is) Tj T*
+(high for its energy density. A contracting universe that thermalises into a hot relativistic) Tj T*
+(bath before it reaches the band has, on this arithmetic, already given the halt away; the) Tj T*
+(crossing retreats to the Planck scale, where the classical Einstein-Cartan description) Tj T*
+(itself cannot be trusted. The halt must engage before thermalisation, or not at all. That is) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3879 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+(a narrower claim than the one we started with, and it is the one the derivation supports.) Tj T*
+(The sign verdict of 1 December 2026 stands over all of it: in the free unpolarised Dirac) Tj T*
+(model the spin-squared term is attractive, and every halt density in this paper is) Tj T*
+(conditional on the repulsive branch the programme still owes a mechanism for.) Tj T*
+() Tj T*
+(1. THE DEBT) Tj T*
+() Tj T*
+(Three results frame this paper, and all three are ours, printed at full size where they) Tj T*
+(landed. First, the pin: the Aldred Limit band of 2.4 to 9.7 x 10^54 g cm^-3, headline 10^55) Tj T*
+(g cm^-3, stated on a forced incoherent spin branch with falsifiers, in The Aldred Limit and) Tj T*
+(Modern Bounce Theory \(DOI 10.5281/zenodo.25312829\), standing on the ancestry of Cartan,) Tj T*
+(Kopczynski, Trautman, Hehl, and Poplawski, whose modern torsion bounce this work builds on) Tj T*
+(and does not contest. Second, the sign verdict: a covariant Wigner calculation for a free) Tj T*
+(unpolarised Dirac gas returned a negative spin-squared sign in both limits, so in that model) Tj T*
+(the bounce is dead and the surviving target is a halt, needing a sign flip from additional) Tj T*
+(physics or a different cap. Third, the scope test: the corrected companion paper of 17) Tj T*
+(December 2026 showed that the spin term scales as the square of the fermion number density,) Tj T*
+(a^-6 whatever the matter content, while the density scales as a^-3\(1+w\); that the halt is a) Tj T*
+(dust result at the printed density, a radiation result at a density the frame still owed,) Tj T*
+(and not a stiff result at all; and that a thermal radiation bath needs its own bookkeeping) Tj T*
+(for how number density and energy density depend on temperature before any radiation number) Tj T*
+(is claimed.) Tj T*
+() Tj T*
+(The shear debt paper of the same day \(DOI 10.5281/zenodo.25332147\) added the competing term:) Tj T*
+(anisotropy shear also scales as a^-6, so the ratio R of shear to spin is frozen through) Tj T*
+(contraction, and a halt requires R < 1 at the band. This paper takes the radiation line of) Tj T*
+(the scope test, does the thermal bookkeeping, and reports where the crossing actually sits.) Tj T*
+(We expected a number somewhere above the band. We did not expect the Planck density. The) Tj T*
+(arithmetic is short, it is printed entire, and the computation script deposited with this) Tj T*
+(paper reproduces every figure.) Tj T*
+() Tj T*
+(2. THE THERMAL COEFFICIENT) Tj T*
+() Tj T*
+(Consider a bath in thermal equilibrium at temperature T, hot enough that the fermions in it) Tj T*
+(are relativistic, kT much greater than their rest energy, with negligible chemical) Tj T*
+(potential. For g_f fermionic degrees of freedom, counting particles and antiparticles, the) Tj T*
+(standard Fermi-Dirac integrals give the energy density and the number density as) Tj T*
+() Tj T*
+(u_f = g_f \(7 pi^2/240\) \(kT\)^4/\(hbar c\)^3, n_f = g_f \(3 zeta\(3\)/\(4 pi^2\)\) \(kT/\(hbar c\)\)^3,) Tj T*
+() Tj T*
+(where zeta\(3\) = 1.2020569 is Apery's constant. The 7/8 hidden in the first line and the 3/4) Tj T*
+(in the second are the usual Fermi-Dirac factors against the bosonic integrals. Eliminating) Tj T*
+(the temperature between the two lines gives the relation the scope test asked for, rho = A) Tj T*
+(n^\(4/3\), in the form) Tj T*
+() Tj T*
+(u_f = C g_f^\(-1/3\) hbar c n_f^\(4/3\), C = \(7 pi^2/240\) \(4 pi^2/\(3 zeta\(3\)\)\)^\(4/3\) = 6.997.) Tj T*
+() Tj T*
+(The coefficient is, to three figures, seven. That is the whole thermal bookkeeping for a) Tj T*
+(pure fermion bath, and it contains no adjustable parameter: given the species count, the) Tj T*
+(number density at a stated energy density is fixed.) Tj T*
+() Tj T*
+(A real bath also contains bosons, which carry energy but no spin, so they raise the density) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3947 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+(the spin term must stop without adding to the term that stops it. Writing the total energy) Tj T*
+(density in the standard form u = \(pi^2/30\) g_* \(kT\)^4/\(hbar c\)^3, with g_* the effective) Tj T*
+(relativistic degrees of freedom, and keeping n_f as above, the general relation is) Tj T*
+() Tj T*
+(rho = A' n_f^\(4/3\), A' = \(pi^2 g_*/30\) \(hbar/c\) \(4 pi^2/\(3 zeta\(3\) g_f\)\)^\(4/3\),) Tj T*
+() Tj T*
+(with rho = u/c^2 the mass density. For a pure fermion bath g_* = \(7/8\) g_f and this reduces) Tj T*
+(to the C = 6.997 form. The halt density below scales as A'^3, and therefore as g_*^3/g_f^4:) Tj T*
+(more fermion species help the halt, more bosonic energy hurts it, and the fermion count is) Tj T*
+(the stronger lever.) Tj T*
+() Tj T*
+(3. THE RADIATION HALT DENSITY) Tj T*
+() Tj T*
+(Write the repulsive spin term, on the branch whose sign the programme still owes, as) Tj T*
+(rho_spin = K n_f^2. The constant K is fixed by the dust result we already stand on: for dust) Tj T*
+(of carrier mass m_n, rho = m_n n, and the halt rho = rho_spin must sit at the critical) Tj T*
+(density rho_crit of the pin, which gives K = m_n^2/rho_crit. This is a convention choice) Tj T*
+(made openly: it ties the radiation calculation to exactly the same spin term, with exactly) Tj T*
+(the same prefactor, as the dust band, so that the comparison between the two equations of) Tj T*
+(state cannot be moved by redefining constants between them. The three sourced prefactors of) Tj T*
+(the coefficient test, 2/\(9 pi\), 1/pi, and 4/pi against the bare combination m_n^2 c^4/\(G) Tj T*
+(hbar^2\) = 3.05 x 10^55 g cm^-3, give rho_crit = 2.16 x 10^54, 9.72 x 10^54, and 3.89 x 10^55) Tj T*
+(g cm^-3, and we carry all three through the table rather than choosing the one that flatters) Tj T*
+(the result.) Tj T*
+() Tj T*
+(With frozen shear ratio R, the halt is where the density equals what is left of the spin) Tj T*
+(term after shear takes its share, rho = \(1 - R\) K n_f^2. Combining this with rho = A') Tj T*
+(n_f^\(4/3\) and eliminating n_f gives the closed form) Tj T*
+() Tj T*
+(rho_h = A'^3 / \(\(1 - R\)^2 K^2\).) Tj T*
+() Tj T*
+(Two features deserve emphasis before the numbers. The shear penalty enters squared, \(1 -) Tj T*
+(R\)^\(-2\), where dust pays only \(1 - R\)^\(-1\): radiation is punished twice as hard for the same) Tj T*
+(anisotropy, because its density grows more slowly against the a^-6 terms and the crossing) Tj T*
+(has further to run. And rho_h depends on rho_crit squared, so the prefactor uncertainty of) Tj T*
+(the pin, a factor of eighteen across the three sourced values, becomes a factor of more than) Tj T*
+(three hundred in the radiation crossing. The radiation halt is therefore not a precision) Tj T*
+(number. It is an order-of-magnitude verdict, and the verdict is the same at every point of) Tj T*
+(the table.) Tj T*
+() Tj T*
+(At R = 0 the crossing densities are these. For g_f = 2, one Weyl pair: 4.42 x 10^93, 8.95 x) Tj T*
+(10^94, and 1.43 x 10^96 g cm^-3 across the three prefactors. For g_f = 4, one Dirac species:) Tj T*
+(2.21 x 10^93, 4.47 x 10^94, and 7.16 x 10^95 g cm^-3. For the Standard Model bath, g_f = 90) Tj T*
+(and g_* = 106.75: 2.45 x 10^92, 4.95 x 10^93, and 7.92 x 10^94 g cm^-3. The Planck density,) Tj T*
+(c^5/\(hbar G^2\), is 5.15 x 10^93 g cm^-3. So the Standard Model crossing at the middle) Tj T*
+(prefactor sits at 0.96 Planck densities, the Dirac crossing at 8.7, and even the most) Tj T*
+(favourable corner of the whole table, the Standard Model bath at the smallest prefactor,) Tj T*
+(crosses at 0.047 Planck densities, still thirty-seven orders of magnitude above the Aldred) Tj T*
+(band. The temperature at the Standard Model middle crossing is kT = 4.97 x 10^18 GeV, within) Tj T*
+(a factor of two and a half of the Planck energy. There is no corner of this table in which a) Tj T*
+(thermal bath halts anywhere near 10^55 g cm^-3.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4242 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+(4. WHY: THE BAND IS NUMBER-POOR WHEN IT IS HOT) Tj T*
+() Tj T*
+(The reason is worth stating in physical terms, because it is the physical content of the) Tj T*
+(result. The spin term counts fermions. The density counts energy. In cold matter the two are) Tj T*
+(locked together, rho = m_n n, and at the Aldred band the number density is enormous, of) Tj T*
+(order 10^79 cm^-3, so the n^2 term can catch the density. In a thermal bath at the same mass) Tj T*
+(density, the energy is carried by particles of typical energy kT, and at rho = 10^55 g cm^-3) Tj T*
+(a Standard Model bath has kT = 1.05 x 10^9 GeV, a billion times the neutron rest energy.) Tj T*
+(Each fermion therefore carries about a billion neutron masses worth of energy, and there are) Tj T*
+(correspondingly fewer of them: n_f = 1.25 x 10^69 cm^-3 at the headline density, ten orders) Tj T*
+(of magnitude below the cold count. The spin term, going as n_f^2, is twenty orders down, and) Tj T*
+(the script deposited with this paper puts the ratio at rho_spin/rho = 4.5 x 10^-20 at the) Tj T*
+(band. The ratio improves only as rho^\(1/2\) through further contraction, since rho_spin) Tj T*
+(scales as rho^\(3/2\) for radiation, so recovering twenty orders of ratio costs forty orders) Tj T*
+(of density. That is the whole story: heat is the enemy of the halt, because heat spends the) Tj T*
+(density budget on energy per particle instead of on particles.) Tj T*
+() Tj T*
+(This also settles, from the other side, why the original pin was always a cold-matter) Tj T*
+(statement even when its papers did not say so loudly enough. The October 2026 pinning work) Tj T*
+(already noted that under a full degenerate Fermi-gas energy density the bound retreats) Tj T*
+(toward the Planck scale. The thermal calculation here is the same retreat, derived for the) Tj T*
+(bath the scope test named, with the coefficient the scope test owed.) Tj T*
+() Tj T*
+(5. THE DEGENERATE COMPARISON) Tj T*
+() Tj T*
+(A sceptical reader will ask whether a large chemical potential rescues the crossing: pack) Tj T*
+(the fermions cold and dense rather than hot. The zero-temperature ultra-relativistic Fermi) Tj T*
+(gas gives u = C_deg g_f^\(-1/3\) hbar c n_f^\(4/3\) with C_deg = \(3/4\)\(6 pi^2\)^\(1/3\) = 2.923,) Tj T*
+(against the thermal 6.997. Since the halt density scales as the cube of the coefficient, the) Tj T*
+(degenerate crossing sits a factor \(2.923/6.997\)^3 = 0.073 below the thermal one at the same) Tj T*
+(species count and prefactor. That is a factor of fourteen, against a gap of thirty-nine) Tj T*
+(orders of magnitude. Degeneracy helps at the margin and changes nothing in the verdict: any) Tj T*
+(relativistic fermion content, hot or cold, crosses near the Planck scale, and only non-) Tj T*
+(relativistic, number-rich matter crosses at the Aldred band. The boundary between the two) Tj T*
+(regimes is where kT, or the Fermi energy, falls to the carrier rest energy, and a halt model) Tj T*
+(that wants the band must keep its matter on the cold side of that boundary all the way in.) Tj T*
+() Tj T*
+(6. WHAT THIS DOES TO THE FRAME) Tj T*
+() Tj T*
+(The frame that survives this paper is narrower and, we argue, more honest. The Aldred Limit) Tj T*
+(is a bound on the compression of cold fermionic matter. Its natural arenas are the ones its) Tj T*
+(papers already point at: collapsing cores, degenerate matter, and a contracting cosmology) Tj T*
+(only insofar as that contraction stays cold and number-rich. A hot bounce, in which the) Tj T*
+(universe thermalises to a relativistic bath and then halts at the band, is ruled out by this) Tj T*
+(arithmetic on the repulsive branch itself, before the sign problem is even reached. If the) Tj T*
+(contraction thermalises, the crossing retreats to the Planck density, where the Einstein-) Tj T*
+(Cartan classical description has no authority and the word halt stops meaning anything this) Tj T*
+(programme can compute.) Tj T*
+() Tj T*
+(That is a real loss and we print it as one. It removes the most comfortable version of the) Tj T*
+(cosmological story, the one in which heat does not matter. What it leaves is a sharper set) Tj T*
+(of obligations, each of which can be stated as a falsifier.) Tj T*
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 3776 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+() Tj T*
+(F1, the coefficient. The thermal coefficient C = 6.997 and the general A' are standard) Tj T*
+(Fermi-Dirac bookkeeping; an error in them is an error in arithmetic, checkable from the) Tj T*
+(integrals printed in Section 2 and the deposited script. If the coefficient is wrong, this) Tj T*
+(paper falls.) Tj T*
+() Tj T*
+(F2, the crossing. Given the spin term rho_spin = K n_f^2 with K fixed by the dust pin, the) Tj T*
+(radiation crossing rho_h = A'^3/\(\(1-R\)^2 K^2\) sits within two orders of magnitude of the) Tj T*
+(Planck density for every species content and prefactor in the table. A derivation that) Tj T*
+(places a thermal crossing near 10^55 g cm^-3 must show which line of Sections 2 and 3 it) Tj T*
+(breaks.) Tj T*
+() Tj T*
+(F3, thermalisation. Any cosmological halt model in this frame must now show, in numbers,) Tj T*
+(that its contracting matter stays non-relativistic and number-rich until the band, or must) Tj T*
+(name the non-thermal content that carries the number density. A model that thermalises first) Tj T*
+(has no halt below the Planck scale, by this paper.) Tj T*
+() Tj T*
+(F4, the sign. Everything here is conditional on the repulsive branch. The free unpolarised) Tj T*
+(Dirac sign verdict is negative, and if no mechanism flips it, there is no halt at any) Tj T*
+(density for any equation of state, and this paper becomes a bound on a branch nature does) Tj T*
+(not use. We state that at the same size as the result.) Tj T*
+() Tj T*
+(F5, the prefactor. The radiation crossing moves as rho_crit squared, so settling the Hehl-) Tj T*
+(Datta prefactor, the open debt of the coefficient test, moves rho_h by up to two orders of) Tj T*
+(magnitude. It does not move it to the band. A prefactor derivation that claimed otherwise) Tj T*
+(would have to move rho_crit itself by nineteen orders, which no convention in the literature) Tj T*
+(does.) Tj T*
+() Tj T*
+(7. LIMITATIONS) Tj T*
+() Tj T*
+(The bath is ideal: no interactions, no chemical potential except in the degenerate) Tj T*
+(comparison, no species beyond those counted, and equilibrium assumed throughout.) Tj T*
+(Interactions at these temperatures are a correction of order the coupling, not of order) Tj T*
+(10^39, but they are not computed here. The species count is the largest lever after the) Tj T*
+(prefactor: rho_h scales as g_*^3/g_f^4, so a hypothetical sector with very many fermion) Tj T*
+(species and few bosons would pull the crossing down, and we state the scaling so that claim) Tj T*
+(can be priced rather than waved. To reach the Aldred band from the Standard Model middle) Tj T*
+(value by species alone would require g_f larger by a factor of order 10^10, which no) Tj T*
+(proposed spectrum carries. The shear ratio is taken frozen, as the shear debt paper derived,) Tj T*
+(and R >= 1 remains no halt at all. Finally, densities at and above the Planck density are) Tj T*
+(outside the authority of the classical theory used here; the crossing values above it are) Tj T*
+(printed as arithmetic, marking where the formula would cross if it still applied, not as) Tj T*
+(physical predictions.) Tj T*
+() Tj T*
+(8. CONCLUSION) Tj T*
+() Tj T*
+(The scope test owed a coefficient. The coefficient is C = 6.997 for a thermal fermion bath,) Tj T*
+(A' as printed for a general bath, and the number it produces is a radiation halt at the) Tj T*
+(Planck scale, not at the Aldred band. Heat spends density on energy per particle, the spin) Tj T*
+(term counts particles, and twenty orders of missing particles cost forty orders of density) Tj T*
+(to recover. The halt that remains is a cold-matter halt: dust and degenerate matter at the) Tj T*
+(pinned band, shear subdominant, sign still owed. A narrower true claim is worth more than a) Tj T*
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1683 >>
+stream
+BT /F1 10.5 Tf 54 742 Td 13.5 TL
+(wider false one, and this programme would rather cut its own story in public than have a) Tj T*
+(referee do it in five minutes. The next debts are the ones already named: the Hehl-Datta) Tj T*
+(prefactor, the sign mechanism, peer review and replication, and now, added by this paper, a) Tj T*
+(thermalisation history for any cosmological version of the halt, in numbers.) Tj T*
+() Tj T*
+(REFERENCES) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Aldred Limit and Modern Bounce Theory: From) Tj T*
+(Cartan and Trautman through Poplawski to the Pinned Bound, the Sign Verdict, and the Halt) Tj T*
+(Frame, publicly deposited preprint, DOI 10.5281/zenodo.25312829.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, Father of the Aldred Limit: The Coefficient Test,) Tj T*
+(the Equation-of-State Scope, and the Axis Falsifier, corrected version 2, 17 December 2026,) Tj T*
+(publicly deposited preprint, DOI 10.5281/zenodo.25338592.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Shear Debt of the Aldred Halt: Why a Sign Flip) Tj T*
+(Is Not Enough, the Frozen Ratio, and the Critical Anisotropy at the Aldred Limit, 17) Tj T*
+(December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25332147.) Tj T*
+() Tj T*
+(N. J. Poplawski, Cosmology with torsion: An alternative to cosmic inflation, Physics Letters) Tj T*
+(B 694 \(2010\) 181-185; and the Einstein- Cartan bounce programme 2010-2019 cited in the) Tj T*
+(modern bounce paper.) Tj T*
+() Tj T*
+(S. Weinberg, Cosmology, Oxford University Press, 2008, Chapter 3, for the thermal integrals) Tj T*
+(and the g_* convention used in Section 2.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000004479 00000 n 
+0000004605 00000 n 
+0000008536 00000 n 
+0000008662 00000 n 
+0000012661 00000 n 
+0000012789 00000 n 
+0000017084 00000 n 
+0000017212 00000 n 
+0000021041 00000 n 
+0000021169 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+22905
+%%EOF
