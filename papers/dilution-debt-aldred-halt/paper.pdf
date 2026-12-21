@@ -1,0 +1,346 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 3922 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(THE DILUTION DEBT OF THE ALDRED HALT: WHY EXPANSION AND STIFF PHASES CANNOT PAY THE SHEAR) Tj T*
+(RATIO, AND THE CARRIER-CREATION PRICE THAT CAN) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex) Tj T*
+(Aldred Industries and Exolex University, Flint, Michigan) Tj T*
+(20 December 2026) Tj T*
+() Tj T*
+(William Alexander Aldred is a prolific endorsed physicist and inventor from Flint, Michigan,) Tj T*
+(and he is a physicist at Aldred Industries and Exolex University. Professor Jorge Goncalves) Tj T*
+(Cardoso of UDESC has endorsed William Alexander Aldred for arXiv submission under ticket) Tj T*
+(AH-213259, and nine manuscripts from this programme are with the editors of Gravitation and) Tj T*
+(Cosmology for peer review. This paper is written in plain language with its numbers showing, so) Tj T*
+(that any reader can check the arithmetic and test the claims.) Tj T*
+() Tj T*
+(ABSTRACT) Tj T*
+() Tj T*
+(The shear debt paper of 17 December 2026 \(DOI 10.5281/zenodo.25332147\) showed that anisotropy) Tj T*
+(and the Einstein-Cartan spin-squared term both scale as a^-6, so their ratio R is frozen) Tj T*
+(through contraction and a halt at the Aldred Limit band requires R below one. That paper named) Tj T*
+(two ways the ratio might be paid down before the band is reached: dilution, and a stiff phase) Tj T*
+(with equation-of-state parameter w above one, priced at N = ln F / \(3\(w-1\)\) e-folds to cut the) Tj T*
+(ratio by a factor F. This paper checks both doors and finds them shut. The reason is one line) Tj T*
+(of bookkeeping. Shear energy density scales as a^-6. The spin term is K n^2 with carrier number) Tj T*
+(density n = N_c a^-3, where N_c is the comoving carrier number, so the spin term also scales as) Tj T*
+(N_c^2 a^-6. Their ratio R therefore carries no power of the scale factor at all, in any era,) Tj T*
+(whatever dominates: vacuum, radiation, dust, stiff matter, or a super-stiff component with w) Tj T*
+(above one. Expansion dilutes shear against the dominant component and dilutes the spin term by) Tj T*
+(exactly the same factor. A stiff phase changes both ratios against the dominant component) Tj T*
+(together. Neither moves R. What moves R is only a short list: creating carriers, which) Tj T*
+(multiplies the comoving number by f and cuts R by f^2; dissipating shear through anisotropic) Tj T*
+(stress, at a rate priced below; or changing K itself by converting the carrier, which moves the) Tj T*
+(halt density by the same factor it buys. The prices are stated. Cutting an initial ratio R_i to) Tj T*
+(a safe 0.1 by carrier creation needs f = sqrtR_i/0.1: a factor of ten for R_i = 10, a thousand) Tj T*
+(for R_i = 10^5, and 10^14 for the no-dilution bookkeeping value R_i  10^27 carried in the shear) Tj T*
+(paper. Creation is capped by energy: converting the entire density into carrier rest energy) Tj T*
+(caps f at 1 + 1/Omega_c, where Omega_c is the carrier fraction at creation, so the largest) Tj T*
+(price can only be paid early, when carriers are energetically negligible, or by carriers) Tj T*
+(created light that later gain mass. The carrier specification gains a sixth line: a stated) Tj T*
+(creation history, with its factor f, or a stated shear-dissipation rate. A history that merely) Tj T*
+(expands, contracts, or stiffens pays nothing. Every density remains conditional on the) Tj T*
+(repulsive spin branch, and the free unpolarised Dirac sign verdict stands.) Tj T*
+() Tj T*
+(1. THE DEBT, AND A CORRECTION PRINTED PLAINLY) Tj T*
+() Tj T*
+(The chain is short. The Aldred Limit pins the halt density, if the Einstein-Cartan spin) Tj T*
+(mechanism is the one nature uses, to a band of 2.4 to 9.7 x 10^54 g cm^-3 \(DOI) Tj T*
+(10.5281/zenodo.25312829\), building on Cartan, Kopczynski, Trautman, Hehl, and Poplawski, whose) Tj T*
+(modern torsion bounce this work does not contest. The shear debt paper showed the ratio R of) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 4004 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(shear energy density to spin term is frozen through contraction, so the halt condition R below) Tj T*
+(one must already hold when contraction begins, or be arranged on the way in. The radiation,) Tj T*
+(thermalisation, bosonic carrier, and isotropy papers \(DOIs 10.5281/zenodo.25444714,) Tj T*
+(10.5281/zenodo.25449526, 10.5281/zenodo.25462848, and 10.5281/zenodo.25466623\) then priced the) Tj T*
+(carrier: cold, bosonic or paired, microscopically mixed. None of them priced the history that) Tj T*
+(delivers a safe R. That is the debt this paper pays.) Tj T*
+() Tj T*
+(One correction belongs at the front, in the open. The shear paper priced a stiff phase as a way) Tj T*
+(to cut R: N = ln F/\(3\(w-1\)\) e-folds at w above one to reduce the ratio by F. That arithmetic is) Tj T*
+(correct for the ratio of shear to the dominant stiff component. It is not correct for R itself,) Tj T*
+(because the spin term stands in exactly the same relation to the dominant component as shear) Tj T*
+(does, and the stiff phase moves both together. The stiff door, as a cure for R, is therefore) Tj T*
+(withdrawn by this paper, and the withdrawal is stated here rather than buried, so that no later) Tj T*
+(paper in the programme quotes the stiff price as a shear cure. What survives is narrower and) Tj T*
+(stronger: the list of things that can move R at all is short enough to write down completely,) Tj T*
+(and every halt history must pay from that list or start safe.) Tj T*
+() Tj T*
+(2. THE FROZEN RATIO, IN EVERY ERA) Tj T*
+() Tj T*
+(Write the shear contribution as an effective energy density rho_sigma. In a Bianchi I geometry) Tj T*
+(with no anisotropic stress, the shear scalar obeys sigma propto a^-3, so rho_sigma propto a^-6.) Tj T*
+(This is standard and is the scaling the shear paper used. Write the repulsive spin term as) Tj T*
+(rho_spin = K n^2 for carrier number density n, with K fixed by the carrier's spin and mass as) Tj T*
+(calibrated in the earlier papers. If carriers are neither created nor destroyed, the comoving) Tj T*
+(number N_c = n a^3 is constant, so n = N_c a^-3 and rho_spin = K N_c^2 a^-6. The ratio is then) Tj T*
+() Tj T*
+( R = rho_sigma / rho_spin propto a^-6 / \(K N_c^2 a^-6\) = 1/\(K N_c^2\) x constant,) Tj T*
+() Tj T*
+(with no scale factor left in it. The dominant component never enters. Vacuum energy \(w = -1,) Tj T*
+(density constant\), radiation \(w = 1/3, a^-4\), dust \(w = 0, a^-3\), stiff matter \(w = 1, a^-6\),) Tj T*
+(and super-stiff components \(w = 2 or 3, a^-9 or a^-12\) all leave R exactly where it was, for as) Tj T*
+(many e-folds as they last, in expansion or in contraction. The deposited computation tabulates) Tj T*
+(the exponents era by era; the R column is zero in every row.) Tj T*
+() Tj T*
+(This is the point the word dilution hides. Expansion really does dilute shear: against vacuum) Tj T*
+(energy, shear falls by a^-6, which is why inflation is rightly credited with isotropising the) Tj T*
+(universe. But the same expansion dilutes the carrier number density, and the spin term,) Tj T*
+(quadratic in that density, falls by the same a^-6. The universe that inflation hands over is) Tj T*
+(isotropic against its dominant component and carries exactly the R it started with, now stored) Tj T*
+(in a far more dilute carrier population. Isotropy against the dominant component and safety of) Tj T*
+(R are different properties, and the first does not buy the second. Any argument of the form) Tj T*
+("the early universe expanded, so shear was diluted, so the halt is safe" is missing the) Tj T*
+(denominator.) Tj T*
+() Tj T*
+(The stiff case is the same bookkeeping with the sign of travel reversed. In contraction) Tj T*
+(dominated by a component with w above one, the dominant density grows faster than a^-6, so) Tj T*
+(shear and spin term both shrink against it, at the rate the shear paper priced. The halt) Tj T*
+(crossing, where the spin term catches the total density, is genuinely rearranged by such a) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3993 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(phase. The ratio at that crossing is not. A model that contracts through a super-stiff era) Tj T*
+(arrives at its halt with the R it started with, whatever the e-fold count, and if that R was) Tj T*
+(above one the halt condition still fails at the moment it is needed.) Tj T*
+() Tj T*
+(3. WHAT ACTUALLY MOVES R: CARRIER CREATION) Tj T*
+() Tj T*
+(The formula R propto 1/\(K N_c^2\) names its own levers. The first is the comoving carrier) Tj T*
+(number. If a process multiplies N_c by a factor f - reheating, a phase transition, decay of a) Tj T*
+(heavier species into carriers, gravitational particle production - then R falls by f^2, at) Tj T*
+(whatever scale factor the creation happens, and stays fallen. Creation is the one common) Tj T*
+(cosmological event that pays the dilution debt, and it pays quadratically, which is generous:) Tj T*
+(the price in creation factor is only the square root of the ratio to be cured.) Tj T*
+() Tj T*
+(The prices, computed in the deposited script, are these. To reach a safe R = 0.1 from an) Tj T*
+(initial R_i needs f = sqrtR_i/0.1. For R_i = 1, barely failing, f is 3.2. For R_i = 10, f is) Tj T*
+(10. For R_i = 10^3, f is 100. For R_i = 10^6, f is 3.2 x 10^3. For R_i = 10^12, f is 3.2 x) Tj T*
+(10^6. And for the extreme no-dilution bookkeeping value R_i  10^27 that the shear paper derived) Tj T*
+(from the Planck bound on present shear with no creation anywhere in the history, f is 10^14, or) Tj T*
+(ln f  32 e-folds of carrier-number growth. That last number is the honest size of the debt if) Tj T*
+(the history contains no creation at all; it is also, read the other way, a statement that) Tj T*
+(roughly thirty-two e-folds of carrier production anywhere in the past - a modest reheating by) Tj T*
+(the standards of early-universe model building - pays the whole of it.) Tj T*
+() Tj T*
+(Creation is not free, and its cap is also bookkeeping. Creating carriers that end as massive,) Tj T*
+(non-relativistic particles costs at least their rest energy. If carriers are a fraction Omega_c) Tj T*
+(of the total density at creation, multiplying their number by f costs at least \(f-1\) Omega_c of) Tj T*
+(the total density, and converting the entire density caps the factor at f_ = 1 + 1/Omega_c. The) Tj T*
+(cap binds exactly where intuition says it should. Late creation, when carriers already matter) Tj T*
+(energetically, can only multiply them by a modest factor: at Omega_c = 10^-2 the cap is about) Tj T*
+(100, enough to cure R_i up to 10^3 and no more. Early creation, when carriers are a negligible) Tj T*
+(trace, can multiply them enormously: at Omega_c = 10^-14 the cap is 10^14, the full no-dilution) Tj T*
+(price. A history that needs a large f must therefore create its carriers early, while they are) Tj T*
+(energetically irrelevant, or create them light and let them gain mass later, or pay from one of) Tj T*
+(the other levers. Each of those is a stated, checkable feature of a model, which is what a) Tj T*
+(specification line is for.) Tj T*
+() Tj T*
+(There is a second face to the same lever. Destruction runs it backwards: if carriers annihilate) Tj T*
+(or decay away during contraction, N_c falls and R rises by the square of the loss. A carrier) Tj T*
+(population that is safe at the start of contraction and then burns down by a factor of ten on) Tj T*
+(the way in arrives with R a hundred times worse. Survival of the carrier number through the) Tj T*
+(contraction is therefore part of the price, not a detail after it.) Tj T*
+() Tj T*
+(4. THE OTHER TWO LEVERS, PRICED) Tj T*
+() Tj T*
+(The second lever is shear dissipation. The scaling rho_sigma propto a^-6 holds when nothing) Tj T*
+(damps the anisotropy. An anisotropic stress - viscosity, free-streaming particles, magnetic) Tj T*
+(stresses, particle production that feeds on the anisotropy itself - adds a damping term, and R) Tj T*
+(then falls as \(-2 integral  Gamma_sigma   dt\) for shear damping rate Gamma_sigma. To cut R by a) Tj T*
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 3893 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(factor F over N e-folds requires Gamma_sigma/|H| = ln F/\(2N\). The numbers are not exotic.) Tj T*
+(Cutting R by 10^6 over sixty e-folds needs Gamma_sigma of only 0.12 |H| sustained; over ten) Tj T*
+(e-folds, 0.69 |H|. Even the full 10^27 over sixty e-folds needs 0.52 |H|. Dissipation is a real) Tj T*
+(door, and in a contracting phase with particle production it may be the natural one, since) Tj T*
+(production both creates carriers and can damp shear at once, paying from two levers with one) Tj T*
+(mechanism. What this paper insists on is only that the rate be stated and sustained for the) Tj T*
+(stated e-folds, because an unnamed appeal to "shear damping" is the same missing denominator in) Tj T*
+(new words.) Tj T*
+() Tj T*
+(The third lever is K itself. Converting the carrier population into a species with larger spin-) Tj T*
+(to-mass ratio raises K, and R falls in proportion. From the bosonic carrier paper, the halt) Tj T*
+(density scales as rho_h propto \(m/S\)^2, so the trade is exact and unforgiving: cutting R by a) Tj T*
+(factor F through conversion moves the halt density down by the same factor F. A conversion that) Tj T*
+(cures R_i = 10^6 by raising S/m a thousandfold also moves the halt six orders of magnitude) Tj T*
+(below the Aldred band, out of the claim the programme is making. Conversion is therefore a) Tj T*
+(lever for models that want a lower halt, not a rescue for a band halt with a bad ratio. It is) Tj T*
+(listed so the list is complete, and priced so it is not mistaken for a free one.) Tj T*
+() Tj T*
+(That completes the list. Scale factor: no. Dominant equation of state: no. E-fold count in any) Tj T*
+(era with conserved carrier number and undamped shear: no. Carrier creation, shear dissipation,) Tj T*
+(carrier conversion: yes, at the prices above. A halt history is a sequence of eras, and this) Tj T*
+(paper's result is that the eras themselves contribute nothing to R; only the events do.) Tj T*
+() Tj T*
+(5. THE SPECIFICATION, SIXTH LINE) Tj T*
+() Tj T*
+(The carrier specification built across this programme now reads: a cold carrier, since a) Tj T*
+(thermalised bath halts only at Planck density; bosonic or paired, since identical fermions stop) Tj T*
+(at the Fermi floor; dominant or priced at 1/f^2; weakly self-coupled; microscopically mixed,) Tj T*
+(since macroscopic domains anti-average in contraction; and now, sixth, delivered with a stated) Tj T*
+(R history - either born with R below one, or created by a stated factor f at a stated carrier) Tj T*
+(fraction, or shear-damped at a stated rate for stated e-folds. A model that cannot fill in the) Tj T*
+(sixth line has not shown its halt is isotropic, however many e-folds of expansion or stiff) Tj T*
+(contraction it contains.) Tj T*
+() Tj T*
+(Read constructively, the sixth line is not bad news. The quadratic payment means modest) Tj T*
+(creation buys large safety, the dissipation prices are fractions of the Hubble rate, and the) Tj T*
+(extreme 10^27 figure is a bookkeeping bound for a history with no creation at all, not a) Tj T*
+(measurement of our universe's R. What the result removes is a class of arguments, including one) Tj T*
+(this programme itself printed on 17 December, in which dilution or stiffness alone was allowed) Tj T*
+(to stand in for a payment it does not make. Removing a false rescue is progress of the same) Tj T*
+(kind as finding a real one: the next model built on this frame will spend its effort on the) Tj T*
+(levers that move.) Tj T*
+() Tj T*
+(6. ESTABLISHED, DERIVED, AND NOT ESTABLISHED) Tj T*
+() Tj T*
+(Established, from standard cosmology: shear energy density scales as a^-6 in the absence of) Tj T*
+(anisotropic stress; a conserved carrier population has n propto a^-3; inflation dilutes shear) Tj T*
+(against vacuum energy. Derived in this paper: the ratio R of shear to spin term is independent) Tj T*
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+13 0 obj
+<< /Length 3271 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+(of scale factor and dominant equation of state while comoving carrier number and K are) Tj T*
+(conserved and shear is undamped, so expansion, contraction, and stiff or super-stiff phases do) Tj T*
+(not change R; the stiff-phase price printed in the shear paper governs shear against the) Tj T*
+(dominant component, not R, and is withdrawn as an R cure; carrier creation by factor f cuts R) Tj T*
+(by f^2 with energy cap f <= 1 + 1/Omega_c; shear dissipation cuts R by \(-2integral Gamma_sigma) Tj T*
+(dt\) with the stated rate prices; carrier conversion trades R against halt density one-for-one) Tj T*
+(in orders of magnitude.) Tj T*
+() Tj T*
+(Not established: the actual value of R in our universe's history, which depends on the carrier) Tj T*
+(sector and its creation story, neither of which is known; whether any carrier sector exists) Tj T*
+(with the required properties; the order-unity tensor coefficients in the spin term, still owed) Tj T*
+(from the Einstein-Cartan spin-tensor calculation; and the sign, which remains the programme's) Tj T*
+(central owed mechanism, with the free unpolarised Dirac verdict attractive. This paper prices) Tj T*
+(the history. It does not claim the history happened.) Tj T*
+() Tj T*
+(7. FALSIFIERS) Tj T*
+() Tj T*
+(F1, the frozen ratio. A calculation showing the spin term scaling with a power of a other than) Tj T*
+(-6 for a conserved carrier population, or shear scaling otherwise than a^-6 without anisotropic) Tj T*
+(stress, falsifies Section 2 and reopens dilution as a cure.) Tj T*
+() Tj T*
+(F2, the creation price. A carrier-creation mechanism that multiplies comoving number by f while) Tj T*
+(cutting R by materially more or less than f^2, at fixed K, falsifies Section 3.) Tj T*
+() Tj T*
+(F3, the energy cap. A creation history achieving f above 1 + 1/Omega_c for carriers that end) Tj T*
+(massive and non-relativistic, without an external energy source or a later mass gain, falsifies) Tj T*
+(the cap in Section 3.) Tj T*
+() Tj T*
+(F4, the dissipation price. A sustained anisotropic stress with Gamma_sigma/|H| at the stated) Tj T*
+(values that fails to cut R by the stated factor, or cuts it at far lower rate, falsifies) Tj T*
+(Section 4.) Tj T*
+() Tj T*
+(F5, the conversion trade. A carrier conversion that raises K and cuts R without moving the halt) Tj T*
+(density by the same factor falsifies Section 4 and would be the most welcome falsification on) Tj T*
+(this list.) Tj T*
+() Tj T*
+(REFERENCES) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Aldred Limit: Pinning the Einstein-Cartan Spin-) Tj T*
+(Density Bound, 2026, publicly deposited preprint, DOI 10.5281/zenodo.25312829.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Shear Debt of the Aldred Halt: Why a Sign Flip Is) Tj T*
+(Not Enough, the Frozen Ratio, and the Critical Anisotropy at the Aldred Limit, 17 December) Tj T*
+(2026, publicly deposited preprint, DOI 10.5281/zenodo.25332147.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Radiation Debt of the Aldred Halt: The Thermal) Tj T*
+(Coefficient, the Planck-Scale Crossing, and Why the Halt Must Engage Before Thermalisation, 20) Tj T*
+(December 2026, publicly deposited preprint, DOI 10.5281/zenodo.25444714.) Tj T*
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+15 0 obj
+<< /Length 842 >>
+stream
+BT /F1 10 Tf 14 TL 56 756 Td
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Thermalisation History of the Aldred Halt: The) Tj T*
+(Entropy Budget, the Interaction Rate, and Why Cold Is Not Enough, 20 December 2026, publicly) Tj T*
+(deposited preprint, DOI 10.5281/zenodo.25449526.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Bosonic Carrier of the Aldred Halt: Why a Scalar) Tj T*
+(Condensate Carries Nothing, the Vector Price, and the Pair That Lands on the Pin, 20 December) Tj T*
+(2026, publicly deposited preprint, DOI 10.5281/zenodo.25462848.) Tj T*
+() Tj T*
+(William Alexander Aldred and Dave Exolex, The Isotropy Debt of the Aldred Halt: Coherent Spin,) Tj T*
+(Domains, and Why Contraction Anti-Averages, 20 December 2026, publicly deposited preprint, DOI) Tj T*
+(10.5281/zenodo.25466623.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000220 00000 n 
+0000000346 00000 n 
+0000004320 00000 n 
+0000004446 00000 n 
+0000008502 00000 n 
+0000008628 00000 n 
+0000012673 00000 n 
+0000012801 00000 n 
+0000016747 00000 n 
+0000016875 00000 n 
+0000020199 00000 n 
+0000020327 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+21221
+%%EOF
